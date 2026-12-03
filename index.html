@@ -325,6 +325,27 @@
     </div>
   </section>
 
+  <section class="reveal" aria-labelledby="reveal-title">
+    <div class="wrap">
+      <p class="kicker">Behind the curtain</p>
+      <h2 id="reveal-title">Something clever is waiting behind the curtain</h2>
+      <p class="reveal-sub">We are building more advanced chess lessons for growing players, taught step by step like the first ones. They will be <strong>included in your one-off purchase</strong>, with nothing more to buy.</p>
+      <div class="reveal-stage" data-reveal>
+        <picture>
+          <source media="(max-width: 600px)" srcset="img/reveal/curtain-phone.webp" width="640" height="800">
+          <img src="img/reveal/curtain-wide.webp" alt="A leaf curtain held open on a jungle temple stage, with a glowing chess board and tall chess pieces waiting in the mist behind." width="1400" height="600" loading="lazy" decoding="async">
+        </picture>
+        <ul class="reveal-peek" aria-label="A peek at the lessons we are building">
+          <li>Knight forks</li>
+          <li>Checkmate on the back row</li>
+          <li>Escape from check</li>
+          <li class="more" aria-label="and more">…</li>
+        </ul>
+      </div>
+      <p class="centre"><button class="btn reveal-btn" type="button" data-reveal-btn aria-expanded="false">Peek behind the curtain</button></p>
+    </div>
+  </section>
+
   <section aria-labelledby="promise-title">
     <div class="wrap">
       <div class="promise">
@@ -458,6 +479,17 @@
     };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt("Copy this link:", url); });
     else prompt("Copy this link:", url);
+  });
+})();
+// The curtain: a tap shows the lesson names clearly; a second tap hides them again. Nothing moves on its own.
+(function () {
+  var btn = document.querySelector("[data-reveal-btn]");
+  var stage = document.querySelector("[data-reveal]");
+  if (!btn || !stage) return;
+  btn.addEventListener("click", function () {
+    var open = stage.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = open ? "Hide the lessons again" : "Peek behind the curtain";
   });
 })();
 </script>
