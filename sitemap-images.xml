@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.chessosaurus.com/</loc>
+    <image:image><image:loc>https://www.chessosaurus.com/img/chessosaurus-dinosaur-chess-king.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.chessosaurus.com/img/r12/chessosaurus-piece-set-selector.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.chessosaurus.com/img/r12/chessosaurus-jade-and-gold-3d.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.chessosaurus.com/img/r12/chessosaurus-jade-and-gold-stone-2d.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.chessosaurus.com/img/r12/chessosaurus-little-crowns-vine.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.chessosaurus.com/img/r12/chessosaurus-dinosaur-royals-3d.webp</image:loc></image:image>
+  </url>
+</urlset>
