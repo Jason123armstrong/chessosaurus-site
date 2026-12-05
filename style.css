@@ -538,3 +538,12 @@ ul.shots li { scroll-snap-align: start; }
 .cast-row figcaption { font-weight: 700; color: var(--green-mid); font-size: 1.15rem; margin-bottom: 8px; }
 .cast-row img { width: 100%; height: auto; }
 @media (max-width: 600px) { .cast-row img { max-width: 360px; } }
+
+/* The reveal's first-look clip (owner, 5 Dec 2026): a phone-shaped video beside the lesson path on wide screens */
+.reveal-video { float: right; width: 240px; margin: 4px 0 16px 24px; }
+.reveal-video .clip-box { border-radius: 22px; overflow: hidden; border: 4px solid #c9a24a; background: #1d2f15; }
+.reveal-video video { display: block; width: 100%; height: auto; }
+.reveal-video figcaption { color: #e8e0c8; font-size: 14px; margin-top: 8px; text-align: left; }
+.reveal-video figcaption strong { color: #ffd36a; display: block; }
+.reveal-path::after { content: ""; display: block; clear: both; }
+@media (max-width: 700px) { .reveal-video { float: none; width: min(260px, 80%); margin: 8px auto 18px; } }
