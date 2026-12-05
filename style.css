@@ -530,3 +530,7 @@ ul.shots li { scroll-snap-align: start; }
 
 /* Release 12 features: "Coming soon in the next update" (owner, 3 Dec 2026) */
 .soon-note { margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid var(--ink); background: rgba(255,255,255,.55); border-radius: 0 10px 10px 0; font-size: 17px; line-height: 1.45; max-width: 60ch; }
+
+/* "Get Chessosaurus" block after the tour (5 Dec 2026) */
+#get-it .small-note { text-align: center; }
+#get-it .price-flash { margin-inline: auto; max-width: 46ch; }
