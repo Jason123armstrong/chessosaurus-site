@@ -530,3 +530,11 @@ ul.shots li { scroll-snap-align: start; }
 
 /* Release 12 features: "Coming soon in the next update" (owner, 3 Dec 2026) */
 .soon-note { margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid var(--ink); background: rgba(255,255,255,.55); border-radius: 0 10px 10px 0; font-size: 17px; line-height: 1.45; max-width: 60ch; }
+
+/* Meet the cast (owner, 5 Dec 2026) */
+.cast h2, .cast .intro, .cast .small-note { text-align: center; }
+.cast .intro { max-width: 52ch; margin-inline: auto; }
+.cast-row { margin: 28px 0 0; text-align: center; }
+.cast-row figcaption { font-weight: 700; color: var(--green-mid); font-size: 1.15rem; margin-bottom: 8px; }
+.cast-row img { width: 100%; height: auto; }
+@media (max-width: 600px) { .cast-row img { max-width: 360px; } }
