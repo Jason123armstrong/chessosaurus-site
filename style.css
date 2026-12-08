@@ -508,6 +508,14 @@ ul.shots li { scroll-snap-align: start; }
 .today-more summary { display: list-item; background: none; border: 0; box-shadow: none; padding: 2px 0; border-radius: 0; cursor: pointer; color: #8fd16a; font-weight: 800; font-size: 14px; margin-top: 2px; }
 .today-more summary:hover, .today-more summary:focus-visible { color: #b6ea95; }
 .today-more[open] summary { margin-bottom: 6px; }
+.today-strip { max-width: 760px; margin: 0 auto 22px; text-align: left; background: rgba(143,209,106,.12); border: 2px solid #8fd16a; border-radius: 18px; padding: 16px 20px; }
+.today-strip .step-tag { background: #8fd16a; margin: 0 0 6px; }
+.today-strip h3 { margin: 0 0 4px; color: #fff; font-size: 20px; }
+.today-strip .today-list { columns: 2; column-gap: 24px; }
+.today-strip .today-list li { position: relative; padding-left: 14px; margin: 0 0 6px; font-size: 15px; line-height: 1.4; color: #e8e0c8; break-inside: avoid; }
+.today-strip .today-list li::before { content: "•"; position: absolute; left: 0; color: #8fd16a; font-weight: 800; }
+.today-strip .today-list li b { color: #fff; }
+@media (max-width: 700px) { .today-strip .today-list { columns: 1; } .today-strip { padding: 14px; } }
 .path-note { margin: 16px 0 0; text-align: center; color: #e8e0c8; font-size: 15px; }
 .path-note strong { color: #ffd36a; }
 @media (max-width: 860px) {
