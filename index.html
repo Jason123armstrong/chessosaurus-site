@@ -34,6 +34,102 @@
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="style.css">
+<script>
+// Blue, the Hatchling, Castle Dino and the volcano's hearts: on, unless this visitor pressed "Stop animation" or their device asks for less motion.
+// Set before anything is drawn, so the page never jumps.
+(function (d) {
+  var kept = null; try { kept = sessionStorage.getItem("chessosaurus-animation"); } catch (e) {}
+  d.classList.add("moves");
+  if (kept === "stopped" || (kept !== "on" && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("anim-stopped");
+})(document.documentElement);
+</script>
+<style>
+/* The Stop animation button */
+.anim-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 20px; border: 2px solid var(--green); border-radius: 999px; background: #fff; color: var(--green); font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.anim-btn:hover { background: #eef3e6; }
+.anim-btn[hidden] { display: none; }
+.anim-btn i { width: 14px; height: 14px; border-inline: 5px solid currentColor; }
+.anim-stopped .anim-btn i { width: 0; height: 0; border-block: 8px solid transparent; border-inline: 13px solid currentColor; border-inline-end: 0; }
+
+/* The volcano at the bottom, and the hearts behind the words */
+.volcano { position: relative; height: 260px; margin-top: 8px; }
+.moves .site-foot { margin-top: 0; }
+.volcano svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.hearts { position: absolute; left: 0; right: 0; bottom: 168px; height: 1500px; overflow: hidden; pointer-events: none; z-index: 0; }
+.hearts span { position: absolute; left: 50%; bottom: 0; width: var(--s); margin-left: calc(var(--s) / -2); opacity: 0; }
+.hearts svg { display: block; width: 100%; height: auto; }
+
+@keyframes sway { from { transform: translateX(-16px) rotate(-7deg); } to { transform: translateX(16px) rotate(7deg); } }
+
+/* Stopped by the button, or out of sight: everything holds still. */
+.mv-off *, .anim-stopped .hearts *, .anim-stopped .hero-art img, .anim-stopped .price-flash { animation-play-state: paused !important; }
+
+/* ROAM: the three travellers. The layer is behind the words (z-index 1 against 2), in front of the hearts (0), and can't be tapped. */
+/* Without JavaScript none of this is shown: the page is as it was before. */
+html:not(.moves) .only-moves { display: none !important; }
+.moves body { position: relative; }
+.moves main > * > .wrap, .moves main > section > .wrap { position: relative; z-index: 2; }
+/* A little more room between the sections: their "ranks" across the page */
+.moves main > section { padding-block: 92px; }
+.moves .head-anim { position: absolute; top: 50%; left: calc((100% - min(1080px, 100% - 32px)) / 2 + 222px); transform: translateY(-50%); }
+.moves .head-anim .anim-btn { border-color: #ffd36a; background: transparent; color: #fff; font-size: 16px; padding: 6px 16px; }
+.moves .head-anim .anim-btn:hover { background: rgba(255, 255, 255, .14); }
+@media (max-width: 1020px) {
+  /* No room in the menu: the button gets its own slim row under it, so it never lies over the page */
+  .moves .head-anim { position: static; transform: none; text-align: center; min-height: 44px; border-top: 1px solid rgba(255, 255, 255, .18); }
+  .moves .head-anim .anim-btn { border: 0; border-radius: 0; width: 100%; justify-content: center; font-size: 15px; }
+  .moves .head-anim .anim-btn i { border-color: currentColor; }
+  .moves.anim-stopped .head-anim .anim-btn i { border-block-color: transparent; }
+  html.moves { scroll-padding-top: 108px; }
+}
+@media (max-width: 700px) { .moves main > section { padding-block: 60px; } }
+.roam { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; transition: opacity .3s; }
+.moves .hearts, .moves .smoke { transition: opacity .3s, visibility 0s; }
+.anim-stopped .roam, .moves.anim-stopped .hearts, .moves.anim-stopped .smoke { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.rc { position: absolute; left: 0; top: 0; width: 0; height: 0; visibility: hidden; --h: calc(var(--k, 1) * var(--tall)); }
+.rc.on { visibility: visible; }
+.rc.castle { --tall: 132px; } .rc.blue { --tall: 128px; } .rc.hatch { --tall: 92px; }
+@media (max-width: 1099px) { .rc { --k: .82; } }
+@media (max-width: 699px) { .rc { --k: .62; } }
+.rc::before { content: ""; position: absolute; left: calc(var(--h) * -.3); top: calc(var(--h) * -.07); width: calc(var(--h) * .6); height: calc(var(--h) * .12); border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 30, 15, .42), rgba(20, 30, 15, 0)); }
+.rc.blue::before, .rc.hatch::before { left: calc(var(--h) * -.2); width: calc(var(--h) * .4); }
+.rc-pic { position: absolute; left: 0; bottom: 0; width: 0; height: var(--h); transform-origin: 0 100%; }
+.rc-pic img { position: absolute; bottom: 0; left: 0; height: var(--h); width: auto; max-width: none; transform: translateX(-50%); transition: opacity .12s; }
+.castle .s { transform: translateX(-56.5%); opacity: 0; }
+.castle.side .s { opacity: 1; } .castle.side .f { opacity: 0; }
+.castle.left .s { transform: scaleX(-1) translateX(-56.5%); transform-origin: 0 50%; }
+.castle.left .f { transform: scaleX(-1) translateX(-51.6%); transform-origin: 0 50%; }
+.roam i { position: absolute; pointer-events: none; }
+.rc-square { border: 2px solid #12b9dc; border-radius: 2px; background: rgba(90, 225, 255, .42); box-shadow: 0 0 8px #22cdee, inset 0 0 6px #fff; }
+.rc-dust { border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffaf0, #e3d3b6 60%, rgba(214, 193, 160, 0) 72%); }
+
+/* The volcano's smoke: a soft pink cloud that breaks up into small hearts */
+.smoke { position: absolute; left: 50%; bottom: 160px; width: 0; height: 0; z-index: 1; pointer-events: none; }
+.smoke b { position: absolute; left: calc(var(--s) / -2); bottom: 0; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 46% 42%, rgba(255, 226, 233, .95), rgba(251, 190, 206, .8) 28%, rgba(246, 168, 189, .42) 48%, rgba(246, 168, 189, 0) 70%); opacity: 0; }
+.moves .hearts { bottom: 225px; }
+/* They rise the whole way to the top of the page. The script below writes "roam-heart", as the path depends on the page's height. */
+.moves .hearts { height: var(--climb, 1500px); }
+.moves .hearts span { display: none; }
+.moves .hearts .on { display: block; animation: roam-heart var(--time, 24s) linear infinite, var(--p) var(--time, 24s) linear infinite; animation-delay: var(--d); }
+.moves .hearts svg { animation: sway 5.5s ease-in-out infinite alternate; animation-delay: var(--d); }
+.moves .smoke b { animation: smoke 9s linear infinite; animation-delay: var(--d); }
+.smoke svg { position: absolute; left: calc(var(--s) / -2); bottom: 0; width: var(--s); height: auto; opacity: 0; overflow: visible; }
+.moves .smoke svg { animation: puff-heart 6s ease-out infinite; animation-delay: var(--d); }
+/* Small hearts that the cloud breaks into, round its top */
+@keyframes puff-heart {
+  0%, 30% { transform: translate(calc(var(--x) * .4), -50px) scale(.2); opacity: 0; }
+  50% { opacity: .95; }
+  100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; }
+}
+@keyframes smoke {
+  0% { transform: translate(0, 12px) scale(.3); opacity: 0; }
+  10% { opacity: .95; }
+  35% { transform: translate(calc(var(--x) * .25), -34px) scale(.95); }
+  80% { opacity: .8; }
+  100% { transform: translate(var(--x), -92px) scale(1.5); opacity: 0; }
+}
+.moves:not(.anim-stopped) :is(.hearts, .smoke).mv-off * { animation-play-state: paused !important; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
@@ -51,6 +147,7 @@
       </ul>
     </nav>
   </div>
+  <div class="head-anim only-moves"><button class="anim-btn" type="button" data-anim hidden><i aria-hidden="true"></i><span>Stop animation</span></button></div>
 </header>
 
 <main id="main">
@@ -471,6 +568,37 @@
   </section>
 </main>
 
+<div class="volcano only-moves" id="volcano">
+  <div class="hearts only-moves" aria-hidden="true"></div>
+  <div class="smoke only-moves" aria-hidden="true"><b style="--s:74px;--x:-12px;--d:0s"></b><b style="--s:60px;--x:26px;--d:-3.81s"></b><b style="--s:84px;--x:-38px;--d:-7.62s"></b><b style="--s:56px;--x:6px;--d:-2.42s"></b><b style="--s:70px;--x:44px;--d:-6.23s"></b><b style="--s:90px;--x:-24px;--d:-1.04s"></b><b style="--s:64px;--x:34px;--d:-4.85s"></b><b style="--s:78px;--x:-48px;--d:-8.65s"></b><b style="--s:74px;--x:16px;--d:-3.46s"></b><b style="--s:60px;--x:-4px;--d:-7.27s"></b><b style="--s:84px;--x:50px;--d:-2.08s"></b><b style="--s:56px;--x:-32px;--d:-5.88s"></b><b style="--s:70px;--x:20px;--d:-0.69s"></b><b style="--s:90px;--x:-12px;--d:-4.5s"></b><b style="--s:64px;--x:26px;--d:-8.31s"></b><b style="--s:78px;--x:-38px;--d:-3.12s"></b><b style="--s:74px;--x:6px;--d:-6.92s"></b><b style="--s:60px;--x:44px;--d:-1.73s"></b><b style="--s:84px;--x:-24px;--d:-5.54s"></b><b style="--s:56px;--x:34px;--d:-0.35s"></b><b style="--s:70px;--x:-48px;--d:-4.15s"></b><b style="--s:90px;--x:16px;--d:-7.96s"></b><b style="--s:64px;--x:-4px;--d:-2.77s"></b><b style="--s:78px;--x:50px;--d:-6.58s"></b><b style="--s:74px;--x:-32px;--d:-1.38s"></b><b style="--s:60px;--x:20px;--d:-5.19s"></b><svg viewBox="0 0 64 60" style="--s:14px;--x:-62px;--y:-96px;--d:0s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:11px;--x:58px;--y:-104px;--d:-0.75s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:16px;--x:-30px;--y:-128px;--d:-1.5s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:12px;--x:36px;--y:-136px;--d:-2.25s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:10px;--x:-78px;--y:-66px;--d:-3s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:13px;--x:76px;--y:-72px;--d:-3.75s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:15px;--x:6px;--y:-142px;--d:-4.5s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:10px;--x:-50px;--y:-120px;--d:-5.25s"><use href="#heart"/></svg></div>
+  <svg class="scene" viewBox="0 0 2400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="puff" cx=".4" cy=".3" r=".75"><stop offset="0" stop-color="#ffdfe5"/><stop offset=".6" stop-color="#f7abbb"/><stop offset="1" stop-color="#ef9cb0"/></radialGradient>
+      <linearGradient id="cone" x1="0" x2="1"><stop offset="0" stop-color="#a88670"/><stop offset=".45" stop-color="#846555"/><stop offset="1" stop-color="#5a4541"/></linearGradient>
+      <linearGradient id="foot" x1="0" x2="0" y1="0" y2="1"><stop offset=".35" stop-color="#4f7d33" stop-opacity="0"/><stop offset="1" stop-color="#3f7a3a"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd0c4"/><stop offset=".5" stop-color="#ff9fb0" stop-opacity=".75"/><stop offset="1" stop-color="#ff9fb0" stop-opacity="0"/></radialGradient>
+      <g id="heart"><path d="M32 56C20 47 4 36 4 20 4 10 11 4 19 4c6 0 11 4 13 9 2-5 7-9 13-9 8 0 15 6 15 16 0 16-16 27-28 36z" fill="url(#puff)"/><ellipse cx="18" cy="15" rx="7" ry="5" fill="#fff" opacity=".55" transform="rotate(-30 18 15)"/></g>
+      <g id="palm"><path d="M-3 24Q3 8 0-12l5 0Q8 8 5 24z" fill="#7a5a3c"/><g fill="#3c7d3c"><path id="leaf" d="M2-12Q24-34 46-10 24-22 2-12z"/><use href="#leaf" transform="matrix(-1 0 0 1 4 0)"/><path d="M2-12Q12-42 36-38 16-32 2-12zM2-12Q-8-42-32-38-12-32 2-12zM2-12Q24-14 32 10 18-6 2-12zM2-12Q-20-14-28 10-14-6 2-12z" fill="#57994a"/></g></g>
+    </defs>
+    <path d="M0 214Q160 150 330 196T660 178 960 200 1200 190 1460 198 1740 172 2060 196 2400 168V260H0z" fill="#a9cbb4"/>
+    <path d="M1164 96Q1176 102 1200 102T1236 96Q1262 150 1306 184 1356 218 1440 260H960Q1044 218 1094 184 1138 150 1164 96z" fill="url(#cone)"/>
+    <path d="M1180 100Q1156 168 1120 236M1192 104Q1185 170 1166 236M1207 104Q1221 170 1222 236M1219 100Q1254 168 1276 236M1186 120Q1169 176 1140 232" fill="none" stroke="#4a3733" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1180 100Q1176 128 1162 150M1218 100Q1224 124 1238 142" fill="none" stroke="#ff9d86" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+    <path d="M1164 96Q1176 102 1200 102T1236 96Q1262 150 1306 184 1356 218 1440 260H960Q1044 218 1094 184 1138 150 1164 96z" fill="url(#foot)"/>
+    <ellipse cx="1200" cy="90" rx="62" ry="32" fill="url(#glow)"/>
+    <ellipse cx="1200" cy="96" rx="36" ry="7" fill="#ffc2b4"/>
+    <use href="#palm" transform="translate(905 206) scale(1)"/><use href="#palm" transform="translate(1062 222) scale(0.6)"/><use href="#palm" transform="translate(1352 220) scale(0.65)"/><use href="#palm" transform="translate(1530 200) scale(1.1)"/><use href="#palm" transform="translate(640 196) scale(1.2)"/><use href="#palm" transform="translate(1840 200) scale(1)"/><use href="#palm" transform="translate(330 200) scale(1)"/><use href="#palm" transform="translate(2120 194) scale(1.2)"/>
+    <path d="M0 226H2400V260H0z" fill="#2f6531"/>
+    <ellipse cx="-20" cy="201" rx="51" ry="27" fill="#3f7a3a"/><ellipse cx="53" cy="205" rx="52" ry="33" fill="#2f6531"/><ellipse cx="108" cy="205" rx="58" ry="32" fill="#4b8a3f"/><ellipse cx="163" cy="208" rx="53" ry="32" fill="#3f7a3a"/><ellipse cx="214" cy="209" rx="58" ry="30" fill="#2f6531"/><ellipse cx="274" cy="202" rx="48" ry="30" fill="#4b8a3f"/><ellipse cx="328" cy="203" rx="58" ry="31" fill="#3f7a3a"/><ellipse cx="382" cy="201" rx="53" ry="28" fill="#2f6531"/><ellipse cx="434" cy="207" rx="49" ry="28" fill="#4b8a3f"/><ellipse cx="477" cy="207" rx="63" ry="31" fill="#3f7a3a"/><ellipse cx="539" cy="201" rx="47" ry="27" fill="#2f6531"/><ellipse cx="589" cy="205" rx="54" ry="26" fill="#4b8a3f"/><ellipse cx="652" cy="211" rx="53" ry="28" fill="#3f7a3a"/><ellipse cx="699" cy="204" rx="55" ry="26" fill="#2f6531"/><ellipse cx="747" cy="213" rx="53" ry="29" fill="#4b8a3f"/><ellipse cx="799" cy="212" rx="57" ry="27" fill="#3f7a3a"/><ellipse cx="868" cy="216" rx="62" ry="32" fill="#2f6531"/><ellipse cx="914" cy="218" rx="55" ry="32" fill="#4b8a3f"/><ellipse cx="976" cy="222" rx="59" ry="27" fill="#3f7a3a"/><ellipse cx="1021" cy="224" rx="52" ry="29" fill="#2f6531"/><ellipse cx="1081" cy="222" rx="48" ry="34" fill="#4b8a3f"/><ellipse cx="1116" cy="228" rx="49" ry="25" fill="#3f7a3a"/><ellipse cx="1194" cy="234" rx="57" ry="26" fill="#2f6531"/><ellipse cx="1234" cy="229" rx="48" ry="35" fill="#4b8a3f"/><ellipse cx="1299" cy="223" rx="62" ry="35" fill="#3f7a3a"/><ellipse cx="1350" cy="226" rx="46" ry="27" fill="#2f6531"/><ellipse cx="1386" cy="228" rx="57" ry="27" fill="#4b8a3f"/><ellipse cx="1457" cy="219" rx="58" ry="27" fill="#3f7a3a"/><ellipse cx="1515" cy="219" rx="53" ry="35" fill="#2f6531"/><ellipse cx="1549" cy="215" rx="46" ry="35" fill="#4b8a3f"/><ellipse cx="1617" cy="208" rx="46" ry="35" fill="#3f7a3a"/><ellipse cx="1659" cy="205" rx="56" ry="32" fill="#2f6531"/><ellipse cx="1715" cy="210" rx="50" ry="31" fill="#4b8a3f"/><ellipse cx="1763" cy="203" rx="59" ry="33" fill="#3f7a3a"/><ellipse cx="1829" cy="210" rx="48" ry="35" fill="#2f6531"/><ellipse cx="1873" cy="203" rx="62" ry="24" fill="#4b8a3f"/><ellipse cx="1947" cy="201" rx="64" ry="35" fill="#3f7a3a"/><ellipse cx="1998" cy="206" rx="50" ry="33" fill="#2f6531"/><ellipse cx="2055" cy="206" rx="50" ry="29" fill="#4b8a3f"/><ellipse cx="2109" cy="204" rx="52" ry="31" fill="#3f7a3a"/><ellipse cx="2159" cy="207" rx="59" ry="29" fill="#2f6531"/><ellipse cx="2199" cy="207" rx="64" ry="36" fill="#4b8a3f"/><ellipse cx="2264" cy="201" rx="63" ry="26" fill="#3f7a3a"/><ellipse cx="2319" cy="209" rx="55" ry="31" fill="#2f6531"/><ellipse cx="2376" cy="201" rx="55" ry="26" fill="#4b8a3f"/><ellipse cx="2422" cy="208" rx="58" ry="30" fill="#3f7a3a"/>
+    <path d="M0 246Q300 232 600 246T1200 244 1800 246 2400 240V260H0z" fill="#275626"/>
+  </svg>
+</div>
+
+<div class="roam only-moves" aria-hidden="true">
+  <div class="rc castle"><div class="rc-pic"><img class="s" src="img/motion/castle-side.webp" alt="" width="276" height="320"><img class="f" src="img/motion/castle-front.webp" alt="" width="198" height="320"></div></div>
+  <div class="rc blue"><div class="rc-pic"><img src="img/motion/blue.webp" alt="" width="170" height="480"></div></div>
+  <div class="rc hatch"><div class="rc-pic"><img src="img/motion/hatchling.webp" alt="" width="200" height="420"></div></div>
+</div>
 <footer class="site-foot">
   <div class="wrap">
     <div>© 2026 <a href="https://cumbernauldsoftwaresolutions.com/">Cumbernauld Software Solutions Ltd</a><br>Made in Scotland for families everywhere.<br>Registered in Scotland, company number SC717373. Registered office: 26 Wellesley Drive, Cumbernauld, Glasgow, G68 9PG.</div>
@@ -562,6 +690,296 @@
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     btn.textContent = open ? "Hide the lessons again" : "Peek at the 30+ lessons coming next";
   });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  // Nothing is moved while it is off the screen.
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("mv-off", !e.isIntersecting); }); });
+    document.querySelectorAll(".hearts, .smoke").forEach(function (el) { io.observe(el); });
+  }
+
+  // Stop animation / Start animation. The choice is kept only until the tab is closed (sessionStorage): no cookie, nothing sent.
+  var KEY = "chessosaurus-animation", btns = document.querySelectorAll("[data-anim]");
+  var clips = Array.prototype.slice.call(document.querySelectorAll("[data-clip]"));
+  var less = matchMedia("(prefers-reduced-motion: reduce)");
+  function apply(stop, first) {
+    root.classList.toggle("anim-stopped", stop);
+    btns.forEach(function (b) { b.hidden = false; b.querySelector("span").textContent = stop ? "Start animation" : "Stop animation"; });
+    if (less.matches) return;
+    // The short silent clips that play by themselves stop too; each still has its own play button.
+    if (stop) clips.forEach(function (v) { if (v.dataset.user !== "paused") { v.dataset.user = "paused"; v.dataset.anim = "1"; } v.pause(); });
+    else if (!first) {
+      var best = null, most = 0.5;
+      clips.forEach(function (v) {
+        if (v.dataset.anim) { v.dataset.user = ""; delete v.dataset.anim; }
+        var r = v.getBoundingClientRect(), seen = (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / r.height;
+        if (seen > most && v.dataset.user !== "paused") { best = v; most = seen; }
+      });
+      if (best && best.paused) { var p = best.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var stop = !root.classList.contains("anim-stopped");
+      try { if (stop) sessionStorage.setItem(KEY, "stopped"); else if (less.matches) sessionStorage.setItem(KEY, "on"); else sessionStorage.removeItem(KEY); } catch (e) {}
+      apply(stop);
+      document.dispatchEvent(new Event("animation-choice"));
+    });
+  });
+  function refresh() { apply(root.classList.contains("anim-stopped"), true); }
+  if (less.addEventListener) less.addEventListener("change", refresh);
+  refresh();
+})();
+</script>
+<script>
+// The volcano's small hearts rise from the crater to the very top of the page, however tall the page is.
+// Each heart is bright in clear space, pale while it passes behind dark words, and out of sight behind light words
+// on a dark band, so everything stays easy to read. Its path is checked against the real words on the page.
+(function () {
+  var root = document.documentElement, box = document.querySelector(".hearts.only-moves"), main = document.getElementById("main");
+  if (!root.classList.contains("moves") || !box) return;
+  var SPEED = 70, EVERY = 130, BRIGHT = .8, PALE = .22, SIZES = [26, 18, 34, 16, 30, 22, 38, 20, 28], made = 0, wide = 0, hearts = [], time = 0, timer;
+  var style = document.head.appendChild(document.createElement("style"));
+
+  // Every line of words as [left, right, lowest, highest, strength behind it], in px from the middle and up from the crater.
+  function words(floor, mid) {
+    var list = [], add = function (r, o) { if (r.width && r.height) list.push([r.left - mid, r.right - mid, floor - r.bottom, floor - r.top, o]); };
+    main.querySelectorAll("*").forEach(function (e) {
+      if (e.classList.contains("shots")) add(e.getBoundingClientRect(), PALE); // its pictures slide sideways
+      if (e.closest(".visually-hidden, .shots")) return;
+      for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.data.trim()) {
+        var c = getComputedStyle(e).color.match(/[\d.]+/g), o = c[0] * .3 + c[1] * .59 + c[2] * .11 > 150 ? 0 : PALE;
+        var r = document.createRange(); r.selectNodeContents(n); Array.prototype.forEach.call(r.getClientRects(), function (q) { add(q, o); });
+      }
+    });
+    return list;
+  }
+  function draw() {
+    var b = box.getBoundingClientRect(), w = root.clientWidth, h = Math.round(b.bottom - main.getBoundingClientRect().top);
+    if (h < 600 || (h === made && w === wide)) return;
+    var at = function (px) { return (px / h * 100).toFixed(3) + "%"; }, lines = words(b.bottom, w / 2);
+    var fan = [[0, 0], [280, .35], [560, .7], [1200, 1], [h, 1]]; // how far out to its own side a heart is, on the way up
+    var out = function (d) { for (var i = 1; i < fan.length; i++) if (d <= fan[i][0]) { var p = fan[i - 1], q = fan[i]; return p[1] + (q[1] - p[1]) * (d - p[0]) / (q[0] - p[0]); } return 1; };
+    var go = function (d, size) { return at(Math.max(0, d)) + "{transform:translate(calc(var(--x)*" + out(d) + ")," + -d + "px) scale(" + size + ")}"; };
+    var css = "@keyframes roam-heart{" + go(-10, .65) + go(280, .8) + go(560, 1) + go(1200, 1.1) + go(h, 1.1) + "}", html = "";
+    var n = Math.min(110, Math.round(h / EVERY)), again = w !== wide || Math.abs(h - made) > made * .15;
+    if (again) time = h / SPEED;
+    for (var i = 0; i < n; i++) {
+      var s = SIZES[i % SIZES.length], x = Math.round(((i * .618034) % 1 - .5) * (w - 56)), half = s * .62 + 20, runs = [];
+      lines.filter(function (l) { var c = x * out(Math.max(0, (l[2] + l[3]) / 2)); return l[0] < c + half && l[1] > c - half; })
+        .map(function (l) { return [l[2] - s * 1.15 - 8, l[3] + 8, l[4]]; }).sort(function (p, q) { return p[0] - q[0]; })
+        .forEach(function (l) { var last = runs[runs.length - 1]; if (last && l[0] < last[1] + 90) { last[1] = Math.max(last[1], l[1]); last[2] = Math.min(last[2], l[2]); } else runs.push(l); });
+      css += "@keyframes rh" + i + "{0%{opacity:0}" + at(30) + "{opacity:" + BRIGHT + "}";
+      runs.forEach(function (r) {
+        var up = r[0] - 30, down = r[1] + 30;
+        if (up > 30) css += at(up) + "{opacity:" + BRIGHT + "}";
+        css += at(Math.max(31, r[0])) + "," + at(Math.min(h - 41, r[1])) + "{opacity:" + r[2] + "}";
+        if (down < h - 40) css += at(down) + "{opacity:" + BRIGHT + "}";
+      });
+      if (!runs.length || runs[runs.length - 1][1] + 30 < h - 40) css += at(h - 40) + "{opacity:" + BRIGHT + "}";
+      css += "100%{opacity:0}}";
+      html += '<span style="--s:' + s + "px;--x:" + x + "px;--p:rh" + i + '"><svg viewBox="0 0 64 60"><use href="#heart"/></svg></span>';
+    }
+    style.textContent = css;
+    box.style.setProperty("--climb", h + "px");
+    // Opening a list makes the page a little taller: the same hearts carry on. A new width or a very different page: start again.
+    if (again) { box.style.setProperty("--time", time + "s"); box.innerHTML = html; hearts = Array.prototype.slice.call(box.children); }
+    made = h; wide = w;
+    near();
+  }
+  // Only the hearts on or near the screen are drawn and moved, so a long page costs no more than a short one.
+  // Each has its own place in the same clock, so one that comes into view is already where it should be.
+  function near() {
+    if (!hearts.length || root.classList.contains("anim-stopped") || document.hidden) return;
+    var floor = box.getBoundingClientRect().bottom, now = performance.now() / 1000, high = made + 10;
+    hearts.forEach(function (e, i) {
+      var t = (now + i * time / hearts.length) % time, y = floor - t / time * high + 10, on = y > -innerHeight * .6 && y < innerHeight * 1.6;
+      if (on && !e.classList.contains("on")) e.style.setProperty("--d", -t.toFixed(2) + "s");
+      e.classList.toggle("on", on);
+    });
+  }
+  setInterval(near, 700);
+  addEventListener("scroll", near, { passive: true });
+  document.addEventListener("animation-choice", function () { hearts.forEach(function (e) { e.classList.remove("on"); }); near(); });
+  function soon() { clearTimeout(timer); timer = setTimeout(draw, 150); }
+  draw();
+  addEventListener("load", soon);
+  if ("ResizeObserver" in window) new ResizeObserver(soon).observe(main); else addEventListener("resize", soon);
+})();
+</script>
+<script>
+// ROAM: Blue, the Hatchling and Castle Dino travel round the whole page.
+// How: the page is marked out in small cells; every cell with words, pictures, buttons or cards is "busy".
+// A character only ever takes a path whose whole width is free, so he never goes over or under the words.
+// They belong to the page, not the screen: they scroll with it, and come in again wherever the visitor is.
+(function () {
+  var root = document.documentElement, layer = document.querySelector(".roam");
+  if (!root.classList.contains("moves") || !layer || !layer.animate) return;
+  var CELL = 4, GAP = 5, sat, gw, gh, pageW, top0, end0, K, run = 0, main = document.getElementById("main");
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+
+  function survey() {
+    var sx = scrollX, sy = scrollY, vol = document.getElementById("volcano"), els = main.querySelectorAll("*"), list = [];
+    pageW = root.clientWidth; K = pageW < 700 ? .62 : pageW < 1100 ? .82 : 1;
+    top0 = main.getBoundingClientRect().top + sy; end0 = vol.getBoundingClientRect().top + sy;
+    gw = Math.ceil(pageW / CELL); gh = Math.ceil((end0 - top0) / CELL);
+    var g = new Uint8Array(gw * gh);
+    function busy(r) {
+      if (!r.width || !r.height) return;
+      var x0 = Math.max(0, Math.floor((r.left + sx - GAP) / CELL)), x1 = Math.min(gw, Math.ceil((r.right + sx + GAP) / CELL));
+      var y0 = Math.max(0, Math.floor((r.top + sy - top0 - GAP) / CELL)), y1 = Math.min(gh, Math.ceil((r.bottom + sy - top0 + GAP) / CELL));
+      for (var y = y0; y < y1; y++) g.fill(1, y * gw + x0, y * gw + x1);
+    }
+    els.forEach(function (e) {
+      if (e.closest(".visually-hidden")) return;
+      var t = e.tagName;
+      if (e.classList.contains("shots")) return busy(e.getBoundingClientRect()); // its pictures slide sideways
+      if (/^(IMG|VIDEO|svg|BUTTON|A|LI|FIGURE|PICTURE|I)$/i.test(t) && t !== "LI" && t !== "FIGURE") busy(e.getBoundingClientRect());
+      else if (t !== "SECTION" && !e.classList.contains("hero") && !e.classList.contains("wrap")) {
+        var c = getComputedStyle(e);
+        if (c.backgroundImage !== "none" || !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(c.backgroundColor) || parseFloat(c.borderTopWidth) || parseFloat(c.borderLeftWidth)) busy(e.getBoundingClientRect());
+      }
+      for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.data.trim()) {
+        var r = document.createRange(); r.selectNodeContents(n); Array.prototype.forEach.call(r.getClientRects(), busy);
+      }
+    });
+    // running totals, so "is this box free?" is four look-ups
+    sat = new Int32Array((gw + 1) * (gh + 1));
+    for (var y = 0; y < gh; y++) for (var x = 0, s = 0; x < gw; x++) { s += g[y * gw + x]; sat[(y + 1) * (gw + 1) + x + 1] = sat[y * (gw + 1) + x + 1] + s; }
+  }
+  function free(b) {
+    if (b[1] < top0 || b[3] > end0) return false;
+    var x0 = Math.max(0, Math.floor(b[0] / CELL)), x1 = Math.min(gw, Math.ceil(b[2] / CELL)), y0 = Math.floor((b[1] - top0) / CELL), y1 = Math.min(gh, Math.ceil((b[3] - top0) / CELL)), w = gw + 1;
+    return x1 <= x0 || sat[y1 * w + x1] - sat[y0 * w + x1] - sat[y1 * w + x0] + sat[y0 * w + x0] === 0;
+  }
+  function hit(a, b) { return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]; }
+  function view() { return [scrollY + document.querySelector(".site-head").getBoundingClientRect().bottom + 4, scrollY + innerHeight - 6]; }
+
+  // h: height on a desktop; hw: half the width at rest and on the move, as a share of the height.
+  var cast = [
+    { name: "castle", h: 132, rest: .33, go: .52, up: 4, speed: 430, dirs: [[1, 0], [-1, 0], [0, 1], [0, -1]] },
+    { name: "blue", h: 128, rest: .2, go: .2, up: 2, speed: 190, dirs: [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, .5], [1, -.5], [-1, .5], [-1, -.5]] },
+    { name: "hatch", h: 92, rest: .26, go: .26, up: 22, speed: 62, dirs: [[1, 0], [-1, 0]] }
+  ];
+  cast.forEach(function (c) { c.el = layer.querySelector("." + c.name); c.pic = c.el.querySelector(".rc-pic"); });
+  function box(c, x, y, moving) { var h = c.h * K, w = h * (moving ? c.go : c.rest) + 2; return [x - w, y - h - c.up, x + w, y + 7]; }
+  function around(a, b) { return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]; }
+  function clear(c, b) { return free(b) && cast.every(function (o) { return o === c || !o.claim || !hit(o.claim, b); }); }
+
+  // The furthest free points from (x, y) in one direction. "edge": may start or end off the side of the page.
+  function reach(c, x, y, d, v, edge) {
+    var step = 6, side = d[1] === 0, out = [], a = box(c, x, y, side), n = 0;
+    for (; n < 400; n++) {
+      var X = x + d[0] * step * (n + 1), Y = y + d[1] * step * (n + 1), b = box(c, X, Y, side);
+      if (Y - c.h * K - c.up < v[0] || Y + 7 > v[1] || !clear(c, b)) break;
+      var r = box(c, X, Y, false), inside = r[0] >= 1 && r[2] <= pageW - 1;
+      if (!inside && !edge && (d[0] < 0 ? r[0] < 1 : r[2] > pageW - 1)) break;
+      if (inside) out.push([X, Y, around(a, b)]);
+      else if (edge === "out" && (d[0] < 0 ? b[2] < 0 : b[0] > pageW)) { out = [[X, Y, around(a, b)]]; break; }
+    }
+    return out;
+  }
+  function pickEnd(c, ends) {
+    var far = ends.length, lo = Math.floor(far * .55);
+    return ends[Math.floor(rnd(lo, far))];
+  }
+  function entry(c) {
+    var v = view(), best = null, score = 0, h = c.h * K;
+    for (var y = v[0] + h + c.up + 2; y < v[1] - 8; y += 10) for (var s = 0; s < 2; s++) {
+      var d0 = s ? -1 : 1, x = s ? pageW + h * c.go + 4 : -h * c.go - 4;
+      c.dirs.forEach(function (d) {
+        if (d[0] !== d0) return;
+        var ends = reach(c, x, y, d, v, "in"); if (!ends.length) return;
+        var e = pickEnd(c, ends), len = Math.abs(e[0] - x), mid = (y - v[0]) / (v[1] - v[0]);
+        var q = Math.min(len, c.name === "hatch" ? 150 : 520) + rnd(0, 260) - Math.abs(mid - .55) * 260 + (c.last ? Math.min(160, Math.abs(y - c.last) * .5) : 0);
+        if (q > score || !best) { best = [x, y, e]; score = q; }
+      });
+    }
+    return best;
+  }
+  function next(c) {
+    var v = view(), all = [];
+    c.dirs.forEach(function (d) {
+      if (c.turns > 2 && d[0]) { var o = reach(c, c.x, c.y, d, v, "out"), z = o[o.length - 1]; if (z && (z[0] < 0 || z[0] > pageW)) all.push({ e: z, q: 900 + rnd(0, 200) }); }
+      var ends = reach(c, c.x, c.y, d, v, false); if (!ends.length) return;
+      var e = pickEnd(c, ends), len = Math.hypot(e[0] - c.x, e[1] - c.y);
+      if (len < (c.name === "hatch" ? 24 : 22)) return;
+      all.push({ e: e, q: Math.min(len, 600) + rnd(0, 320) - (c.from && Math.hypot(c.from[0] - e[0], c.from[1] - e[1]) < 40 ? 200 : 0) });
+    });
+    all.sort(function (a, b) { return b.q - a.q; });
+    return all.length ? all[0].e : null;
+  }
+
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var put = function (x, y) { return "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)"; };
+  function bit(cls, x, y, w, h, frames, time, delay) {
+    var e = document.createElement("i"); e.className = cls; e.style.cssText = "left:" + (x - w / 2) + "px;top:" + (y - h / 2) + "px;width:" + w + "px;height:" + h + "px";
+    layer.insertBefore(e, layer.firstChild);
+    var a = e.animate(frames, { duration: time, delay: delay, easing: "ease-out", fill: "both" }); a.onfinish = a.oncancel = function () { e.remove(); };
+  }
+  async function glide(c, x, y, e, me) {
+    var X = e[0], Y = e[1], dx = X - x, dy = Y - y, len = Math.hypot(dx, dy), h = c.h * K, dir = dx < 0 ? -1 : 1, time;
+    c.claim = e[2]; c.el.classList.add("on");
+    if (c.name === "castle") {
+      time = 420 + len / (c.speed * (.6 + .4 * K)) * 1000;
+      if (dx) { c.el.classList.toggle("left", dir < 0); c.el.classList.add("side"); c.pic.animate([{ transform: "scaleX(.82)" }, { transform: "none" }], 200);
+        c.pic.animate([{ transform: "none" }, { transform: "rotate(" + 3.5 * dir + "deg)", offset: .22 }, { transform: "rotate(" + 3 * dir + "deg)", offset: .68 }, { transform: "rotate(" + -1.5 * dir + "deg)", offset: .93 }, { transform: "none" }], { duration: time, delay: 120, easing: "ease-in-out" }); }
+      var sw = h * (dx ? .5 : .56), sh = h * .16, gap = dx ? sw : sh * 1.15, n = Math.floor(len / gap), i, f;
+      for (i = 1; i <= n; i++) { f = i / n; bit("rc-square", x + dx * f, y + dy * f - sh * .1, sw - 3, sh, [{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: .95, offset: .6 }, { opacity: 0 }], 1400, Math.max(0, time * (.1 + f * .6) - 320)); }
+      for (i = 0; i < Math.min(9, 3 + len / 60); i++) { f = i / 10; var r = h * rnd(.1, .17), px = x + dx * f - (dx ? dir * h * .3 : rnd(-.25, .25) * h), py = y + dy * f - r * .35;
+        bit("rc-dust", px, py, r, r, [{ transform: "scale(.4)", opacity: 0 }, { opacity: .85, offset: .2 }, { transform: "translate(" + (dx ? -dir * h * .07 : 0) + "px," + -h * .08 + "px) scale(1.2)", opacity: 0 }], 760, 100 + time * f * .8); }
+      await wait(120); if (me !== run) return;
+    } else if (c.name === "hatch") {
+      var hop = Math.max(1, Math.round(len / (30 * K + 6))); time = hop * 520;
+      c.pic.animate([{ transform: "none", easing: "cubic-bezier(.2,.7,.4,1)" }, { transform: "translateY(" + -19 * K + "px)", easing: "cubic-bezier(.6,0,.8,.3)" }, { transform: "none" }], { duration: 520, iterations: hop });
+    } else time = 500 + len / (c.speed * (.6 + .4 * K)) * 1000;
+    var a = c.el.animate([{ transform: put(x, y) }, { transform: put(X, Y) }], { duration: time, easing: c.name === "hatch" ? "linear" : "cubic-bezier(.4,0,.2,1)", fill: "both" });
+    c.move = a; try { await a.finished; } catch (err) { return; }
+    if (me !== run) return;
+    c.el.style.transform = put(X, Y); a.cancel(); c.el.classList.remove("side");
+    if (c.name === "castle" && dx) c.pic.animate([{ transform: "scaleX(.86)" }, { transform: "scale(1.03)", offset: .6 }, { transform: "none" }], 320);
+    c.from = [x, y]; c.x = X; c.y = Y; c.claim = box(c, X, Y, false); c.last = Y;
+  }
+  function away(c) { c.el.classList.remove("on", "side"); c.claim = null; c.on = false; }
+  function unseen(c) { var v = view(); return c.y - c.h * K * .25 < v[0] || c.y - c.h * K * .75 > v[1] || c.x < 0 || c.x > pageW; }
+
+  async function live(c, me, first) {
+    await wait(first);
+    while (me === run) {
+      if (!c.on) {
+        var n = sat && !document.hidden && entry(c);
+        if (!n) { await wait(350); continue; }
+        c.on = true; c.turns = 0; c.from = null;
+        await glide(c, n[0], n[1], n[2], me);
+      } else {
+        for (var t = rnd(900, 2100); t > 0 && me === run && !unseen(c); t -= 150) await wait(150);
+        if (me !== run) return;
+        if (unseen(c)) { away(c); continue; }
+        var e = next(c); c.turns++;
+        if (e) await glide(c, c.x, c.y, e, me);
+        else if (c.name === "hatch") { c.pic.animate([{ transform: "none", easing: "cubic-bezier(.2,.7,.4,1)" }, { transform: "translateY(" + -19 * K + "px)", easing: "cubic-bezier(.6,0,.8,.3)" }, { transform: "none" }], { duration: 520, iterations: 2 }); await wait(1040); }
+        else if (c.turns > 4) { away(c); await wait(400); }
+      }
+    }
+  }
+  function start() { if (!sat) survey(); var me = ++run; cast.forEach(function (c, i) { away(c); live(c, me, 250 + i * 900); }); }
+  function stop() { // fade first (0.3 s, in the style sheet), then put everything away
+    var me = ++run; setTimeout(function () { if (me !== run) return; cast.forEach(function (c) { if (c.move) c.move.cancel(); away(c); }); layer.querySelectorAll("i").forEach(function (e) { e.remove(); }); }, 320);
+  }
+  function now() { if (root.classList.contains("anim-stopped")) stop(); else start(); }
+  document.addEventListener("animation-choice", now);
+
+  // The page changed shape (a resize, or "Peek at the lessons"): mark it out again and bring them back in clear places.
+  var later, size = "";
+  function changed() {
+    var s = root.clientWidth + "x" + main.offsetHeight; if (s === size) return; size = s;
+    clearTimeout(later); later = setTimeout(function () { survey(); if (!root.classList.contains("anim-stopped")) start(); }, 200);
+  }
+  new ResizeObserver(changed).observe(main);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size = ""; changed(); });
 })();
 </script>
 </body>
