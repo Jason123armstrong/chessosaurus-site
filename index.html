@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title>Chessosaurus: dinosaur chess app for children aged 6 to 12, older children and grown-ups too</title>
-<meta name="description" content="A dinosaur chess app for children aged 6 to 12, older children and grown-ups too! Short lessons, a Hint arrow and friendly opponents teach real chess. No ads, no chat.">
+<title>Chessosaurus: dinosaur chess app for children aged 6 to 12</title>
+<meta name="description" content="Friendly dinosaurs teach real chess to ages 6 to 12, and older players too. Free for 3 days on Google Play, then pay once. No adverts, no chat.">
 <link rel="canonical" href="https://www.chessosaurus.com/">
-<meta property="og:title" content="Chessosaurus: a dinosaur chess app for children aged 6 to 12, older children and grown-ups too">
-<meta property="og:description" content="Dinosaurs teach real chess to ages 6 to 12; traditional pieces and tougher opponents for those a little older. For Android and Fire tablets. No ads, no accounts, no tracking.">
+<meta property="og:title" content="Chessosaurus: dinosaur chess app for children aged 6 to 12">
+<meta property="og:description" content="Friendly dinosaurs teach real chess. Free for 3 days on Google Play, then pay once. Pay once on Amazon Fire tablets. No adverts, no accounts, no tracking.">
 <meta property="og:image" content="https://www.chessosaurus.com/img/share.jpg">
 <meta property="og:url" content="https://www.chessosaurus.com/">
 <meta property="og:image:width" content="1200">
@@ -137,7 +137,66 @@ html:not(.moves) .only-moves { display: none !important; }
   100% { transform: translate(var(--x), -92px) scale(1.5); opacity: 0; }
 }
 .moves:not(.anim-stopped) :is(.hearts, .smoke).mv-off * { animation-play-state: paused !important; }
+/* Get the app (Dec 2026): always in reach, as the menu stays at the top. It opens without JavaScript too. */
+.head-row { display: contents; }
+.get-app { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; position: absolute; top: 50%; right: calc((100% - min(1080px, 100% - 32px)) / 2); transform: translateY(-50%); z-index: 6; }
+.get-app summary { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 18px; border-radius: 999px; background: #ffd36a; color: var(--green); font-size: 16px; font-weight: 800; white-space: nowrap; list-style: none; box-shadow: 0 3px 0 #d9a92f; }
+.get-app summary::-webkit-details-marker { display: none; }
+.get-app summary:hover, .get-app[open] summary { background: #ffe08f; }
+.get-panel { position: absolute; right: 0; top: calc(100% + 14px); width: 300px; padding: 16px; display: grid; gap: 12px; background: var(--paper); color: var(--ink); border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 14px 34px rgba(20, 30, 15, .3); text-align: left; }
+.get-app .get-panel p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--ink); text-align: left; }
+.price-flash strong { color: #7a2a06; } /* dark enough to read at phone size */
+.get-panel :focus-visible { outline-color: var(--ink); }
+.get-app summary::after { content: ""; width: 8px; height: 8px; margin-left: 9px; border: solid; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.get-app[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.hero .ios-note { margin: -12px 0 14px; font-size: 15px; font-weight: 600; }
+.gift { margin: 0 0 18px; font-size: 17px; max-width: 46ch; }
+.site-head .main-nav { margin-right: 156px; }
+@media (min-width: 1112px) { .moves .head-anim .anim-btn { border-color: rgba(255, 255, 255, .45); } }
+@media (min-width: 561px) { .price-flash { border-width: 2px; box-shadow: none; } } /* a notice, not a button */
+.site-head .main-nav a { padding-inline: 10px; }
+/* The shop keeps its yellow, as an outline: one filled yellow button in the menu, for the app */
+.site-head .main-nav a.nav-shop { background: transparent; color: #ffd36a; box-shadow: inset 0 0 0 2px #ffd36a; }
+.site-head .main-nav a.nav-shop:hover { background: rgba(255, 211, 106, .08); color: #ffd36a; }
+@media (max-width: 1111px) {
+  .moves .head-anim { position: static; transform: none; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: min(1080px, 100% - 32px); margin-inline: auto; padding: 0 0 6px; position: relative; }
+  .moves .head-anim { border-top: 0; }
+  .moves .head-anim .anim-btn { width: auto; white-space: nowrap; padding: 6px 4px; border: 0; font-size: 15px; }
+  .get-app { position: static; transform: none; margin-left: auto; }
+  .get-app summary { min-height: 44px; }
+  .get-panel { top: calc(100% + 6px); width: min(300px, 100%); }
+  .site-head .main-nav { margin-right: 0; }
+  html, html.moves { scroll-padding-top: 118px; }
+}
+@media (max-width: 560px) { .site-head .main-nav a { padding-inline: 4px; } .site-head .main-nav a.nav-shop { padding-inline: 7px; } }
+@media (max-width: 860px) { .gift { margin-inline: auto; } }
+@media (max-width: 560px) {
+  .hero.play-first .stores { margin-bottom: 9px; }
+  .hero.play-first .ios-note { margin: 0 0 6px; font-size: 13px; line-height: 1.3; }
+  .hero.play-first .price-flash { transform: none; animation: none; border-width: 2px; box-shadow: none; }
+}
+/* Small tablets: the picture alone stands for the name, so the menu keeps to one row */
+@media (min-width: 561px) and (max-width: 739px) { .brand { font-size: 0; gap: 0; } .site-head .main-nav a { padding-inline: 8px; } }
+/* Very large text or a very short screen: the header scrolls away, so the whole store list can be reached */
+@media (max-height: 340px) { .site-head { position: relative; } html, html.moves { scroll-padding-top: 12px; } }
+@media (max-width: 352px) { .get-app summary { padding-inline: 13px; font-size: 15px; } .moves .head-anim .anim-btn { font-size: 14px; gap: 7px; } .site-head .main-nav a { padding-inline: 3px; } .site-head .main-nav a.nav-shop { padding-inline: 5px; } }
 </style>
+<noscript><style>
+/* Without JavaScript the clips still show their pictures */
+video[data-poster="video/tour.webp"] { background: url(video/tour.webp) center / cover; }
+video[data-poster="video/clip-hint.webp"] { background: url(video/clip-hint.webp) center / cover; }
+video[data-poster="video/clip-game.webp"] { background: url(video/clip-game.webp) center / cover; }
+video[data-poster="video/clip-lesson.webp"] { background: url(video/clip-lesson.webp) center / cover; }
+video[data-poster="video/clip-trail.webp"] { background: url(video/clip-trail.webp) center / cover; }
+video[data-poster="video/clip-games.webp"] { background: url(video/clip-games.webp) center / cover; }
+video[data-poster="video/clip-languages.webp"] { background: url(video/clip-languages.webp) center / cover; }
+video[data-poster="video/clip-quiz.webp"] { background: url(video/clip-quiz.webp) center / cover; }
+video[data-poster="video/clip-trophies.webp"] { background: url(video/clip-trophies.webp) center / cover; }
+video[data-poster="video/clip-board3d.webp"] { background: url(video/clip-board3d.webp) center / cover; }
+video[data-poster="video/older.webp"] { background: url(video/older.webp) center / cover; }
+video[data-poster="video/clip-more-lessons.webp"] { background: url(video/clip-more-lessons.webp) center / cover; }
+</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
@@ -155,7 +214,18 @@ html:not(.moves) .only-moves { display: none !important; }
       </ul>
     </nav>
   </div>
+  <div class="head-row">
   <div class="head-anim only-moves"><button class="anim-btn" type="button" data-anim hidden><i aria-hidden="true"></i><span>Stop animation</span></button></div>
+  <details class="get-app">
+    <summary>Get the app</summary>
+    <div class="get-panel">
+      <p><strong>Grown-ups: choose your store</strong></p>
+      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android: free for 3 days, then pay once</small>Google Play</a>
+      <a class="store-btn" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire tablets (UK store): pay once</small>Amazon Appstore</a>
+      <p>iPhone and iPad: not available yet, but on the way.</p>
+    </div>
+  </details>
+  </div>
 </header>
 
 <main id="main">
@@ -166,10 +236,11 @@ html:not(.moves) .only-moves { display: none !important; }
         <p class="tagline">Older children and grown-ups too!</p>
         <p class="first-line"><strong>Learn chess, dinosaur facts and languages together.</strong></p>
         <ul class="stores" aria-label="Get Chessosaurus">
-          <li><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android phones and tablets</small>Google Play</a></li>
-          <li><a class="store-btn" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire tablets (UK store)</small>Amazon Appstore</a></li>
+          <li><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android: 3 days free</small>Google Play</a></li>
+          <li><a class="store-btn" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire (UK store): pay once</small>Amazon Appstore</a></li>
         </ul>
-        <p class="price-flash">Pay once, no subscription: £1.99 in the UK, US$2.99 in the US, C$3.50 in Canada. Elsewhere, see your local store price.</p>
+        <p class="ios-note">iPhone and iPad: not available yet, but on the way.</p>
+        <p class="price-flash"><strong>Grown-ups: try it free for 3 days on Google Play.</strong> Nothing is charged automatically. To keep it, pay once: £1.99, US$2.99 or C$3.50.</p>
       </div>
       <!-- PLAY FIRST (14 Dec 2026): three tiny puzzles, by play.js. Not shown without JavaScript. -->
       <section class="play only-moves" id="play" aria-label="Try a chess move">
@@ -196,12 +267,12 @@ html:not(.moves) .only-moves { display: none !important; }
           <li>No accounts or tracking</li>
           <li>Works offline</li>
         </ul>
+        <p class="gift"><strong>Giving it for Christmas?</strong> Install it from Google Play on the child’s device now, but don’t open it: the 3 free days start when it is first opened. To keep it after that, pay once.</p>
         <div class="hero-cta"><a class="btn" href="#tour-title">▶ Watch the tour</a></div>
         <div class="hero-more">
           <p class="lead">Real chess with friendly dinosaurs for children, and a stronger challenge for those a little older. Short lessons, a Hint arrow and dinosaur opponents teach the real game step by step, for your child, and for you too. Plus learning games and a dino quiz.</p>
-          <p>A Christmas gift idea for families who’d like to learn chess together.</p>
           <p class="soon"><strong>Out now</strong> on Google Play and the Amazon Appstore. A new version for iPhone and iPad is on its way. Follow Chessosaurus on YouTube or Facebook to hear when it arrives.</p>
-          <p class="small-note">Outside the UK, search your local Amazon Appstore for Chessosaurus.</p>
+          <p class="small-note">The free trial is on Google Play only: on the Amazon Appstore, pay once before download. Amazon shows its price before you buy. No subscription in either store. Outside the UK, search your local Amazon Appstore for Chessosaurus.</p>
         </div>
       </div>
       <noscript>
@@ -216,7 +287,7 @@ html:not(.moves) .only-moves { display: none !important; }
     <div class="wrap tour">
       <h2 id="tour-title">Take the tour</h2>
       <figure class="tour-video">
-        <video controls preload="none" playsinline poster="video/tour.webp" width="1280" height="720" aria-describedby="tour-cap">
+        <video controls preload="none" playsinline data-poster="video/tour.webp" width="1280" height="720" aria-describedby="tour-cap">
           <source src="video/tour.mp4" type="video/mp4">
         </video>
         <figcaption id="tour-cap"><strong>The tour</strong> A real game in 2D and 3D, the pieces and boards to choose from, a lesson, Hint, the dino quiz with a second language, Dino games, the dinosaurs to beat and two players on one device, all from the real app, with sound. The tour also shows the set screen in Settings. Jade and Gold, Little Crowns and the stone and vine boards are available now on Google Play and the Amazon Appstore. The vine board is for tablets. Also on <a href="https://youtu.be/YiSOCrEJs9w" rel="noopener noreferrer">YouTube</a>.</figcaption>
@@ -254,7 +325,7 @@ html:not(.moves) .only-moves { display: none !important; }
       </div>
       <figure class="frame clip">
         <div class="clip-box">
-          <video src="video/clip-hint.mp4" poster="video/clip-hint.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-hint"></video>
+          <video src="video/clip-hint.mp4" data-poster="video/clip-hint.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-hint"></video>
           <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
         </div>
         <figcaption id="cap-hint"><strong>Stuck? Tap Hint</strong> Hint shows a good move, and the child still makes the move themselves.</figcaption>
@@ -269,14 +340,14 @@ html:not(.moves) .only-moves { display: none !important; }
       <div class="pair">
         <figure class="frame clip">
         <div class="clip-box">
-          <video src="video/clip-game.mp4" poster="video/clip-game.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-game"></video>
+          <video src="video/clip-game.mp4" data-poster="video/clip-game.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-game"></video>
           <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
         </div>
         <figcaption id="cap-game"><strong>A real game</strong> A game against a dinosaur opponent, with kind words along the way: “Good move!” and “Nice capture!”</figcaption>
       </figure>
         <figure class="frame clip">
         <div class="clip-box">
-          <video src="video/clip-lesson.mp4" poster="video/clip-lesson.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-lesson"></video>
+          <video src="video/clip-lesson.mp4" data-poster="video/clip-lesson.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-lesson"></video>
           <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
         </div>
         <figcaption id="cap-lesson"><strong>Lessons that show the way</strong> The first lesson: glowing squares show where the Hatchling Pawn can go.</figcaption>
@@ -295,7 +366,7 @@ html:not(.moves) .only-moves { display: none !important; }
       </div>
       <figure class="frame clip">
         <div class="clip-box">
-          <video src="video/clip-trail.mp4" poster="video/clip-trail.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-trail"></video>
+          <video src="video/clip-trail.mp4" data-poster="video/clip-trail.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-trail"></video>
           <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
         </div>
         <figcaption id="cap-trail"><strong>The Dino trail</strong> Learn, solve puzzles, collect stars, unlock the next stop.</figcaption>
@@ -312,7 +383,7 @@ html:not(.moves) .only-moves { display: none !important; }
       </div>
       <figure class="frame clip">
         <div class="clip-box">
-          <video src="video/clip-games.mp4" poster="video/clip-games.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-games"></video>
+          <video src="video/clip-games.mp4" data-poster="video/clip-games.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-games"></video>
           <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
         </div>
         <figcaption id="cap-games"><strong>Dino games</strong> Languages, maths, science, memory and chess skills on picture tiles, with no timers.</figcaption>
@@ -329,14 +400,14 @@ html:not(.moves) .only-moves { display: none !important; }
       <div class="pair">
         <figure class="frame clip">
         <div class="clip-box">
-          <video src="video/clip-languages.mp4" poster="video/clip-languages.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-languages"></video>
+          <video src="video/clip-languages.mp4" data-poster="video/clip-languages.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-languages"></video>
           <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
         </div>
         <figcaption id="cap-languages"><strong>Pick a second language</strong> Tap the flag button and choose a language: questions and lessons then show it under the first, with a speak button for each.</figcaption>
       </figure>
         <figure class="frame clip">
         <div class="clip-box">
-          <video src="video/clip-quiz.mp4" poster="video/clip-quiz.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-quiz"></video>
+          <video src="video/clip-quiz.mp4" data-poster="video/clip-quiz.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-quiz"></video>
           <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
         </div>
         <figcaption id="cap-quiz"><strong>A second language at once</strong> A quiz question in English and a second language, then the answer and a fun fact in both.</figcaption>
@@ -354,7 +425,7 @@ html:not(.moves) .only-moves { display: none !important; }
       </div>
       <figure class="frame clip">
         <div class="clip-box">
-          <video src="video/clip-trophies.mp4" poster="video/clip-trophies.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-trophies"></video>
+          <video src="video/clip-trophies.mp4" data-poster="video/clip-trophies.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-trophies"></video>
           <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
         </div>
         <figcaption id="cap-trophies"><strong>The Trophy room</strong> Stickers to earn at a child’s own pace, with no streaks or countdowns.</figcaption>
@@ -371,7 +442,7 @@ html:not(.moves) .only-moves { display: none !important; }
       </div>
       <figure class="frame clip">
         <div class="clip-box">
-          <video src="video/clip-board3d.mp4" poster="video/clip-board3d.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-board3d"></video>
+          <video src="video/clip-board3d.mp4" data-poster="video/clip-board3d.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-board3d"></video>
           <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
         </div>
         <figcaption id="cap-board3d"><strong>A board to turn in 3D</strong> Drag to turn the board and see the dinosaurs from any side.</figcaption>
@@ -389,7 +460,7 @@ html:not(.moves) .only-moves { display: none !important; }
       </div>
       <figure class="frame clip wide-clip">
         <div class="clip-box">
-          <video src="video/older.mp4" poster="video/older.webp" width="1280" height="720" muted loop playsinline preload="none" data-clip aria-describedby="cap-older"></video>
+          <video src="video/older.mp4" data-poster="video/older.webp" width="1280" height="720" muted loop playsinline preload="none" data-clip aria-describedby="cap-older"></video>
           <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
         </div>
         <figcaption id="cap-older"><strong>For players a little older</strong> This clip shows Little Crowns and Jade and Gold in 3D, then Little Crowns on the vine board (tablets). Also on <a href="https://youtu.be/pPMccdVTOkM" rel="noopener noreferrer">YouTube</a>.</figcaption>
@@ -528,7 +599,7 @@ html:not(.moves) .only-moves { display: none !important; }
           <p class="path-sub"><strong>Lessons in the app now, and more to come.</strong> The new levels go back over the basics, then go further.</p>
           <figure class="reveal-video clip">
             <div class="clip-box">
-              <video src="video/clip-more-lessons.mp4" poster="video/clip-more-lessons.webp" width="540" height="1172" muted loop playsinline preload="none" data-clip aria-describedby="cap-more-lessons"></video>
+              <video src="video/clip-more-lessons.mp4" data-poster="video/clip-more-lessons.webp" width="540" height="1172" muted loop playsinline preload="none" data-clip aria-describedby="cap-more-lessons"></video>
               <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
             </div>
             <figcaption id="cap-more-lessons"><strong>A first look</strong> The lesson list we are building, from Level 1 to Level 3, filmed in a test version of the app. Coming as app updates.</figcaption>
@@ -562,7 +633,7 @@ html:not(.moves) .only-moves { display: none !important; }
           <li>No timers, streaks or nagging</li>
           <li>Works fully offline; the app’s internet setting starts off</li>
           <li>A grown-up check before anything leaves the app</li>
-          <li>Children never see a price or a buy button</li>
+          <li>In the app, children never see a price or a buy button</li>
         </ul>
       </div>
     </div>
@@ -572,10 +643,10 @@ html:not(.moves) .only-moves { display: none !important; }
     <div class="wrap closing">
       <img src="img/icon-180.png" alt="" width="96" height="96" loading="lazy">
       <h2 id="close-title">Out now on Google Play and Amazon</h2>
-      <p class="intro">Chessosaurus is available for Android phones and tablets in the UK, US and Canada, and for Amazon Fire tablets. Pay once, no subscription: £1.99 in the UK, US$2.99 in the US, C$3.50 in Canada. Elsewhere, see your local store price.</p>
+      <p class="intro">Chessosaurus is available for Android phones and tablets in the UK, US and Canada, and for Amazon Fire tablets. On Google Play, try it free for 3 days. Nothing is charged automatically. To keep it, pay once: £1.99 in the UK, US$2.99 in the US, C$3.50 in Canada. On Amazon, pay once before download, at the price shown in your local store. No subscription in either store.</p>
       <ul class="stores centre" aria-label="Get Chessosaurus">
-        <li><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android phones and tablets</small>Google Play</a></li>
-        <li><a class="store-btn" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire tablets (UK store)</small>Amazon Appstore</a></li>
+        <li><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android: 3 days free</small>Google Play</a></li>
+        <li><a class="store-btn" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire (UK store): pay once</small>Amazon Appstore</a></li>
       </ul>
       <p class="launch-news centre">For news, follow us on <a href="https://www.youtube.com/@chessosaurusapp" rel="noopener noreferrer">YouTube</a> or <a href="https://www.facebook.com/chessosaurusapp" rel="noopener noreferrer">Facebook</a>.</p>
     </div>
@@ -655,6 +726,21 @@ html:not(.moves) .only-moves { display: none !important; }
   </div>
 </footer>
 <script>
+// Preview pictures: each one loads a little before its clip comes into view, not all at once when the page opens.
+(function () {
+  var all = document.querySelectorAll("[data-poster]");
+  function show(v) { v.poster = v.dataset.poster; }
+  if (!("IntersectionObserver" in window)) { all.forEach(show); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }); }, { rootMargin: "800px 0px" });
+  all.forEach(function (v) { io.observe(v); });
+})();
+// Get the app: Escape, or a tap anywhere else, closes the list of stores.
+(function () {
+  var get = document.querySelector(".get-app"); if (!get) return;
+  document.addEventListener("pointerdown", function (e) { if (get.open && !get.contains(e.target)) get.open = false; });
+  get.addEventListener("focusout", function (e) { if (e.relatedTarget && !get.contains(e.relatedTarget)) get.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && get.open) { get.open = false; get.querySelector("summary").focus(); } });
+})();
 // Clips: only the clip most in view plays, each has a pause button, and nothing plays on its own
 // for reduced motion or Data Saver (the clip then shows its normal controls instead).
 (function () {
@@ -843,7 +929,7 @@ html:not(.moves) .only-moves { display: none !important; }
   if ("ResizeObserver" in window) new ResizeObserver(soon).observe(main); else addEventListener("resize", soon);
 })();
 </script>
-<script src="play.js?v=20261214"></script>
+<script src="play.js?v=20261214b"></script>
 <script>if (!document.querySelector(".pf-sq")) document.getElementById("play").hidden = true; // no game, so no empty board</script>
 <script>
 // ROAM: Blue, the Hatchling and Castle Dino travel round the whole page.

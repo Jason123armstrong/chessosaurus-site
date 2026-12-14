@@ -161,7 +161,7 @@
   // "Grown-ups: get the app": the page's own two store buttons, shown on the finished board.
   var card = $(".pf-card"), get = $(".pf-get");
   function shop(open) {
-    if (open && !card.querySelector(".store-btn")) document.querySelectorAll(".hero .stores .store-btn").forEach(function (a) { card.querySelector("div").appendChild(a.cloneNode(true)); });
+    if (open && !card.querySelector(".store-btn")) document.querySelectorAll(".get-panel .store-btn").forEach(function (a) { card.querySelector("div").appendChild(a.cloneNode(true)); });
     card.hidden = !open; get.setAttribute("aria-expanded", open ? "true" : "false"); board.style.visibility = open ? "hidden" : "";
   }
   get.addEventListener("click", function () { shop(card.hidden); if (!card.hidden) card.querySelector(".store-btn").focus(); });
