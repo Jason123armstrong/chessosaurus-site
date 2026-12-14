@@ -59,6 +59,14 @@
 .hearts span { position: absolute; left: 50%; bottom: 0; width: var(--s); margin-left: calc(var(--s) / -2); opacity: 0; }
 .hearts svg { display: block; width: 100%; height: auto; }
 
+/* Words that were a little too faint (14 Dec 2026). Here, not in style.css, so no other page changes. */
+a:hover { color: var(--orange-dark); }
+.cast-row figcaption { color: var(--green); }
+.shop-promo { background: #1d5d99; }
+/* The hearts not in use take no part in the page, so it never counts as jumping while it loads. */
+.moves:not(.anim-stopped) .hearts { visibility: hidden; }
+.moves:not(.anim-stopped) .hearts .on { visibility: visible; }
+
 @keyframes sway { from { transform: translateX(-16px) rotate(-7deg); } to { transform: translateX(16px) rotate(7deg); } }
 
 /* Stopped by the button, or out of sight: everything holds still. */
@@ -242,7 +250,7 @@ html:not(.moves) .only-moves { display: none !important; }
       <div class="feature-text">
         <h2 id="nochess-title">No chess? No problem</h2>
         <p class="intro">A short “How to play” starts them off. On the Hatchling board, a tap on <strong>Hint</strong> shows an arrow for a good move and green squares where a piece is safe. The child still makes the move.</p>
-        <p class="intro">A gentle “Careful!” comes up before a piece is left where it can be taken. When a game doesn’t go their way, the dinosaurs say “Well played!” and point out something they did well.</p>
+        <p class="intro">With Advice on, a gentle “Heads up!” comes up before a piece is left where it can be taken. When a game doesn’t go their way, the dinosaurs say “Well played!” and point out something they did well.</p>
       </div>
       <figure class="frame clip">
         <div class="clip-box">
@@ -281,7 +289,7 @@ html:not(.moves) .only-moves { display: none !important; }
     <div class="wrap feature flip">
       <div class="feature-text">
         <h2 id="path-title">From a first move to a tricky puzzle</h2>
-        <p class="intro"><strong>The Dino trail</strong> gives a beginner a clear next step: learn a piece, play a little game with it, collect stars, move on.</p>
+        <p class="intro"><strong>The Dino trail</strong> gives a beginner a clear next step: a short lesson, some puzzles, stars to collect, then on to the next stop.</p>
         <p class="intro"><strong>Chess puzzles</strong> give focused practice once the moves are known.</p>
         <p class="intro"><strong>Dinosaurs to beat.</strong> Each computer level is a character, not a number, from the Baby Dino who plays almost at random up to the T. Rex King.</p>
       </div>
@@ -290,7 +298,7 @@ html:not(.moves) .only-moves { display: none !important; }
           <video src="video/clip-trail.mp4" poster="video/clip-trail.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-trail"></video>
           <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
         </div>
-        <figcaption id="cap-trail"><strong>The Dino trail</strong> Learn a piece, play with it, collect stars, unlock the next dinosaur.</figcaption>
+        <figcaption id="cap-trail"><strong>The Dino trail</strong> Learn, solve puzzles, collect stars, unlock the next stop.</figcaption>
       </figure>
     </div>
   </section>
@@ -480,7 +488,7 @@ html:not(.moves) .only-moves { display: none !important; }
     <div class="wrap">
       <p class="kicker">Lessons that grow with your child</p>
       <h2 id="reveal-title">Chess lessons are already in the app. 30+ more are on the way.</h2>
-      <p class="reveal-sub">Chessosaurus already teaches the basics, step by step. We are now building over 30 new lessons that carry on from there, from first wins to tactics and endgames. They will arrive as app updates, <strong>included in your one-off purchase</strong>, with nothing more to buy.</p>
+      <p class="reveal-sub">Chessosaurus already teaches the basics, step by step. We are now building over 30 new lessons that go back over the basics, then go further: first wins, tactics and endgames. They will arrive as app updates, <strong>included in your one-off purchase</strong>, with nothing more to buy.</p>
       <div class="today-strip" aria-labelledby="today-title">
         <p class="step-tag">✓ Already in the app today</p>
         <h3 id="today-title">The basics</h3>
@@ -497,7 +505,7 @@ html:not(.moves) .only-moves { display: none !important; }
             <li><b>When and how to castle:</b> “Can the King castle?” puzzles that explain the four rules.</li>
             <li><b>Keep your King safe:</b> puzzles about which square is safe for the King.</li>
             <li><b>The Hint arrow:</b> shows a good move whenever a player is stuck.</li>
-            <li><b>The Dino trail:</b> a lesson, a challenge and puzzles at every stop.</li>
+            <li><b>The Dino trail:</b> a lesson and puzzles at every stop.</li>
             <li><b>“One thing from your game”:</b> after each game, one tip from that game to practise.</li>
           </ul>
         </details>
@@ -517,7 +525,7 @@ html:not(.moves) .only-moves { display: none !important; }
         <div class="reveal-path" id="reveal-path">
           <p class="path-title">Building on the lessons already in the app</p>
           <p class="path-sub">From first moves to real chess tactics</p>
-          <p class="path-sub"><strong>Lessons in the app now, and more to come.</strong> Each new level picks up where the first lessons leave off.</p>
+          <p class="path-sub"><strong>Lessons in the app now, and more to come.</strong> The new levels go back over the basics, then go further.</p>
           <figure class="reveal-video clip">
             <div class="clip-box">
               <video src="video/clip-more-lessons.mp4" poster="video/clip-more-lessons.webp" width="540" height="1172" muted loop playsinline preload="none" data-clip aria-describedby="cap-more-lessons"></video>
@@ -552,7 +560,7 @@ html:not(.moves) .only-moves { display: none !important; }
           <li>No accounts, no tracking</li>
           <li>No chat and no messages between players</li>
           <li>No timers, streaks or nagging</li>
-          <li>Works fully offline; the internet is off until a grown-up turns it on</li>
+          <li>Works fully offline; the app’s internet setting starts off</li>
           <li>A grown-up check before anything leaves the app</li>
           <li>Children never see a price or a buy button</li>
         </ul>
@@ -657,7 +665,8 @@ html:not(.moves) .only-moves { display: none !important; }
     var b = v.parentNode.querySelector(".video-toggle");
     if (!b) return;
     b.textContent = v.paused ? "▶" : "❚❚";
-    b.setAttribute("aria-label", v.paused ? "Play this clip" : "Pause this clip");
+    var name = v.closest("figure").querySelector("figcaption strong");
+    b.setAttribute("aria-label", (v.paused ? "Play this clip" : "Pause this clip") + (name ? ": " + name.textContent : ""));
   }
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   if (still || save || !("IntersectionObserver" in window)) { clips.forEach(function (v) { v.controls = true; }); return; }
