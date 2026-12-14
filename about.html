@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>About the developer of Chessosaurus</title>
+<meta name="description" content="Why I made Chessosaurus: a first chess match at 16, a nephew’s huge grin, a love of dinosaurs, and how the languages in the app were made.">
+<link rel="canonical" href="https://www.chessosaurus.com/about.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://www.chessosaurus.com/about.html","url":"https://www.chessosaurus.com/about.html","name":"About the developer of Chessosaurus","inLanguage":"en-GB","isPartOf":{"@id":"https://www.chessosaurus.com/#site"},"about":{"@id":"https://www.chessosaurus.com/#maker"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Chessosaurus","item":"https://www.chessosaurus.com/"},{"@type":"ListItem","position":2,"name":"About the developer","item":"https://www.chessosaurus.com/about.html"}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chessosaurus">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="About the developer of Chessosaurus">
+<meta property="og:description" content="Why I made Chessosaurus: a first chess match at 16, a nephew’s huge grin, a love of dinosaurs, and how the languages in the app were made.">
+<meta property="og:url" content="https://www.chessosaurus.com/about.html">
+<meta property="og:image" content="https://www.chessosaurus.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Chessosaurus icon: a smiling green dinosaur holding a golden chess king">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chessosaurusapp">
+<meta name="theme-color" content="#24521a">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261214">
+<link rel="stylesheet" href="home.css?v=20261215">
+<script>
+// Movement (the volcano, the walking dinosaurs, the clips): on, unless this visitor pressed "Stop animation" or their device asks for less motion.
+// Set before anything is drawn, so the page never jumps.
+(function (d) {
+  var kept = null; try { kept = sessionStorage.getItem("chessosaurus-animation"); } catch (e) {}
+  d.classList.add("moves");
+  if (kept === "stopped" || (kept !== "on" && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("anim-stopped");
+})(document.documentElement);
+</script>
+<style>
+.dev-photo { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 18px 40px rgba(36, 82, 26, .22); margin: 0 0 26px; }
+@media (min-width: 760px) { .dev-photo { float: right; width: 340px; margin: 8px 0 24px 34px; } }
+.dev-last { font: 600 1.5rem/1.25 var(--head); color: var(--green); margin-top: 28px; }
+</style>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./"><img src="img/icon-32.png" srcset="img/icon-80.png 2x" alt="" width="40" height="40">Chessosaurus</a>
+    <nav class="main-nav" id="menu" aria-label="Main">
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="grown-ups.html">For grown-ups</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="help.html">Help</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li class="shop-li"><a class="nav-shop" href="shop.html">Shop</a></li>
+        <li class="anim-li"><button class="head-btn anim-btn" type="button" data-anim hidden><i aria-hidden="true"></i><span>Stop animation</span></button></li>
+      </ul>
+    </nav>
+    <a class="head-shop" href="shop.html">Shop</a>
+    <details class="get-app">
+      <summary>Get the app</summary>
+      <div class="get-panel">
+        <p><strong>Grown-ups: choose your store</strong></p>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android: 3 days free, then pay once</small>Google Play</a>
+        <a class="store-btn second" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire tablets (UK store): pay once</small>Amazon Appstore</a>
+        <p>iPhone and iPad: not available yet, but on the way.</p>
+      </div>
+    </details>
+    <button class="head-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>About the developer</h1>
+      <p>Chess, dinosaurs, and why I made Chessosaurus.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap prose">
+      <img class="dev-photo" src="img/developer-800.webp" srcset="img/developer-480.webp 480w, img/developer-800.webp 800w" sizes="(min-width: 760px) 340px, calc(100vw - 40px)" alt="The developer of Chessosaurus, smiling in sunglasses and a blue T-shirt, crouching on a sunny beach beside a German shepherd dog" width="800" height="800" fetchpriority="high">
+      <p>I came to chess late. A work colleague showed me the game when I was 16, and within a month I was playing in competitions. My first game was in an adult league, against a <span class="nb">14-year-old</span>, and I got destroyed. A few weeks later I won my first game. I still remember that buzz.</p>
+      <p>Years later I felt it again, but this time through someone else. I’d spent hours teaching one of my nephews, and I took him to his first chess competition. Boy, did it pay off when I watched his face change. It was the same look I must have had after my first win: surprise first, then a huge grin. I was probably prouder than he was. Moments like that are why I wanted to make this app.</p>
+
+      <h2>Dinosaurs, and why languages</h2>
+      <p>As a child I was mad about dinosaurs. I could tell you the names of far too many of them, and I never really grew out of it.</p>
+      <p>At school I did well in almost every subject, but not languages. I started French at 12. The other kids had started earlier and were way ahead of me. It wasn’t that I couldn’t learn. It never clicked, and nobody made it fun. That’s the main reason I put languages in this app. It isn’t a language course, but I really hope it helps some kids start their language journey.</p>
+      <p>I’ve helped other kids learn since I was young, in school and outside it (certainly not languages, though!). I loved teaching my nephews all sorts of things. Later, at work, I trained and mentored staff.</p>
+      <p>So the app is calm on purpose. Alongside the chess lessons there are maths games, memory games, a dinosaur quiz and more, so learning feels like fun and not a test.</p>
+
+      <h2>How the languages were made</h2>
+      <p>Hiring professional translators for every lesson, quiz and game would have pushed the price up, or meant leaving languages out. AI made it possible to include them. I’ll be upfront: the language text was written with AI tools and checked by other AI models. No native speaker has checked it yet, so if you spot a mistake, please <a href="help.html">tell me</a>. I didn’t translate it myself (I guarantee you would not want that).</p>
+
+      <h2>Where it goes from here</h2>
+      <p>The app will keep improving with your feedback. More lessons are planned. They’ll come as app updates, included in your <span class="nb">one-off</span> purchase.</p>
+      <p>It’s built for children aged 6 to 12, and for those a little older too. Check out <a href="features.html">the other boards</a>, and meet Blue, the bishop in the tall blue hat.</p>
+      <p class="dev-last">I really wish I’d had this app as a child.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>© 2026 <a href="https://cumbernauldsoftwaresolutions.com/">Cumbernauld Software Solutions Ltd</a><br>Made in Scotland for families everywhere.<br>Registered in Scotland, company number SC717373. Registered office: 26 Wellesley Drive, Cumbernauld, Glasgow, G68 9PG.</div>
+    <ul>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="grown-ups.html">For grown-ups</a></li>
+      <li><a href="privacy.html">Privacy policy</a></li>
+      <li><a href="faq.html">FAQ and how-to guides</a></li>
+      <li><a href="help.html">Help and contact</a></li>
+      <li><a href="about.html">About the developer</a></li>
+    </ul>
+    <nav class="follow" id="follow" aria-label="Follow Chessosaurus">
+      <p class="follow-label"><strong>For grown-ups:</strong> follow Chessosaurus for news</p>
+      <p class="follow-label">Find us as <strong>@chessosaurusapp</strong> on Facebook, YouTube, Instagram, X and Pinterest, and <strong>@chessosaurus</strong> on TikTok.</p>
+      <ul>
+        <li><a href="https://www.facebook.com/chessosaurusapp" rel="noopener noreferrer" aria-label="Facebook (opens the Facebook website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#facebook"></use></svg><span>Facebook</span></a></li>
+        <li><a href="https://www.instagram.com/chessosaurusapp/" rel="noopener noreferrer" aria-label="Instagram (opens the Instagram website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#instagram"></use></svg><span>Instagram</span></a></li>
+        <li><a href="https://www.youtube.com/@chessosaurusapp" rel="noopener noreferrer" aria-label="YouTube (opens the YouTube website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#youtube"></use></svg><span>YouTube</span></a></li>
+        <li><a href="https://www.tiktok.com/@chessosaurus" rel="noopener noreferrer" aria-label="TikTok (opens the TikTok website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#tiktok"></use></svg><span>TikTok</span></a></li><li><a href="https://www.pinterest.com/chessosaurusapp/" rel="noopener noreferrer" aria-label="Pinterest (opens the Pinterest website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#pinterest"></use></svg><span>Pinterest</span></a></li>
+        <li><a href="https://x.com/chessosaurusapp" rel="noopener noreferrer" aria-label="X (Twitter) (opens the X website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#x"></use></svg><span>X (Twitter)</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<script src="home.js?v=20261214"></script>
+</body>
+</html>

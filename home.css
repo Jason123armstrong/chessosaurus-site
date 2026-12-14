@@ -48,7 +48,9 @@ html.anim-stopped { scroll-behavior: auto; }
 .get-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(320px, 100%); padding: 18px; display: grid; gap: 12px; background: var(--paper); color: var(--ink); border-radius: 20px; box-shadow: 0 18px 44px rgba(20, 30, 15, .34); }
 .get-app .get-panel p { margin: 0; font-size: 1rem; line-height: 1.4; color: var(--ink); }
 .get-panel :focus-visible { outline-color: var(--ink); }
-@media (max-width: 1180px) and (min-width: 1020px) { .head-btn.anim-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* Seven links since About was added: a little less room round each on smaller computers, so the header stays one row. */
+@media (max-width: 1119px) and (min-width: 1020px) { .site-head .main-nav a { padding-inline: 8px; } }
+@media (max-width: 1279px) and (min-width: 1020px) { .head-btn.anim-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 1019px) {
   .site-head .bar { min-height: 62px; gap: 4px; }
   .moves .shop-li { display: none; } .moves .head-shop { display: flex; margin-right: 4px; }
