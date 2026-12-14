@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title>Chessosaurus: dinosaur chess app for children aged 6 to 12</title>
+<title>Chessosaurus: dinosaur chess app for kids aged 6 to 12</title>
 <meta name="description" content="Friendly dinosaurs teach real chess to ages 6 to 12, and older players too. Free for 3 days on Google Play, then pay once. No adverts, no chat.">
 <link rel="canonical" href="https://www.chessosaurus.com/">
 <meta property="og:title" content="Chessosaurus: dinosaur chess app for children aged 6 to 12">
-<meta property="og:description" content="Friendly dinosaurs teach real chess. Free for 3 days on Google Play, then pay once. Pay once on Amazon Fire tablets. No adverts, no accounts, no tracking.">
+<meta property="og:description" content="Friendly dinosaurs teach real chess to ages 6 to 12. Android: free for 3 days, then pay once. Amazon Fire tablets: pay once. No adverts, no accounts, no tracking.">
 <meta property="og:image" content="https://www.chessosaurus.com/img/share.jpg">
 <meta property="og:url" content="https://www.chessosaurus.com/">
 <meta property="og:image:width" content="1200">
@@ -28,14 +28,17 @@
     {"@type":"VideoObject","@id":"https://www.chessosaurus.com/#tour","name":"Chessosaurus: the tour","description":"A Chessosaurus tour showing a game in 2D and 3D, the piece sets and boards, the set screen in Settings, a lesson, hints, the quiz, Dino games and two players on one device. Jade and Gold, Little Crowns and the stone and vine boards are available now on Google Play and the Amazon Appstore. The vine board is for tablets.","thumbnailUrl":"https://www.chessosaurus.com/video/tour.jpg","uploadDate":"2026-12-03T12:00:00+00:00","duration":"PT1M53S","contentUrl":"https://www.chessosaurus.com/video/tour.mp4","inLanguage":"en-GB","isFamilyFriendly":true,"publisher":{"@id":"https://www.chessosaurus.com/#maker"}}
   ]
 }</script>
-<meta name="theme-color" content="#2e5a1e">
+<meta name="theme-color" content="#24521a">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=20261214">
+<link rel="stylesheet" href="home.css?v=20261214">
 <script>
-// Blue, the Hatchling, Castle Dino and the volcano's hearts: on, unless this visitor pressed "Stop animation" or their device asks for less motion.
+// Movement (the volcano, the walking dinosaurs, the clips): on, unless this visitor pressed "Stop animation" or their device asks for less motion.
 // Set before anything is drawn, so the page never jumps.
 (function (d) {
   var kept = null; try { kept = sessionStorage.getItem("chessosaurus-animation"); } catch (e) {}
@@ -43,210 +46,76 @@
   if (kept === "stopped" || (kept !== "on" && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("anim-stopped");
 })(document.documentElement);
 </script>
-<style>
-/* The Stop animation button */
-.anim-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 20px; border: 2px solid var(--green); border-radius: 999px; background: #fff; color: var(--green); font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
-.anim-btn:hover { background: #eef3e6; }
-.anim-btn[hidden] { display: none; }
-.anim-btn i { width: 14px; height: 14px; border-inline: 5px solid currentColor; }
-.anim-stopped .anim-btn i { width: 0; height: 0; border-block: 8px solid transparent; border-inline: 13px solid currentColor; border-inline-end: 0; }
-
-/* The volcano at the bottom, and the hearts behind the words */
-.volcano { position: relative; height: 260px; margin-top: 8px; }
-.moves .site-foot { margin-top: 0; }
-.volcano svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-.hearts { position: absolute; left: 0; right: 0; bottom: 168px; height: 1500px; overflow: hidden; pointer-events: none; z-index: 0; }
-.hearts span { position: absolute; left: 50%; bottom: 0; width: var(--s); margin-left: calc(var(--s) / -2); opacity: 0; }
-.hearts svg { display: block; width: 100%; height: auto; }
-
-/* Words that were a little too faint (14 Dec 2026). Here, not in style.css, so no other page changes. */
-a:hover { color: var(--orange-dark); }
-.cast-row figcaption { color: var(--green); }
-.shop-promo { background: #1d5d99; }
-/* The hearts not in use take no part in the page, so it never counts as jumping while it loads. */
-.moves:not(.anim-stopped) .hearts { visibility: hidden; }
-.moves:not(.anim-stopped) .hearts .on { visibility: visible; }
-
-@keyframes sway { from { transform: translateX(-16px) rotate(-7deg); } to { transform: translateX(16px) rotate(7deg); } }
-
-/* Stopped by the button, or out of sight: everything holds still. */
-.mv-off *, .anim-stopped .hearts *, .anim-stopped .hero-art img, .anim-stopped .price-flash { animation-play-state: paused !important; }
-
-/* ROAM: the three travellers. The layer is behind the words (z-index 1 against 2), in front of the hearts (0), and can't be tapped. */
-/* Without JavaScript none of this is shown: the page is as it was before. */
-html:not(.moves) .only-moves { display: none !important; }
-.moves body { position: relative; }
-.moves main > * > .wrap, .moves main > section > .wrap { position: relative; z-index: 2; }
-/* A little more room between the sections: their "ranks" across the page */
-.moves main > section { padding-block: 92px; }
-.moves .head-anim { position: absolute; top: 50%; left: calc((100% - min(1080px, 100% - 32px)) / 2 + 222px); transform: translateY(-50%); }
-.moves .head-anim .anim-btn { border-color: #ffd36a; background: transparent; color: #fff; font-size: 16px; padding: 6px 16px; }
-.moves .head-anim .anim-btn:hover { background: rgba(255, 255, 255, .14); }
-@media (max-width: 1020px) {
-  /* No room in the menu: the button gets its own slim row under it, so it never lies over the page */
-  .moves .head-anim { position: static; transform: none; text-align: center; min-height: 44px; border-top: 1px solid rgba(255, 255, 255, .18); }
-  .moves .head-anim .anim-btn { border: 0; border-radius: 0; width: 100%; justify-content: center; font-size: 15px; }
-  .moves .head-anim .anim-btn i { border-color: currentColor; }
-  .moves.anim-stopped .head-anim .anim-btn i { border-block-color: transparent; }
-  html.moves { scroll-padding-top: 108px; }
-}
-@media (max-width: 700px) { .moves main > section { padding-block: 60px; } }
-.roam { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; transition: opacity .3s; }
-.moves .hearts, .moves .smoke { transition: opacity .3s, visibility 0s; }
-.anim-stopped .roam, .moves.anim-stopped .hearts, .moves.anim-stopped .smoke { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
-.rc { position: absolute; left: 0; top: 0; width: 0; height: 0; visibility: hidden; --h: calc(var(--k, 1) * var(--tall)); }
-.rc.on { visibility: visible; }
-.rc.castle { --tall: 132px; } .rc.blue { --tall: 128px; } .rc.hatch { --tall: 92px; }
-@media (max-width: 1099px) { .rc { --k: .82; } }
-@media (max-width: 699px) { .rc { --k: .62; } }
-.rc::before { content: ""; position: absolute; left: calc(var(--h) * -.3); top: calc(var(--h) * -.07); width: calc(var(--h) * .6); height: calc(var(--h) * .12); border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 30, 15, .42), rgba(20, 30, 15, 0)); }
-.rc.blue::before, .rc.hatch::before { left: calc(var(--h) * -.2); width: calc(var(--h) * .4); }
-.rc-pic { position: absolute; left: 0; bottom: 0; width: 0; height: var(--h); transform-origin: 0 100%; }
-.rc-pic img { position: absolute; bottom: 0; left: 0; height: var(--h); width: auto; max-width: none; transform: translateX(-50%); transition: opacity .12s; }
-.castle .s { transform: translateX(-56.5%); opacity: 0; }
-.castle.side .s { opacity: 1; } .castle.side .f { opacity: 0; }
-.castle.left .s { transform: scaleX(-1) translateX(-56.5%); transform-origin: 0 50%; }
-.castle.left .f { transform: scaleX(-1) translateX(-51.6%); transform-origin: 0 50%; }
-.roam i { position: absolute; pointer-events: none; }
-.rc-square { border: 2px solid #12b9dc; border-radius: 2px; background: rgba(90, 225, 255, .42); box-shadow: 0 0 8px #22cdee, inset 0 0 6px #fff; }
-.rc-dust { border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffaf0, #e3d3b6 60%, rgba(214, 193, 160, 0) 72%); }
-
-/* The volcano's smoke: a soft pink cloud that breaks up into small hearts */
-.smoke { position: absolute; left: 50%; bottom: 160px; width: 0; height: 0; z-index: 1; pointer-events: none; }
-.smoke b { position: absolute; left: calc(var(--s) / -2); bottom: 0; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 46% 42%, rgba(255, 226, 233, .95), rgba(251, 190, 206, .8) 28%, rgba(246, 168, 189, .42) 48%, rgba(246, 168, 189, 0) 70%); opacity: 0; }
-.moves .hearts { bottom: 225px; }
-/* They rise the whole way to the top of the page. The script below writes "roam-heart", as the path depends on the page's height. */
-.moves .hearts { height: var(--climb, 1500px); }
-.moves .hearts span { display: none; }
-.moves .hearts .on { display: block; animation: roam-heart var(--time, 24s) linear infinite, var(--p) var(--time, 24s) linear infinite; animation-delay: var(--d); }
-.moves .hearts svg { animation: sway 5.5s ease-in-out infinite alternate; animation-delay: var(--d); }
-.moves .smoke b { animation: smoke 9s linear infinite; animation-delay: var(--d); }
-.smoke svg { position: absolute; left: calc(var(--s) / -2); bottom: 0; width: var(--s); height: auto; opacity: 0; overflow: visible; }
-.moves .smoke svg { animation: puff-heart 6s ease-out infinite; animation-delay: var(--d); }
-/* Small hearts that the cloud breaks into, round its top */
-@keyframes puff-heart {
-  0%, 30% { transform: translate(calc(var(--x) * .4), -50px) scale(.2); opacity: 0; }
-  50% { opacity: .95; }
-  100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; }
-}
-@keyframes smoke {
-  0% { transform: translate(0, 12px) scale(.3); opacity: 0; }
-  10% { opacity: .95; }
-  35% { transform: translate(calc(var(--x) * .25), -34px) scale(.95); }
-  80% { opacity: .8; }
-  100% { transform: translate(var(--x), -92px) scale(1.5); opacity: 0; }
-}
-.moves:not(.anim-stopped) :is(.hearts, .smoke).mv-off * { animation-play-state: paused !important; }
-/* Get the app (Dec 2026): always in reach, as the menu stays at the top. It opens without JavaScript too. */
-.head-row { display: contents; }
-.get-app { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; position: absolute; top: 50%; right: calc((100% - min(1080px, 100% - 32px)) / 2); transform: translateY(-50%); z-index: 6; }
-.get-app summary { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 18px; border-radius: 999px; background: #ffd36a; color: var(--green); font-size: 16px; font-weight: 800; white-space: nowrap; list-style: none; box-shadow: 0 3px 0 #d9a92f; }
-.get-app summary::-webkit-details-marker { display: none; }
-.get-app summary:hover, .get-app[open] summary { background: #ffe08f; }
-.get-panel { position: absolute; right: 0; top: calc(100% + 14px); width: 300px; padding: 16px; display: grid; gap: 12px; background: var(--paper); color: var(--ink); border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 14px 34px rgba(20, 30, 15, .3); text-align: left; }
-.get-app .get-panel p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--ink); text-align: left; }
-.price-flash strong { color: #7a2a06; } /* dark enough to read at phone size */
-.get-panel :focus-visible { outline-color: var(--ink); }
-.get-app summary::after { content: ""; width: 8px; height: 8px; margin-left: 9px; border: solid; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-.get-app[open] summary::after { transform: translateY(2px) rotate(225deg); }
-.hero .ios-note { margin: -12px 0 14px; font-size: 15px; font-weight: 600; }
-.gift { margin: 0 0 18px; font-size: 17px; max-width: 46ch; }
-.site-head .main-nav { margin-right: 156px; }
-@media (min-width: 1112px) { .moves .head-anim .anim-btn { border-color: rgba(255, 255, 255, .45); } }
-@media (min-width: 561px) { .price-flash { border-width: 2px; box-shadow: none; } } /* a notice, not a button */
-.site-head .main-nav a { padding-inline: 10px; }
-/* The shop keeps its yellow, as an outline: one filled yellow button in the menu, for the app */
-.site-head .main-nav a.nav-shop { background: transparent; color: #ffd36a; box-shadow: inset 0 0 0 2px #ffd36a; }
-.site-head .main-nav a.nav-shop:hover { background: rgba(255, 211, 106, .08); color: #ffd36a; }
-@media (max-width: 1111px) {
-  .moves .head-anim { position: static; transform: none; }
-  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: min(1080px, 100% - 32px); margin-inline: auto; padding: 0 0 6px; position: relative; }
-  .moves .head-anim { border-top: 0; }
-  .moves .head-anim .anim-btn { width: auto; white-space: nowrap; padding: 6px 4px; border: 0; font-size: 15px; }
-  .get-app { position: static; transform: none; margin-left: auto; }
-  .get-app summary { min-height: 44px; }
-  .get-panel { top: calc(100% + 6px); width: min(300px, 100%); }
-  .site-head .main-nav { margin-right: 0; }
-  html, html.moves { scroll-padding-top: 118px; }
-}
-@media (max-width: 560px) { .site-head .main-nav a { padding-inline: 4px; } .site-head .main-nav a.nav-shop { padding-inline: 7px; } }
-@media (max-width: 860px) { .gift { margin-inline: auto; } }
-@media (max-width: 560px) {
-  .hero.play-first .stores { margin-bottom: 9px; }
-  .hero.play-first .ios-note { margin: 0 0 6px; font-size: 13px; line-height: 1.3; }
-  .hero.play-first .price-flash { transform: none; animation: none; border-width: 2px; box-shadow: none; }
-}
-/* Small tablets: the picture alone stands for the name, so the menu keeps to one row */
-@media (min-width: 561px) and (max-width: 739px) { .brand { font-size: 0; gap: 0; } .site-head .main-nav a { padding-inline: 8px; } }
-/* Very large text or a very short screen: the header scrolls away, so the whole store list can be reached */
-@media (max-height: 340px) { .site-head { position: relative; } html, html.moves { scroll-padding-top: 12px; } }
-@media (max-width: 352px) { .get-app summary { padding-inline: 13px; font-size: 15px; } .moves .head-anim .anim-btn { font-size: 14px; gap: 7px; } .site-head .main-nav a { padding-inline: 3px; } .site-head .main-nav a.nav-shop { padding-inline: 5px; } }
-</style>
-<noscript><style>
-/* Without JavaScript the clips still show their pictures */
-video[data-poster="video/tour.webp"] { background: url(video/tour.webp) center / cover; }
-video[data-poster="video/clip-hint.webp"] { background: url(video/clip-hint.webp) center / cover; }
-video[data-poster="video/clip-game.webp"] { background: url(video/clip-game.webp) center / cover; }
-video[data-poster="video/clip-lesson.webp"] { background: url(video/clip-lesson.webp) center / cover; }
-video[data-poster="video/clip-trail.webp"] { background: url(video/clip-trail.webp) center / cover; }
-video[data-poster="video/clip-games.webp"] { background: url(video/clip-games.webp) center / cover; }
-video[data-poster="video/clip-languages.webp"] { background: url(video/clip-languages.webp) center / cover; }
-video[data-poster="video/clip-quiz.webp"] { background: url(video/clip-quiz.webp) center / cover; }
-video[data-poster="video/clip-trophies.webp"] { background: url(video/clip-trophies.webp) center / cover; }
-video[data-poster="video/clip-board3d.webp"] { background: url(video/clip-board3d.webp) center / cover; }
-video[data-poster="video/older.webp"] { background: url(video/older.webp) center / cover; }
-video[data-poster="video/clip-more-lessons.webp"] { background: url(video/clip-more-lessons.webp) center / cover; }
-</style></noscript>
+<noscript><style>video[data-poster] { display: none; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
 <header class="site-head">
-  <div class="wrap">
+  <div class="bar">
     <a class="brand" href="./"><img src="img/icon-32.png" srcset="img/icon-80.png 2x" alt="" width="40" height="40">Chessosaurus</a>
-    <nav class="main-nav" aria-label="Main">
+    <nav class="main-nav" id="menu" aria-label="Main">
       <ul>
         <li><a href="./" aria-current="page">Home</a></li>
-        <li><a href="grown-ups.html"><span class="nav-full">For grown-ups</span><span class="nav-short">Grown-ups</span></a></li>
-        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="grown-ups.html">For grown-ups</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="help.html">Help</a></li>
-        <li><a class="nav-shop" href="shop.html" aria-label="Shop"><span aria-hidden="true">🛍️</span><span class="nav-shop-text"> Shop</span></a></li>
+        <li class="shop-li"><a class="nav-shop" href="shop.html">Shop</a></li>
+        <li class="anim-li"><button class="head-btn anim-btn" type="button" data-anim hidden><i aria-hidden="true"></i><span>Stop animation</span></button></li>
       </ul>
     </nav>
-  </div>
-  <div class="head-row">
-  <div class="head-anim only-moves"><button class="anim-btn" type="button" data-anim hidden><i aria-hidden="true"></i><span>Stop animation</span></button></div>
-  <details class="get-app">
-    <summary>Get the app</summary>
-    <div class="get-panel">
-      <p><strong>Grown-ups: choose your store</strong></p>
-      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android: free for 3 days, then pay once</small>Google Play</a>
-      <a class="store-btn" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire tablets (UK store): pay once</small>Amazon Appstore</a>
-      <p>iPhone and iPad: not available yet, but on the way.</p>
-    </div>
-  </details>
+    <a class="head-shop" href="shop.html">Shop</a>
+    <details class="get-app">
+      <summary>Get the app</summary>
+      <div class="get-panel">
+        <p><strong>Grown-ups: choose your store</strong></p>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android: 3 days free, then pay once</small>Google Play</a>
+        <a class="store-btn second" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire tablets (UK store): pay once</small>Amazon Appstore</a>
+        <p>iPhone and iPad: not available yet, but on the way.</p>
+      </div>
+    </details>
+    <button class="head-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
   </div>
 </header>
 
+<section class="feats" aria-label="What’s in the app">
+  <button class="feat-btn only-moves" type="button" data-feat="-1" aria-label="Earlier features"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <ul class="feat-row" id="feats">
+    <li><a href="features.html#langs-title"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#23300f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24.00 2.50A6.2 6.2 0 0 1 34.75 5.38A6.2 6.2 0 0 1 42.62 13.25A6.2 6.2 0 0 1 45.50 24.00A6.2 6.2 0 0 1 42.62 34.75A6.2 6.2 0 0 1 34.75 42.62A6.2 6.2 0 0 1 24.00 45.50A6.2 6.2 0 0 1 13.25 42.62A6.2 6.2 0 0 1 5.38 34.75A6.2 6.2 0 0 1 2.50 24.00A6.2 6.2 0 0 1 5.38 13.25A6.2 6.2 0 0 1 13.25 5.38A6.2 6.2 0 0 1 24.00 2.50z" fill="#9fd8f7" stroke="#fffdf7"/><path fill="#fffdf7" d="M11 14h16v11H18l-4 4v-4h-3z"/><path fill="#fffdf7" d="M22 22h15v11h-3v4l-4-4h-8z"/><path d="m16 22 3-6 3 6m-5-2h4M27 31v-4.5c1.5-2 5-1.5 5 1V31"/></svg><span><b>12 languages</b><small>Two at once</small></span></a></li>
+    <li><a href="features.html#learn-title"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#23300f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24.00 2.50A6.2 6.2 0 0 1 34.75 5.38A6.2 6.2 0 0 1 42.62 13.25A6.2 6.2 0 0 1 45.50 24.00A6.2 6.2 0 0 1 42.62 34.75A6.2 6.2 0 0 1 34.75 42.62A6.2 6.2 0 0 1 24.00 45.50A6.2 6.2 0 0 1 13.25 42.62A6.2 6.2 0 0 1 5.38 34.75A6.2 6.2 0 0 1 2.50 24.00A6.2 6.2 0 0 1 5.38 13.25A6.2 6.2 0 0 1 13.25 5.38A6.2 6.2 0 0 1 24.00 2.50z" fill="#ffd36a" stroke="#fffdf7"/><path fill="#fffdf7" d="M24 17c-4-3-8-3-12-2v17c4-1 8-1 12 2 4-3 8-3 12-2V15c-4-1-8-1-12 2zM24 17v17"/><path d="M15.5 20c2 0 3.5.3 5 1m-5 4c2 0 3.5.3 5 1m12-6c-2 0-3.5.3-5 1m5 4c-2 0-3.5.3-5 1"/></svg><span><b>Dino lessons</b><small>One piece at a time</small></span></a></li>
+    <li><a href="features.html#games-title"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#23300f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24.00 2.50A6.2 6.2 0 0 1 34.75 5.38A6.2 6.2 0 0 1 42.62 13.25A6.2 6.2 0 0 1 45.50 24.00A6.2 6.2 0 0 1 42.62 34.75A6.2 6.2 0 0 1 34.75 42.62A6.2 6.2 0 0 1 24.00 45.50A6.2 6.2 0 0 1 13.25 42.62A6.2 6.2 0 0 1 5.38 34.75A6.2 6.2 0 0 1 2.50 24.00A6.2 6.2 0 0 1 5.38 13.25A6.2 6.2 0 0 1 13.25 5.38A6.2 6.2 0 0 1 24.00 2.50z" fill="#ffb08c" stroke="#fffdf7"/><path fill="#fffdf7" d="M24 10c6 0 10 9 10 15.5S29.5 37 24 37s-10-5-10-11.5S18 10 24 10z"/><path d="M20.5 21c0-5 7-5 7-.5 0 3-3.5 3-3.5 6.5M24 31.5v.2"/></svg><span><b>Dino quizzes</b><small>With fun facts</small></span></a></li>
+    <li><a href="features.html#path-title"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#23300f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24.00 2.50A6.2 6.2 0 0 1 34.75 5.38A6.2 6.2 0 0 1 42.62 13.25A6.2 6.2 0 0 1 45.50 24.00A6.2 6.2 0 0 1 42.62 34.75A6.2 6.2 0 0 1 34.75 42.62A6.2 6.2 0 0 1 24.00 45.50A6.2 6.2 0 0 1 13.25 42.62A6.2 6.2 0 0 1 5.38 34.75A6.2 6.2 0 0 1 2.50 24.00A6.2 6.2 0 0 1 5.38 13.25A6.2 6.2 0 0 1 13.25 5.38A6.2 6.2 0 0 1 24.00 2.50z" fill="#b3e08a" stroke="#fffdf7"/><path fill="#fffdf7" d="M13 17h7.200c-2-5.5 6.600-5.5 4.600 0H32v7c5.5-2 5.5 6.600 0 4.600V36H13v-7.400c5 2 5-6.600 0-4.600z"/></svg><span><b>Chess puzzles</b><small>Easy to tricky</small></span></a></li>
+    <li><a href="features.html#games-title"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#23300f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24.00 2.50A6.2 6.2 0 0 1 34.75 5.38A6.2 6.2 0 0 1 42.62 13.25A6.2 6.2 0 0 1 45.50 24.00A6.2 6.2 0 0 1 42.62 34.75A6.2 6.2 0 0 1 34.75 42.62A6.2 6.2 0 0 1 24.00 45.50A6.2 6.2 0 0 1 13.25 42.62A6.2 6.2 0 0 1 5.38 34.75A6.2 6.2 0 0 1 2.50 24.00A6.2 6.2 0 0 1 5.38 13.25A6.2 6.2 0 0 1 13.25 5.38A6.2 6.2 0 0 1 24.00 2.50z" fill="#d3bff7" stroke="#fffdf7"/><rect fill="#fffdf7" x="13.5" y="13.5" width="21" height="21" rx="5" transform="rotate(-9 24 24)"/><path stroke-width="4" d="M19 19.800v.1M29.300 18.200v.1M24.100 24v.1M18.900 29.800v.1M29.300 28.200v.1"/></svg><span><b>Learning games</b><small>Maths and memory</small></span></a></li>
+    <li><a href="features.html#path-title"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#23300f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24.00 2.50A6.2 6.2 0 0 1 34.75 5.38A6.2 6.2 0 0 1 42.62 13.25A6.2 6.2 0 0 1 45.50 24.00A6.2 6.2 0 0 1 42.62 34.75A6.2 6.2 0 0 1 34.75 42.62A6.2 6.2 0 0 1 24.00 45.50A6.2 6.2 0 0 1 13.25 42.62A6.2 6.2 0 0 1 5.38 34.75A6.2 6.2 0 0 1 2.50 24.00A6.2 6.2 0 0 1 5.38 13.25A6.2 6.2 0 0 1 13.25 5.38A6.2 6.2 0 0 1 24.00 2.50z" fill="#9fe0cf" stroke="#fffdf7"/><path d="M13 35c8 0 4-9 11-9s3-8 9-9" stroke-dasharray="3.5 4"/><circle fill="#fffdf7" cx="13.5" cy="34.5" r="3"/><path fill="#fffdf7" d="M33 24c-3.5-4-5-6-5-8.5a5 5 0 0 1 10 0c0 2.5-1.5 4.5-5 8.5z"/></svg><span><b>Dino trail</b><small>A path to follow</small></span></a></li>
+    <li><a href="features.html#nochess-title"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#23300f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24.00 2.50A6.2 6.2 0 0 1 34.75 5.38A6.2 6.2 0 0 1 42.62 13.25A6.2 6.2 0 0 1 45.50 24.00A6.2 6.2 0 0 1 42.62 34.75A6.2 6.2 0 0 1 34.75 42.62A6.2 6.2 0 0 1 24.00 45.50A6.2 6.2 0 0 1 13.25 42.62A6.2 6.2 0 0 1 5.38 34.75A6.2 6.2 0 0 1 2.50 24.00A6.2 6.2 0 0 1 5.38 13.25A6.2 6.2 0 0 1 13.25 5.38A6.2 6.2 0 0 1 24.00 2.50z" fill="#ffe08f" stroke="#fffdf7"/><path fill="#fffdf7" d="M19 30c0-3-4-4.5-4-10a9 9 0 0 1 18 0c0 5.5-4 7-4 10z"/><path d="M19.5 34h9M21.5 37.5h5"/></svg><span><b>Hints</b><small>Never stuck</small></span></a></li>
+    <li><a href="features.html#board-title"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#23300f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24.00 2.50A6.2 6.2 0 0 1 34.75 5.38A6.2 6.2 0 0 1 42.62 13.25A6.2 6.2 0 0 1 45.50 24.00A6.2 6.2 0 0 1 42.62 34.75A6.2 6.2 0 0 1 34.75 42.62A6.2 6.2 0 0 1 24.00 45.50A6.2 6.2 0 0 1 13.25 42.62A6.2 6.2 0 0 1 5.38 34.75A6.2 6.2 0 0 1 2.50 24.00A6.2 6.2 0 0 1 5.38 13.25A6.2 6.2 0 0 1 13.25 5.38A6.2 6.2 0 0 1 24.00 2.50z" fill="#a9dcf5" stroke="#fffdf7"/><path fill="#fffdf7" d="m24 12 14 9-14 9-14-9z"/><path d="m17 16.5 14 9M31 16.5l-14 9M10 21v5l14 9 14-9v-5"/></svg><span><b>2D and 3D boards</b><small>Turn them round</small></span></a></li>
+    <li><a href="features.html#progress-title"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#23300f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24.00 2.50A6.2 6.2 0 0 1 34.75 5.38A6.2 6.2 0 0 1 42.62 13.25A6.2 6.2 0 0 1 45.50 24.00A6.2 6.2 0 0 1 42.62 34.75A6.2 6.2 0 0 1 34.75 42.62A6.2 6.2 0 0 1 24.00 45.50A6.2 6.2 0 0 1 13.25 42.62A6.2 6.2 0 0 1 5.38 34.75A6.2 6.2 0 0 1 2.50 24.00A6.2 6.2 0 0 1 5.38 13.25A6.2 6.2 0 0 1 13.25 5.38A6.2 6.2 0 0 1 24.00 2.50z" fill="#ffb9c6" stroke="#fffdf7"/><path fill="#fffdf7" d="m24 11.5 4 8.300 9 1.200-6.600 6.300 1.700 9L24 32l-8.100 4.300 1.700-9L11 21l9-1.200z"/></svg><span><b>Stars and stickers</b><small>A Trophy room</small></span></a></li>
+  </ul>
+  <button class="feat-btn only-moves" type="button" data-feat="1" aria-label="More features"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</section>
 <main id="main">
   <div class="hero play-first">
     <div class="wrap">
       <div class="hero-top">
-        <h1>A dinosaur chess app for ages 6 to 12</h1>
-        <p class="tagline">Older children and grown-ups too!</p>
-        <p class="first-line"><strong>Learn chess, dinosaur facts and languages together.</strong></p>
+        <h1>Learn real chess with dinosaurs</h1>
+        <p class="tagline">Chessosaurus is a calm chess app for kids aged 6 to 12 and their <span class="nb">grown-ups.</span></p>
         <ul class="stores" aria-label="Get Chessosaurus">
           <li><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android: 3 days free</small>Google Play</a></li>
-          <li><a class="store-btn" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire (UK store): pay once</small>Amazon Appstore</a></li>
+          <li><a class="store-btn second" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire (UK): pay once</small>Amazon Appstore</a></li>
         </ul>
-        <p class="ios-note">iPhone and iPad: not available yet, but on the way.</p>
-        <p class="price-flash"><strong>Grown-ups: try it free for 3 days on Google Play.</strong> Nothing is charged automatically. To keep it, pay once: £1.99, US$2.99 or C$3.50.</p>
+        <p class="offer"><strong>£1.99 once</strong> <span><b>after 3 free days on Google Play.</b> Nothing is charged automatically. US$2.99 or C$3.50.</span></p>
+        <ul class="ticks" aria-label="Safe by design">
+          <li>No adverts</li>
+          <li>No accounts</li>
+          <li>No tracking</li>
+          <li class="wide-only">No chat</li>
+        </ul>
       </div>
       <!-- PLAY FIRST (14 Dec 2026): three tiny puzzles, by play.js. Not shown without JavaScript. -->
       <section class="play only-moves" id="play" aria-label="Try a chess move">
-        <div class="pf-talk"><img src="img/play/queenie.webp" alt="Queenie" width="200" height="200"><p class="pf-say" role="status">Tap Castle Dino. Can you get to the golden egg?</p></div>
+        <div class="pf-talk"><img src="img/play/queenie.webp" alt="Queenie" width="512" height="512" fetchpriority="high"><p class="pf-say" role="status">Tap Castle Dino. Can you get to the golden egg?</p></div>
         <div class="pf-frame"><div class="pf-board" role="group" aria-label="Chess board, files c to h and ranks 3 to 8. Use the arrow keys to move round it."></div>
-          <div class="pf-card" role="group" aria-label="Get the app" hidden><p>Grown-ups: choose your store</p><div></div><button class="pf-btn" type="button">Back to the board</button></div></div>
+          <div class="pf-card" role="group" aria-label="Get the app" hidden><p><span class="nb">Grown-ups:</span> choose your store</p><p class="pf-cost">3 days free on Google Play, then £1.99 once. Nothing is charged automatically.</p><div></div><button class="pf-btn" type="button">Back to the board</button></div></div>
         <div class="pf-row">
           <button class="pf-btn pf-sound" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="off" d="M17 9l4 6M21 9l-4 6"/><path class="yes" d="M17 8.5a5 5 0 0 1 0 7M19.8 6a9 9 0 0 1 0 12"/></svg><span>Play sound</span></button>
           <span class="pf-pips" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -261,19 +130,8 @@ video[data-poster="video/clip-more-lessons.webp"] { background: url(video/clip-m
         </div>
       </section>
       <div class="hero-rest">
-        <ul class="ticks" aria-label="Safe by design">
-          <li>No adverts</li>
-          <li>No chat</li>
-          <li>No accounts or tracking</li>
-          <li>Works offline</li>
-        </ul>
-        <p class="gift"><strong>Giving it for Christmas?</strong> Install it from Google Play on the child’s device now, but don’t open it: the 3 free days start when it is first opened. To keep it after that, pay once.</p>
-        <div class="hero-cta"><a class="btn" href="#tour-title">▶ Watch the tour</a></div>
-        <div class="hero-more">
-          <p class="lead">Real chess with friendly dinosaurs for children, and a stronger challenge for those a little older. Short lessons, a Hint arrow and dinosaur opponents teach the real game step by step, for your child, and for you too. Plus learning games and a dino quiz.</p>
-          <p class="soon"><strong>Out now</strong> on Google Play and the Amazon Appstore. A new version for iPhone and iPad is on its way. Follow Chessosaurus on YouTube or Facebook to hear when it arrives.</p>
-          <p class="small-note">The free trial is on Google Play only: on the Amazon Appstore, pay once before download. Amazon shows its price before you buy. No subscription in either store. Outside the UK, search your local Amazon Appstore for Chessosaurus.</p>
-        </div>
+        <!-- CHRISTMAS 2026: take this paragraph out after 25 December -->
+        <p class="gift"><img src="img/motion/hatchling.webp" alt="" width="200" height="420"><span><strong>Giving it for Christmas?</strong> Install it from Google Play on the child’s device now, but don’t open it. The 3&nbsp;free days start when it is first opened. To keep it after that, pay once.<br>iPhone and iPad: not yet, but on the way.</span></p>
       </div>
       <noscript>
       <div class="hero-art">
@@ -283,395 +141,210 @@ video[data-poster="video/clip-more-lessons.webp"] { background: url(video/clip-m
     </div>
   </div>
 
-  <section class="alt" aria-labelledby="tour-title">
-    <div class="wrap tour">
-      <h2 id="tour-title">Take the tour</h2>
-      <figure class="tour-video">
-        <video controls preload="none" playsinline data-poster="video/tour.webp" width="1280" height="720" aria-describedby="tour-cap">
-          <source src="video/tour.mp4" type="video/mp4">
-        </video>
-        <figcaption id="tour-cap"><strong>The tour</strong> A real game in 2D and 3D, the pieces and boards to choose from, a lesson, Hint, the dino quiz with a second language, Dino games, the dinosaurs to beat and two players on one device, all from the real app, with sound. The tour also shows the set screen in Settings. Jade and Gold, Little Crowns and the stone and vine boards are available now on Google Play and the Amazon Appstore. The vine board is for tablets. Also on <a href="https://youtu.be/YiSOCrEJs9w" rel="noopener noreferrer">YouTube</a>.</figcaption>
-      </figure>
-      <p class="small-note">Further down, short silent clips play as you reach them, and each has a pause button. More short videos are on our <a href="https://www.youtube.com/@chessosaurusapp" rel="noopener noreferrer">YouTube channel</a>: a plain link, so nothing from YouTube loads on this page unless you click it.</p>
-    </div>
-  </section>
-
-  <section class="cast" aria-labelledby="cast-title">
-    <div class="wrap">
-      <h2 id="cast-title">Meet the cast</h2>
-      <p class="intro">Every piece is a friendly dinosaur. Start with the cartoon Royals, then meet the Little Crowns and Jade and Gold, the set for older children and grown-ups.</p>
-      <figure class="cast-row">
-        <figcaption>The Chessosaurus Royals</figcaption>
-        <picture><source media="(max-width: 600px)" srcset="img/cast/chessosaurus-cast-royals-phone.webp" width="750" height="500"><img src="img/cast/chessosaurus-cast-royals.webp" alt="The Chessosaurus Royals: six cartoon green dinosaur chess pieces, from a pawn hatching from its egg to a king with a crown and sceptre" width="1500" height="250" loading="lazy"></picture>
-      </figure>
-      <figure class="cast-row">
-        <figcaption>Little Crowns</figcaption>
-        <picture><source media="(max-width: 600px)" srcset="img/cast/chessosaurus-cast-little-crowns-phone.webp" width="750" height="500"><img src="img/cast/chessosaurus-cast-little-crowns.webp" alt="Chessosaurus Little Crowns: six glossy cream and dark green dinosaur chess pieces with gold crowns" width="1500" height="250" loading="lazy"></picture>
-      </figure>
-      <figure class="cast-row">
-        <figcaption>Jade and Gold</figcaption>
-        <picture><source media="(max-width: 600px)" srcset="img/cast/chessosaurus-cast-jade-and-gold-phone.webp" width="750" height="500"><img src="img/cast/chessosaurus-cast-jade-and-gold.webp" alt="Chessosaurus Jade and Gold: six ivory and jade green dinosaur chess pieces in a classic carved style" width="1500" height="250" loading="lazy"></picture>
-      </figure>
-      <p class="small-note">Little Crowns and Jade and Gold: available now on Google Play and the Amazon Appstore.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="nochess-title">
-    <div class="wrap feature">
-      <div class="feature-text">
-        <h2 id="nochess-title">No chess? No problem</h2>
-        <p class="intro">A short “How to play” starts them off. On the Hatchling board, a tap on <strong>Hint</strong> shows an arrow for a good move and green squares where a piece is safe. The child still makes the move.</p>
-        <p class="intro">With Advice on, a gentle “Heads up!” comes up before a piece is left where it can be taken. When a game doesn’t go their way, the dinosaurs say “Well played!” and point out something they did well.</p>
-      </div>
-      <figure class="frame clip">
-        <div class="clip-box">
-          <video src="video/clip-hint.mp4" data-poster="video/clip-hint.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-hint"></video>
-          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
-        </div>
-        <figcaption id="cap-hint"><strong>Stuck? Tap Hint</strong> Hint shows a good move, and the child still makes the move themselves.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="alt" aria-labelledby="learn-title">
-    <div class="wrap">
-      <h2 id="learn-title">Learn chess and progress, one dinosaur at a time</h2>
-      <p class="intro">Every piece is a dinosaur character, from the Hatchling Pawns to the T. Rex King. The rules are real chess, so everything children learn works on any board.</p>
-      <div class="pair">
-        <figure class="frame clip">
-        <div class="clip-box">
-          <video src="video/clip-game.mp4" data-poster="video/clip-game.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-game"></video>
-          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
-        </div>
-        <figcaption id="cap-game"><strong>A real game</strong> A game against a dinosaur opponent, with kind words along the way: “Good move!” and “Nice capture!”</figcaption>
-      </figure>
-        <figure class="frame clip">
-        <div class="clip-box">
-          <video src="video/clip-lesson.mp4" data-poster="video/clip-lesson.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-lesson"></video>
-          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
-        </div>
-        <figcaption id="cap-lesson"><strong>Lessons that show the way</strong> The first lesson: glowing squares show where the Hatchling Pawn can go.</figcaption>
-      </figure>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="path-title">
-    <div class="wrap feature flip">
-      <div class="feature-text">
-        <h2 id="path-title">From a first move to a tricky puzzle</h2>
-        <p class="intro"><strong>The Dino trail</strong> gives a beginner a clear next step: a short lesson, some puzzles, stars to collect, then on to the next stop.</p>
-        <p class="intro"><strong>Chess puzzles</strong> give focused practice once the moves are known.</p>
-        <p class="intro"><strong>Dinosaurs to beat.</strong> Each computer level is a character, not a number, from the Baby Dino who plays almost at random up to the T. Rex King.</p>
-      </div>
-      <figure class="frame clip">
-        <div class="clip-box">
-          <video src="video/clip-trail.mp4" data-poster="video/clip-trail.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-trail"></video>
-          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
-        </div>
-        <figcaption id="cap-trail"><strong>The Dino trail</strong> Learn, solve puzzles, collect stars, unlock the next stop.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="alt" aria-labelledby="games-title">
-    <div class="wrap feature">
-      <div class="feature-text">
-        <h2 id="games-title">Chess is just the beginning</h2>
-        <p class="intro">Lots of learning games on picture tiles: languages, maths, dino science, memory and chess skills. There are no timers and no rush, and every round earns stars.</p>
-        <p class="intro">A dino quiz follows the child. It starts gently and adjusts as they answer, and no level or score is ever shown to compare.</p>
-      </div>
-      <figure class="frame clip">
-        <div class="clip-box">
-          <video src="video/clip-games.mp4" data-poster="video/clip-games.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-games"></video>
-          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
-        </div>
-        <figcaption id="cap-games"><strong>Dino games</strong> Languages, maths, science, memory and chess skills on picture tiles, with no timers.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section aria-labelledby="langs-title">
-    <div class="wrap">
-      <h2 id="langs-title">A second language, side by side</h2>
-      <p class="intro">Choose a second language and quiz questions, lessons and answers show it right under the first, with a speak button for each, so children see and hear both.</p>
-      <p class="intro">The app and its quiz come in different languages, so a family can play in their own language and learn another.</p>
-      <p class="intro">The translations were written with AI tools and then checked against the English by several independent AI models. If you spot a mistake, please <a href="help.html">tell us</a>.</p>
-      <div class="pair">
-        <figure class="frame clip">
-        <div class="clip-box">
-          <video src="video/clip-languages.mp4" data-poster="video/clip-languages.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-languages"></video>
-          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
-        </div>
-        <figcaption id="cap-languages"><strong>Pick a second language</strong> Tap the flag button and choose a language: questions and lessons then show it under the first, with a speak button for each.</figcaption>
-      </figure>
-        <figure class="frame clip">
-        <div class="clip-box">
-          <video src="video/clip-quiz.mp4" data-poster="video/clip-quiz.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-quiz"></video>
-          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
-        </div>
-        <figcaption id="cap-quiz"><strong>A second language at once</strong> A quiz question in English and a second language, then the answer and a fun fact in both.</figcaption>
-      </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt" aria-labelledby="progress-title">
-    <div class="wrap feature">
-      <div class="feature-text">
-        <h2 id="progress-title">Celebrate progress, at your child’s pace</h2>
-        <p class="intro">The Trophy room has stickers to earn for things like finishing a lesson, solving puzzles and trying a new game.</p>
-        <p class="intro">There are no streaks, countdowns or daily reminders. Nothing is lost by putting the tablet down.</p>
-      </div>
-      <figure class="frame clip">
-        <div class="clip-box">
-          <video src="video/clip-trophies.mp4" data-poster="video/clip-trophies.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-trophies"></video>
-          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
-        </div>
-        <figcaption id="cap-trophies"><strong>The Trophy room</strong> Stickers to earn at a child’s own pace, with no streaks or countdowns.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section aria-labelledby="board-title">
-    <div class="wrap feature flip">
-      <div class="feature-text">
-        <h2 id="board-title">A board children can turn to suit them</h2>
-        <p class="intro">Play on a flat board, or a 3D one that can be turned, tilted and zoomed. A favourite angle can be saved for each set of pieces.</p>
-        <p class="intro">Two children can share one device, sitting opposite each other with the far pieces turned to face them, or side by side. Or they can play on two devices in the same room over home Wi-Fi, paired by a grown-up with a code. That code is never sent, and every move is encrypted.</p>
-      </div>
-      <figure class="frame clip">
-        <div class="clip-box">
-          <video src="video/clip-board3d.mp4" data-poster="video/clip-board3d.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-board3d"></video>
-          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
-        </div>
-        <figcaption id="cap-board3d"><strong>A board to turn in 3D</strong> Drag to turn the board and see the dinosaurs from any side.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="alt" aria-labelledby="grownups-title">
-    <div class="wrap feature">
-      <div class="feature-text">
-        <h2 id="grownups-title">And for older children and grown-ups</h2>
-        <p class="intro">Don’t think we have forgotten you. Try out the more advanced dino levels, on the dinosaur board or with traditional chess pieces.</p>
-        <p class="intro">The Ebony and Brass set, on a wooden board, is in the app today.</p>
-        <p class="soon-note" id="looks-availability">Jade and Gold, Little Crowns and the stone and vine boards are available now on Google Play and the Amazon Appstore. The vine board is for tablets.</p>
-      </div>
-      <figure class="frame clip wide-clip">
-        <div class="clip-box">
-          <video src="video/older.mp4" data-poster="video/older.webp" width="1280" height="720" muted loop playsinline preload="none" data-clip aria-describedby="cap-older"></video>
-          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
-        </div>
-        <figcaption id="cap-older"><strong>For players a little older</strong> This clip shows Little Crowns and Jade and Gold in 3D, then Little Crowns on the vine board (tablets). Also on <a href="https://youtu.be/pPMccdVTOkM" rel="noopener noreferrer">YouTube</a>.</figcaption>
-      </figure>
-    </div>
-    <div class="wrap">
-      <h3 class="shots-title" id="choose-title">Pieces and boards in Chessosaurus</h3>
-      <ul class="shots" aria-labelledby="choose-title" aria-describedby="looks-availability">
-        <li><figure><img src="img/r12/chessosaurus-piece-set-selector.webp" alt="The Chessosaurus Change pieces screen showing the royals, Jade and Gold and Little Crowns" width="540" height="298" loading="lazy" decoding="async"><figcaption>Choose a piece set in Settings</figcaption></figure></li>
-        <li><figure><img src="img/r12/chessosaurus-jade-and-gold-3d.webp" alt="Chessosaurus Jade and Gold pieces in 3D on the carved stone board in a temple courtyard" width="540" height="960" loading="lazy" decoding="async"><figcaption>Jade and Gold in 3D</figcaption></figure></li>
-        <li><figure><img src="img/r12/chessosaurus-jade-and-gold-stone-2d.webp" alt="A Chessosaurus game with Jade and Gold pieces on the flat stone board with emerald corners" width="540" height="960" loading="lazy" decoding="async"><figcaption>Jade and Gold on the flat stone board</figcaption></figure></li>
-        <li><figure><img src="img/r12/chessosaurus-little-crowns-vine.webp" alt="Chessosaurus Little Crowns pieces on the jungle vine board, with piece names and board coordinates" width="540" height="960" loading="lazy" decoding="async"><figcaption>Little Crowns on the vine board (tablets)</figcaption></figure></li>
-        <li><figure><img src="img/r12/chessosaurus-dinosaur-royals-3d.webp" alt="The Chessosaurus royal dinosaurs on a green 3D board" width="540" height="960" loading="lazy" decoding="async"><figcaption>The dinosaur pieces in 3D</figcaption></figure></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="alt" aria-labelledby="ladder-title">
-    <div class="wrap">
-      <h2 id="ladder-title">Dinosaurs to beat</h2>
-      <p class="intro">Each computer level is a dinosaur. Children see who they are playing, not a number, and move up when they are ready.</p>
-      <p class="intro"><strong>Not just for little ones.</strong> The first few are gentle teachers for beginners. From Triceratops upwards the dinosaurs play proper chess: a real challenge for older children, teenagers and grown-ups, on the dinosaur board or with traditional pieces.</p>
-      <ol class="levels">
-        <li class="level">
-          <p class="suits">First games, ages 6 and up</p>
-          <img class="level-art" src="img/level-1-baby.webp" alt="" width="120" height="120" loading="lazy">
-          <h3>Baby Dino</h3>
-          <p class="level-word">Very easy</p>
-          <span class="steps" role="img" aria-label="Very easy"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <p>Only just hatched. Wobbly moves, and often forgets to take pieces.</p>
-        </li>
-        <li class="level">
-          <p class="suits">Beginners</p>
-          <img class="level-art" src="img/level-2-pawn.webp" alt="" width="120" height="120" loading="lazy">
-          <h3>Hatchling Pawn</h3>
-          <p class="level-word">Beginner</p>
-          <span class="steps" role="img" aria-label="Beginner"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
-          <p>Learning fast, but still leaves pieces where they can be taken.</p>
-        </li>
-        <li class="level">
-          <p class="suits">Getting confident</p>
-          <img class="level-art" src="img/level-3-bishop.webp" alt="" width="120" height="120" loading="lazy">
-          <h3>Parasaur</h3>
-          <p class="level-word">Casual</p>
-          <span class="steps" role="img" aria-label="Casual"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
-          <p>Honks happily and makes the odd mistake.</p>
-        </li>
-        <li class="level grown">
-          <p class="suits">Older children and grown-ups</p>
-          <img class="level-art" src="img/level-4-rook.webp" alt="" width="120" height="120" loading="lazy">
-          <h3>Triceratops</h3>
-          <p class="level-word">Steady</p>
-          <span class="steps" role="img" aria-label="Steady"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
-          <p>Steady and careful: a real test once the basics are learned.</p>
-        </li>
-        <li class="level grown">
-          <p class="suits">Older children and grown-ups</p>
-          <img class="level-art" src="img/level-5-knight.webp" alt="" width="120" height="120" loading="lazy">
-          <h3>Raptor</h3>
-          <p class="level-word">Advanced</p>
-          <span class="steps" role="img" aria-label="Advanced"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
-          <p>Quick and clever, and sees a move further than the Triceratops.</p>
-        </li>
-        <li class="level grown">
-          <p class="suits">A real test for grown-ups</p>
-          <img class="level-art" src="img/level-6-queen.webp" alt="" width="120" height="120" loading="lazy">
-          <h3>Queenie</h3>
-          <p class="level-word">Strong</p>
-          <span class="steps" role="img" aria-label="Strong"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
-          <p>Thinks hard, about a second for each move.</p>
-        </li>
-        <li class="level grown">
-          <p class="suits">A real test for grown-ups</p>
-          <img class="level-art" src="img/level-7-king.webp" alt="" width="120" height="120" loading="lazy">
-          <h3>T. Rex King</h3>
-          <p class="level-word">Expert</p>
-          <span class="steps" role="img" aria-label="Expert"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
-          <p>The champion. Thinks for up to four seconds.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="shop-promo" aria-labelledby="shop-promo-title">
-    <div class="wrap">
+  <section class="tour-band" aria-labelledby="tour-title">
+    <div class="wrap tour-grid">
       <div>
-        <h2 id="shop-promo-title">🛍️ New: the Chessosaurus Shop</h2>
-        <p>Dinosaur chess t-shirts, hoodies and a tote bag in organic cotton, for children and their grown-ups.</p>
+        <h2 id="tour-title">See the real app</h2>
+        <p class="intro">In under two minutes: games in 2D and 3D, a lesson, the dino quiz, the learning games and two players sharing one device. With sound.</p>
       </div>
-      <div class="shop-thumbs" aria-hidden="true"><img src="img/shop/castle-dino.webp" alt="" width="96" height="96" loading="lazy"><img src="img/shop/queenie.webp" alt="" width="96" height="96" loading="lazy"><img src="img/shop/dino-knight.webp" alt="" width="96" height="96" loading="lazy"></div>
-      <a class="btn shop-cta" href="shop.html">See the shop <span aria-hidden="true">→</span></a>
+      <div class="film-more">
+        <a class="text-link" href="https://youtu.be/YiSOCrEJs9w" rel="noopener noreferrer">Watch on YouTube instead</a>
+        <details class="film-words"><summary>What the film shows</summary><ol><li>A game on the flat board, then in 3D</li><li>Choosing pieces, and the stone board</li><li>The first lesson, with Hatchling Pawn</li><li>Hint pointing out a move</li><li>A dino quiz in two languages, then the learning games</li><li>Picking a dinosaur to beat, and two players on one device</li></ol></details>
+      </div>
+      <figure>
+        <video controls preload="none" playsinline data-poster="video/start-tour.webp" width="1280" height="720" aria-label="Chessosaurus tour">
+          <source src="video/tour.mp4" type="video/mp4">
+        </video><noscript><img class="still" src="video/start-tour.webp" alt="" width="1280" height="720" loading="lazy"></noscript>
+        <button class="big-play" type="button" hidden><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span>Play the film</span></button>
+      </figure>
     </div>
   </section>
 
-  <section class="reveal" aria-labelledby="reveal-title">
-    <div class="wrap">
-      <p class="kicker">Lessons that grow with your child</p>
-      <h2 id="reveal-title">Chess lessons are already in the app. 30+ more are on the way.</h2>
-      <p class="reveal-sub">Chessosaurus already teaches the basics, step by step. We are now building over 30 new lessons that go back over the basics, then go further: first wins, tactics and endgames. They will arrive as app updates, <strong>included in your one-off purchase</strong>, with nothing more to buy.</p>
-      <div class="today-strip" aria-labelledby="today-title">
-        <p class="step-tag">✓ Already in the app today</p>
-        <h3 id="today-title">The basics</h3>
-        <ul class="today-list">
-          <li><b>Learn the moves:</b> how every piece moves, step by step with a friendly guide.</li>
-          <li><b>The big rules:</b> check, getting out of check, checkmate, castling, turning a pawn into a Queen, en passant and avoiding stalemate.</li>
-          <li><b>The Hatchling board:</b> a gentle first board with Advice switched on.</li>
-          <li><b>Safe squares:</b> with Advice on, green squares are safe and amber squares mean the piece could be taken.</li>
-        </ul>
-        <details class="today-more">
-          <summary>and more…</summary>
-          <ul class="today-list">
-            <li><b>“Heads up!”:</b> a friendly warning before a piece can be taken, so the player can look again.</li>
-            <li><b>When and how to castle:</b> “Can the King castle?” puzzles that explain the four rules.</li>
-            <li><b>Keep your King safe:</b> puzzles about which square is safe for the King.</li>
-            <li><b>The Hint arrow:</b> shows a good move whenever a player is stuck.</li>
-            <li><b>The Dino trail:</b> a lesson and puzzles at every stop.</li>
-            <li><b>“One thing from your game”:</b> after each game, one tip from that game to practise.</li>
-          </ul>
-        </details>
+  <section class="cast-band" aria-labelledby="cast-title">
+    <div class="wrap band-head">
+      <div>
+        <h2 id="cast-title">Who will you beat first?</h2>
+        <p class="intro">Every opponent is a dinosaur. The first three are gentle with beginners. From Triceratops upwards they play proper chess, so older children and <span class="nb">grown-ups</span> get a real game too.</p>
       </div>
-      <div class="reveal-stage" data-reveal>
-        <picture>
-          <source media="(max-width: 600px)" srcset="img/reveal/curtain-phone.webp" width="640" height="800">
-          <img src="img/reveal/curtain-wide.webp" alt="A leaf curtain held open on a jungle temple stage, with a glowing chess board and tall chess pieces waiting in the mist behind." width="1400" height="600" loading="lazy" decoding="async">
-        </picture>
-        <ul class="reveal-peek" aria-label="A peek at the lessons coming next">
-          <li>Knight forks</li>
-          <li>Checkmate on the back row</li>
-          <li>Pins and skewers</li>
-          <li class="more" aria-label="and more">…</li>
+      <div class="slide-btns only-moves"><button type="button" data-slide="-1" data-for="dinos" aria-label="Earlier dinosaurs" aria-disabled="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-slide="1" data-for="dinos" aria-label="More dinosaurs" aria-disabled="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <ol class="dinos" id="dinos" tabindex="0" aria-label="Seven dinosaurs to beat, easiest first">
+        <li class="dino" style="--c:#fff0bd">
+          <img class="tall" src="img/motion/hatchling.webp" alt="" width="200" height="420" loading="lazy">
+          <h3>Baby Dino</h3>
+          <p class="lv">Level 1 of 7: very easy</p>
+          <p class="about">Only just hatched. Wobbly moves, and often forgets to take pieces.</p>
+          <span class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </li>
+        <li class="dino" style="--c:#c8e69a">
+          <img src="img/level-2-pawn.webp" alt="" width="240" height="240" loading="lazy">
+          <h3>Hatchling Pawn</h3>
+          <p class="lv">Level 2 of 7: beginner</p>
+          <p class="about">Learning fast, but still leaves pieces where they can be taken.</p>
+          <span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+        </li>
+        <li class="dino" style="--c:#ffc4a3">
+          <img src="img/level-3-bishop.webp" alt="" width="240" height="240" loading="lazy">
+          <h3>Parasaur</h3>
+          <p class="lv">Level 3 of 7: casual</p>
+          <p class="about">Honks happily and makes the odd mistake.</p>
+          <span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+        </li>
+        <li class="dino" style="--c:#a6dbf2">
+          <img src="img/level-4-rook.webp" alt="" width="240" height="240" loading="lazy">
+          <h3>Triceratops</h3>
+          <p class="lv">Level 4 of 7: steady</p>
+          <p class="about">Castle Dino as an opponent: careful, steady and a real test once the basics are learned.</p>
+          <span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+        </li>
+        <li class="dino" style="--c:#ffb3bd">
+          <img src="img/level-5-knight.webp" alt="" width="240" height="240" loading="lazy">
+          <h3>Raptor</h3>
+          <p class="lv">Level 5 of 7: advanced</p>
+          <p class="about">Quick and clever, and sees a move further than Triceratops.</p>
+          <span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+        </li>
+        <li class="dino" style="--c:#dccbf7">
+          <img src="img/level-6-queen.webp" alt="" width="240" height="240" loading="lazy">
+          <h3>Queenie</h3>
+          <p class="lv">Level 6 of 7: strong</p>
+          <p class="about">Thinks hard, about a second for each move.</p>
+          <span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+        </li>
+        <li class="dino champ" style="--c:#0d5f57">
+          <img src="img/level-7-king.webp" alt="" width="240" height="240" loading="lazy">
+          <h3>T. Rex King</h3>
+          <p class="lv">Level 7 of 7: expert</p>
+          <p class="about">The champion. Thinks for up to four seconds.</p>
+          <span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        </li>
+    </ol>
+  </section>
+
+  <section class="teach-band" aria-labelledby="teach-title">
+    <div class="wrap">
+      <h2 id="teach-title">Never played chess? No problem</h2>
+      <p class="intro">Chessosaurus starts from the very first move. <span class="nb">Grown-ups</span> can learn alongside.</p>
+      <div class="tiles" id="tiles">
+        <figure class="tile clip wide t-hint" style="--c:#bfe4f5">
+          <figcaption id="cap-hint"><h3>Stuck? Tap Hint</h3><p>Hint points out a good move. Your child still makes it themselves.</p></figcaption><img class="pal" src="img/play/queenie.webp" alt="" width="512" height="512" loading="lazy">
+          <div class="clip-box">
+            <video src="video/clip-hint.mp4#t=10.5" data-poster="video/start-hint.webp" width="540" height="1200" muted playsinline preload="none" aria-label="Clip: Stuck? Tap Hint" data-clip data-from="10.5" data-to="14.6" aria-describedby="cap-hint"></video><noscript><img class="still" src="video/start-hint.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+            <button class="video-toggle" type="button" aria-label="Play this clip: Stuck? Tap Hint" hidden>▶</button>
+          </div>
+        </figure>
+        <figure class="tile clip t-trail" style="--c:#d3eab2">
+          <figcaption id="cap-trail"><h3>A trail to follow</h3><p>A short lesson, a few puzzles, some stars, then the next stop.</p></figcaption>
+          <div class="clip-box">
+            <video src="video/clip-trail.mp4#t=1" data-poster="video/start-trail.webp" width="540" height="1200" muted playsinline preload="none" aria-label="Clip: A trail to follow" data-clip data-from="1" data-to="12.8" aria-describedby="cap-trail"></video><noscript><img class="still" src="video/start-trail.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+            <button class="video-toggle" type="button" aria-label="Play this clip: A trail to follow" hidden>▶</button>
+          </div>
+        </figure>
+        <figure class="tile clip t-games" style="--c:#dccbf7">
+          <figcaption id="cap-games"><h3>More than chess</h3><p>Maths, memory, languages and dino science, with no timers.</p></figcaption>
+          <div class="clip-box">
+            <video src="video/clip-games.mp4#t=1" data-poster="video/start-games.webp" width="540" height="1200" muted playsinline preload="none" aria-label="Clip: More than chess" data-clip data-from="1" data-to="14.4" aria-describedby="cap-games"></video><noscript><img class="still" src="video/start-games.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+            <button class="video-toggle" type="button" aria-label="Play this clip: More than chess" hidden>▶</button>
+          </div>
+        </figure>
+        <figure class="tile clip wide t-lang" style="--c:#ffcdb5">
+          <figcaption id="cap-lang"><h3>Two languages at once</h3><p>12 languages, including Spanish, French, German and Polish. Lessons and quiz questions can show two together, and read both aloud.</p></figcaption><img class="pal blue" src="img/motion/blue.webp" alt="" width="170" height="480" loading="lazy">
+          <div class="clip-box">
+            <video src="video/clip-quiz.mp4" data-poster="video/clip-quiz.webp" width="540" height="1200" muted playsinline preload="none" aria-label="Clip: Two languages at once" data-clip data-from="0" data-to="5.2" aria-describedby="cap-lang"></video><noscript><img class="still" src="video/clip-quiz.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+            <button class="video-toggle" type="button" aria-label="Play this clip: Two languages at once" hidden>▶</button>
+          </div>
+        </figure>
+      </div>
+      <div class="after-tiles">
+        <div class="slide-btns only-moves"><button type="button" data-slide="-1" data-for="tiles" aria-label="Earlier clips" aria-disabled="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-slide="1" data-for="tiles" aria-label="More clips" aria-disabled="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <p><strong>Ready to try it?</strong> <a class="text-link" href="features.html">See all the features</a></p>
+        <div class="stores"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>3 days free</small>Google Play</a><a class="store-btn second" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire (UK): pay once</small>Amazon Appstore</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grow-band" aria-labelledby="grow-title">
+    <picture>
+      <img src="img/reveal/curtain-wide.webp" alt="The T. Rex King and Queenie hold back a leaf curtain to show a glowing chess board in a jungle temple" width="1400" height="600" loading="lazy" decoding="async">
+    </picture>
+    <div class="wrap grow-grid">
+      <div>
+        <h2 id="grow-title">One payment. Lessons that keep growing.</h2>
+        <a class="btn" href="features.html#lessons">See the lesson plan</a>
+      </div>
+      <div>
+        <p class="intro">Over 30 new lessons are being built. They will arrive as app updates, with nothing more to buy.</p>
+        <ul class="road">
+          <li><b>In it today</b><span>How every piece moves, check, checkmate, castling and more</span></li>
+          <li><b>Coming</b><span>First wins, then tactics such as forks and pins, then endgames</span></li>
         </ul>
-        <p class="reveal-count" aria-hidden="true"><span>30+</span>new lessons</p>
-        <div class="reveal-path" id="reveal-path">
-          <p class="path-title">Building on the lessons already in the app</p>
-          <p class="path-sub">From first moves to real chess tactics</p>
-          <p class="path-sub"><strong>Lessons in the app now, and more to come.</strong> The new levels go back over the basics, then go further.</p>
-          <figure class="reveal-video clip">
-            <div class="clip-box">
-              <video src="video/clip-more-lessons.mp4" data-poster="video/clip-more-lessons.webp" width="540" height="1172" muted loop playsinline preload="none" data-clip aria-describedby="cap-more-lessons"></video>
-              <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
-            </div>
-            <figcaption id="cap-more-lessons"><strong>A first look</strong> The lesson list we are building, from Level 1 to Level 3, filmed in a test version of the app. Coming as app updates.</figcaption>
-          </figure>
-          <ol class="path-steps">
-            <li class="today"><span class="step-tag">✓ In the app today</span><strong>The basics</strong> The lessons shown above</li>
-            <li><span class="step-tag">Coming: level 1</span><strong>First wins</strong> Give check, mate with the Queen, checkmate on the back row, hanging pieces</li>
-            <li><span class="step-tag">Coming: level 2</span><strong>Tactics</strong> Knight forks, pins, skewers, discovered attacks, mate in two</li>
-            <li><span class="step-tag">Coming: level 3</span><strong>Endgames</strong> Checkmate with two Rooks, opposition, the square rule, passed pawns</li>
-          </ol>
-          <p class="path-note">Levels 1 to 3 are being built now and will arrive as app updates, building on the lessons already in the app. <strong>Included in your one-off purchase, with nothing more to buy.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="calm-band" aria-labelledby="calm-title">
+    <div class="wrap calm-grid">
+      <div>
+        <h2 id="calm-title"><span class="nb">Grown-ups</span> stay in charge</h2>
+        <p class="intro">Important settings, and anything that leaves the app, sit behind a <span class="nb">grown-up</span> check: hold the button, then answer a sum or enter your PIN.</p>
+        <div class="guard">
+          <img src="img/level-4-rook.webp" alt="" width="240" height="240" loading="lazy">
+          <p>Made in Scotland by Cumbernauld Software Solutions. We’re a small team and we read every message.<br><a class="text-link" href="grown-ups.html">Read the <span class="nb">grown-ups’</span> guide</a> <a class="text-link" href="privacy.html">Privacy policy</a></p>
         </div>
       </div>
-      <p class="centre"><button class="btn reveal-btn" type="button" data-reveal-btn aria-expanded="false" aria-controls="reveal-path">Peek at the 30+ lessons coming next</button></p>
-    </div>
-  </section>
-
-  <section aria-labelledby="promise-title">
-    <div class="wrap">
-      <div class="promise">
-        <div>
-          <h2 id="promise-title">Made for play, with grown-ups in control.</h2>
-          <p>Chessosaurus is built to be calm and private. Anything that leaves the app, and every important setting, sits behind a grown-up check.</p>
-          <p>For teachers: it works well on shared tablets. Each player on the device has their own progress, lessons and dino to grow. There is no class dashboard and no sign-in, because the app keeps no accounts.</p>
-          <a class="btn light" href="grown-ups.html">Read the grown-ups’ guide</a>
-        </div>
-        <ul>
-          <li>No adverts</li>
-          <li>No accounts, no tracking</li>
-          <li>No chat and no messages between players</li>
-          <li>No timers, streaks or nagging</li>
-          <li>Works fully offline; the app’s internet setting starts off</li>
-          <li>A grown-up check before anything leaves the app</li>
-          <li>In the app, children never see a price or a buy button</li>
-        </ul>
+      <div class="calm-proof">
+      <img class="check-pic" src="img/grownup-check.webp" alt="The grown-up check in the app: hold a button for 3 seconds, then Continue" width="328" height="560" loading="lazy">
+      <ul class="calm-list">
+        <li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#24521a"/><path d="M8.5 15.5l4.5 4.5 9-10" fill="none" stroke="#ffd36a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Children never see a price or a buy button in the app</li>
+        <li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#24521a"/><path d="M8.5 15.5l4.5 4.5 9-10" fill="none" stroke="#ffd36a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No timers, streaks or nagging</li>
+        <li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#24521a"/><path d="M8.5 15.5l4.5 4.5 9-10" fill="none" stroke="#ffd36a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Progress and saved games stay on the device</li>
+        <li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#24521a"/><path d="M8.5 15.5l4.5 4.5 9-10" fill="none" stroke="#ffd36a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Play works offline</li>
+        <li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#24521a"/><path d="M8.5 15.5l4.5 4.5 9-10" fill="none" stroke="#ffd36a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No adverts, accounts, tracking or chat</li>
+      </ul>
       </div>
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="close-title">
-    <div class="wrap closing">
-      <img src="img/icon-180.png" alt="" width="96" height="96" loading="lazy">
-      <h2 id="close-title">Out now on Google Play and Amazon</h2>
-      <p class="intro">Chessosaurus is available for Android phones and tablets in the UK, US and Canada, and for Amazon Fire tablets. On Google Play, try it free for 3 days. Nothing is charged automatically. To keep it, pay once: £1.99 in the UK, US$2.99 in the US, C$3.50 in Canada. On Amazon, pay once before download, at the price shown in your local store. No subscription in either store.</p>
-      <ul class="stores centre" aria-label="Get Chessosaurus">
-        <li><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android: 3 days free</small>Google Play</a></li>
-        <li><a class="store-btn" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire (UK store): pay once</small>Amazon Appstore</a></li>
+  <section class="get-band" aria-labelledby="get-title">
+    <div class="wrap">
+      <h2 id="get-title">Ready to play?</h2>
+      <ul class="plans">
+        <li class="plan">
+          <h3>Android phones and tablets</h3>
+          <p class="big">Free for 3 days</p>
+          <p>After that, a <span class="nb">grown-up</span> can unlock it with one payment. No subscription. On Google Play in the UK (£1.99), US (US$2.99) and Canada (C$3.50).</p>
+          <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Try it free</small>Google Play</a>
+        </li>
+        <li class="plan">
+          <h3>Amazon Fire tablets</h3>
+          <p class="big">Pay once</p>
+          <p>No free trial. Amazon shows the price before you buy. Outside the UK, search your own Amazon Appstore.</p>
+          <a class="store-btn second" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>UK store</small>Amazon Appstore</a>
+        </li>
+        <li class="plan later">
+          <h3>iPhone and iPad</h3>
+          <p class="big">On the way</p>
+          <p>Not available yet. Follow us to hear when it arrives.</p>
+          <span><a class="text-link" href="https://www.youtube.com/@chessosaurusapp" rel="noopener noreferrer">YouTube</a><a class="text-link" href="https://www.facebook.com/chessosaurusapp" rel="noopener noreferrer">Facebook</a></span>
+        </li>
       </ul>
-      <p class="launch-news centre">For news, follow us on <a href="https://www.youtube.com/@chessosaurusapp" rel="noopener noreferrer">YouTube</a> or <a href="https://www.facebook.com/chessosaurusapp" rel="noopener noreferrer">Facebook</a>.</p>
+      <p class="on-pc"><strong>On a computer?</strong> Sign in to Google Play with the same account as the Android phone or tablet, and you can send the app to that device from this computer.</p>
     </div>
   </section>
 
-  <section aria-labelledby="share-title">
-    <div class="wrap share-wrap">
-      <h2 id="share-title">Know a family who would love it?</h2>
-      <p class="intro">Share Chessosaurus with friends, family or your child's school.</p>
-      <ul class="share">
-        <li hidden data-share-item><button class="share-btn native" type="button" data-share>📤 Share</button></li>
-        <li><a class="share-btn wa" href="https://wa.me/?text=Chessosaurus%3A%20real%20chess%2C%20languages%20and%20maths%20with%20friendly%20dinosaurs.%20No%20ads%2C%20no%20chat%2C%20no%20tracking.%20https%3A%2F%2Fwww.chessosaurus.com%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-        <li><a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.chessosaurus.com%2F" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-        <li><a class="share-btn x" href="https://x.com/intent/post?text=Chessosaurus%3A%20real%20chess%2C%20languages%20and%20maths%20with%20friendly%20dinosaurs.%20No%20ads%2C%20no%20chat%2C%20no%20tracking.&amp;url=https%3A%2F%2Fwww.chessosaurus.com%2F" target="_blank" rel="noopener noreferrer">X</a></li>
-        <li><a class="share-btn pi" href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fwww.chessosaurus.com%2F&amp;media=https%3A%2F%2Fwww.chessosaurus.com%2Fimg%2Fshare.jpg&amp;description=Chessosaurus%3A%20real%20chess%2C%20languages%20and%20maths%20with%20friendly%20dinosaurs.%20No%20ads%2C%20no%20chat%2C%20no%20tracking." target="_blank" rel="noopener noreferrer">Pinterest</a></li>
-        <li><a class="share-btn em" href="mailto:?subject=Have%20you%20seen%20Chessosaurus%3F&amp;body=I%20thought%20you'd%20like%20this%3A%20real%20chess%2C%20languages%20and%20maths%20with%20friendly%20dinosaurs%2C%20for%20children.%20No%20ads%2C%20no%20chat%2C%20no%20tracking.%0A%0Ahttps%3A%2F%2Fwww.chessosaurus.com%2F">✉️ Email</a></li>
-        <li><button class="share-btn copy" type="button" data-copy>🔗 Copy link</button></li>
-      </ul>
-      <p class="visually-hidden" role="status" data-copy-status></p>
-      <p class="small-note">These are plain links: nothing from these sites loads on this page unless you click one.</p>
+  <section class="shop-band" aria-labelledby="shop-title">
+    <div class="wrap shop-grid-2">
+      <div>
+        <h2 id="shop-title">Wear your favourite</h2>
+        <p class="intro">Dinosaur chess t-shirts, hoodies and a tote bag in organic cotton, for children and their <span class="nb">grown-ups.</span></p>
+        <a class="btn" href="shop.html">Visit the shop</a>
+      </div>
+      <div class="shop-pics"><a class="tee" href="shop.html" style="--tee:#34506b" aria-label="Castle Dino t-shirt design, in the shop"><svg viewBox="0 0 200 190" aria-hidden="true"><path d="M70 8 22 28 4 78l32 12 10-18v106q0 8 8 8h92q8 0 8-8V72l10 18 32-12-18-50-48-20q-10 18-30 18T70 8z" fill="var(--tee)"/></svg><img class="p-castle-dino" src="img/shop/print-castle-dino.webp" alt="" width="320" height="265" loading="lazy"></a><a class="tee" href="shop.html" style="--tee:#f3cfd9" aria-label="Queenie t-shirt design, in the shop"><svg viewBox="0 0 200 190" aria-hidden="true"><path d="M70 8 22 28 4 78l32 12 10-18v106q0 8 8 8h92q8 0 8-8V72l10 18 32-12-18-50-48-20q-10 18-30 18T70 8z" fill="var(--tee)"/></svg><img class="p-queenie" src="img/shop/print-queenie.webp" alt="" width="320" height="336" loading="lazy"></a><a class="tee" href="shop.html" style="--tee:#e4d9f6" aria-label="Blue winking t-shirt design, in the shop"><svg viewBox="0 0 200 190" aria-hidden="true"><path d="M70 8 22 28 4 78l32 12 10-18v106q0 8 8 8h92q8 0 8-8V72l10 18 32-12-18-50-48-20q-10 18-30 18T70 8z" fill="var(--tee)"/></svg><img class="p-blue-winking" src="img/shop/print-blue-winking.webp" alt="" width="320" height="567" loading="lazy"></a></div>
     </div>
   </section>
 </main>
 
-<div class="volcano only-moves" id="volcano">
+<div class="volcano rise only-moves" id="volcano" aria-hidden="true">
   <div class="hearts only-moves" aria-hidden="true"></div>
   <div class="smoke only-moves" aria-hidden="true"><b style="--s:74px;--x:-12px;--d:0s"></b><b style="--s:60px;--x:26px;--d:-3.81s"></b><b style="--s:84px;--x:-38px;--d:-7.62s"></b><b style="--s:56px;--x:6px;--d:-2.42s"></b><b style="--s:70px;--x:44px;--d:-6.23s"></b><b style="--s:90px;--x:-24px;--d:-1.04s"></b><b style="--s:64px;--x:34px;--d:-4.85s"></b><b style="--s:78px;--x:-48px;--d:-8.65s"></b><b style="--s:74px;--x:16px;--d:-3.46s"></b><b style="--s:60px;--x:-4px;--d:-7.27s"></b><b style="--s:84px;--x:50px;--d:-2.08s"></b><b style="--s:56px;--x:-32px;--d:-5.88s"></b><b style="--s:70px;--x:20px;--d:-0.69s"></b><b style="--s:90px;--x:-12px;--d:-4.5s"></b><b style="--s:64px;--x:26px;--d:-8.31s"></b><b style="--s:78px;--x:-38px;--d:-3.12s"></b><b style="--s:74px;--x:6px;--d:-6.92s"></b><b style="--s:60px;--x:44px;--d:-1.73s"></b><b style="--s:84px;--x:-24px;--d:-5.54s"></b><b style="--s:56px;--x:34px;--d:-0.35s"></b><b style="--s:70px;--x:-48px;--d:-4.15s"></b><b style="--s:90px;--x:16px;--d:-7.96s"></b><b style="--s:64px;--x:-4px;--d:-2.77s"></b><b style="--s:78px;--x:50px;--d:-6.58s"></b><b style="--s:74px;--x:-32px;--d:-1.38s"></b><b style="--s:60px;--x:20px;--d:-5.19s"></b><svg viewBox="0 0 64 60" style="--s:14px;--x:-62px;--y:-96px;--d:0s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:11px;--x:58px;--y:-104px;--d:-0.75s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:16px;--x:-30px;--y:-128px;--d:-1.5s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:12px;--x:36px;--y:-136px;--d:-2.25s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:10px;--x:-78px;--y:-66px;--d:-3s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:13px;--x:76px;--y:-72px;--d:-3.75s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:15px;--x:6px;--y:-142px;--d:-4.5s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:10px;--x:-50px;--y:-120px;--d:-5.25s"><use href="#heart"/></svg></div>
   <svg class="scene" viewBox="0 0 2400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
@@ -704,9 +377,11 @@ video[data-poster="video/clip-more-lessons.webp"] { background: url(video/clip-m
 </div>
 <footer class="site-foot">
   <div class="wrap">
+    <div class="foot-share"><p>Know a family who would love it?</p><a class="share-btn" href="https://wa.me/?text=Chessosaurus%3A%20real%20chess%2C%20languages%20and%20maths%20with%20friendly%20dinosaurs.%20No%20ads%2C%20no%20chat%2C%20no%20tracking.%20https%3A%2F%2Fwww.chessosaurus.com%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.chessosaurus.com%2F" target="_blank" rel="noopener noreferrer">Facebook</a><a class="share-btn" href="mailto:?subject=Have%20you%20seen%20Chessosaurus%3F&amp;body=I%20thought%20you'd%20like%20this%3A%20real%20chess%2C%20languages%20and%20maths%20with%20friendly%20dinosaurs%2C%20for%20children.%20No%20ads%2C%20no%20chat%2C%20no%20tracking.%0A%0Ahttps%3A%2F%2Fwww.chessosaurus.com%2F">Email</a><button class="share-btn" type="button" data-copy>Copy link</button><span class="visually-hidden" role="status" data-copy-status></span></div>
     <div>© 2026 <a href="https://cumbernauldsoftwaresolutions.com/">Cumbernauld Software Solutions Ltd</a><br>Made in Scotland for families everywhere.<br>Registered in Scotland, company number SC717373. Registered office: 26 Wellesley Drive, Cumbernauld, Glasgow, G68 9PG.</div>
     <ul>
-      <li><a href="shop.html">🛍️ Shop</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="shop.html">Shop</a></li>
       <li><a href="grown-ups.html">For grown-ups</a></li>
       <li><a href="privacy.html">Privacy policy</a></li>
       <li><a href="faq.html">FAQ and how-to guides</a></li>
@@ -725,386 +400,9 @@ video[data-poster="video/clip-more-lessons.webp"] { background: url(video/clip-m
     </nav>
   </div>
 </footer>
-<script>
-// Preview pictures: each one loads a little before its clip comes into view, not all at once when the page opens.
-(function () {
-  var all = document.querySelectorAll("[data-poster]");
-  function show(v) { v.poster = v.dataset.poster; }
-  if (!("IntersectionObserver" in window)) { all.forEach(show); return; }
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }); }, { rootMargin: "800px 0px" });
-  all.forEach(function (v) { io.observe(v); });
-})();
-// Get the app: Escape, or a tap anywhere else, closes the list of stores.
-(function () {
-  var get = document.querySelector(".get-app"); if (!get) return;
-  document.addEventListener("pointerdown", function (e) { if (get.open && !get.contains(e.target)) get.open = false; });
-  get.addEventListener("focusout", function (e) { if (e.relatedTarget && !get.contains(e.relatedTarget)) get.open = false; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && get.open) { get.open = false; get.querySelector("summary").focus(); } });
-})();
-// Clips: only the clip most in view plays, each has a pause button, and nothing plays on its own
-// for reduced motion or Data Saver (the clip then shows its normal controls instead).
-(function () {
-  var clips = Array.prototype.slice.call(document.querySelectorAll("[data-clip]"));
-  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var save = navigator.connection && navigator.connection.saveData;
-  function sync(v) {
-    var b = v.parentNode.querySelector(".video-toggle");
-    if (!b) return;
-    b.textContent = v.paused ? "▶" : "❚❚";
-    var name = v.closest("figure").querySelector("figcaption strong");
-    b.setAttribute("aria-label", (v.paused ? "Play this clip" : "Pause this clip") + (name ? ": " + name.textContent : ""));
-  }
-  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  if (still || save || !("IntersectionObserver" in window)) { clips.forEach(function (v) { v.controls = true; }); return; }
-  clips.forEach(function (v) {
-    var b = v.parentNode.querySelector(".video-toggle");
-    v.addEventListener("play", function () { sync(v); });
-    v.addEventListener("pause", function () { sync(v); });
-    function toggle() {
-      if (v.paused) { v.dataset.user = ""; clips.forEach(function (o) { if (o !== v) o.pause(); }); play(v); }
-      else { v.dataset.user = "paused"; v.pause(); }
-    }
-    v.addEventListener("click", toggle);
-    if (b) { b.hidden = false; b.addEventListener("click", toggle); sync(v); }
-  });
-  var seen = new Map();
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { seen.set(e.target, e.intersectionRatio); });
-    var best = null, top = 0.5;
-    seen.forEach(function (r, v) { if (r > top && v.dataset.user !== "paused") { best = v; top = r; } });
-    clips.forEach(function (v) { if (v === best) { if (v.paused) play(v); } else if (!v.paused) v.pause(); });
-  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
-  clips.forEach(function (v) { io.observe(v); });
-})();
-// Share: the device's own share sheet where there is one, and a copy-link button. Nothing is sent anywhere by this page.
-(function () {
-  var url = "https://www.chessosaurus.com/";
-  var native = document.querySelector("[data-share]");
-  var item = document.querySelector("[data-share-item]");
-  if (native && item && navigator.share) {
-    item.hidden = false;
-    native.addEventListener("click", function () {
-      navigator.share({ title: "Chessosaurus", text: "Real chess, languages and maths with friendly dinosaurs.", url: url }).catch(function () {});
-    });
-  }
-  var copy = document.querySelector("[data-copy]");
-  var status = document.querySelector("[data-copy-status]");
-  if (copy) copy.addEventListener("click", function () {
-    var done = function () {
-      copy.textContent = "✓ Link copied";
-      if (status) status.textContent = "Link copied";
-      setTimeout(function () { copy.textContent = "🔗 Copy link"; if (status) status.textContent = ""; }, 2500);
-    };
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt("Copy this link:", url); });
-    else prompt("Copy this link:", url);
-  });
-})();
-// The curtain: a tap shows the lesson names clearly; a second tap hides them again. Nothing moves on its own.
-(function () {
-  var btn = document.querySelector("[data-reveal-btn]");
-  var stage = document.querySelector("[data-reveal]");
-  if (!btn || !stage) return;
-  btn.addEventListener("click", function () {
-    var open = stage.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.textContent = open ? "Hide the lessons again" : "Peek at the 30+ lessons coming next";
-  });
-})();
-</script>
-<script>
-(function () {
-  var root = document.documentElement;
-  // Nothing is moved while it is off the screen.
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("mv-off", !e.isIntersecting); }); });
-    document.querySelectorAll(".hearts, .smoke").forEach(function (el) { io.observe(el); });
-  }
-
-  // Stop animation / Start animation. The choice is kept only until the tab is closed (sessionStorage): no cookie, nothing sent.
-  var KEY = "chessosaurus-animation", btns = document.querySelectorAll("[data-anim]");
-  var clips = Array.prototype.slice.call(document.querySelectorAll("[data-clip]"));
-  var less = matchMedia("(prefers-reduced-motion: reduce)");
-  function apply(stop, first) {
-    root.classList.toggle("anim-stopped", stop);
-    btns.forEach(function (b) { b.hidden = false; b.querySelector("span").textContent = stop ? "Start animation" : "Stop animation"; });
-    if (less.matches) return;
-    // The short silent clips that play by themselves stop too; each still has its own play button.
-    if (stop) clips.forEach(function (v) { if (v.dataset.user !== "paused") { v.dataset.user = "paused"; v.dataset.anim = "1"; } v.pause(); });
-    else if (!first) {
-      var best = null, most = 0.5;
-      clips.forEach(function (v) {
-        if (v.dataset.anim) { v.dataset.user = ""; delete v.dataset.anim; }
-        var r = v.getBoundingClientRect(), seen = (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / r.height;
-        if (seen > most && v.dataset.user !== "paused") { best = v; most = seen; }
-      });
-      if (best && best.paused) { var p = best.play(); if (p && p.catch) p.catch(function () {}); }
-    }
-  }
-  btns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var stop = !root.classList.contains("anim-stopped");
-      try { if (stop) sessionStorage.setItem(KEY, "stopped"); else if (less.matches) sessionStorage.setItem(KEY, "on"); else sessionStorage.removeItem(KEY); } catch (e) {}
-      apply(stop);
-      document.dispatchEvent(new Event("animation-choice"));
-    });
-  });
-  function refresh() { apply(root.classList.contains("anim-stopped"), true); }
-  if (less.addEventListener) less.addEventListener("change", refresh);
-  refresh();
-})();
-</script>
-<script>
-// The volcano's small hearts rise from the crater to the very top of the page, however tall the page is.
-// Each heart is bright in clear space, pale while it passes behind dark words, and out of sight behind light words
-// on a dark band, so everything stays easy to read. Its path is checked against the real words on the page.
-(function () {
-  var root = document.documentElement, box = document.querySelector(".hearts.only-moves"), main = document.getElementById("main");
-  if (!root.classList.contains("moves") || !box) return;
-  var SPEED = 70, EVERY = 130, BRIGHT = .8, PALE = .22, SIZES = [26, 18, 34, 16, 30, 22, 38, 20, 28], made = 0, wide = 0, hearts = [], time = 0, timer;
-  var style = document.head.appendChild(document.createElement("style"));
-
-  // Every line of words as [left, right, lowest, highest, strength behind it], in px from the middle and up from the crater.
-  function words(floor, mid) {
-    var list = [], add = function (r, o) { if (r.width && r.height) list.push([r.left - mid, r.right - mid, floor - r.bottom, floor - r.top, o]); };
-    main.querySelectorAll("*").forEach(function (e) {
-      if (e.classList.contains("shots")) add(e.getBoundingClientRect(), PALE); // its pictures slide sideways
-      if (e.closest(".visually-hidden, .shots")) return;
-      for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.data.trim()) {
-        var c = getComputedStyle(e).color.match(/[\d.]+/g), o = c[0] * .3 + c[1] * .59 + c[2] * .11 > 150 ? 0 : PALE;
-        var r = document.createRange(); r.selectNodeContents(n); Array.prototype.forEach.call(r.getClientRects(), function (q) { add(q, o); });
-      }
-    });
-    return list;
-  }
-  function draw() {
-    var b = box.getBoundingClientRect(), w = root.clientWidth, h = Math.round(b.bottom - main.getBoundingClientRect().top);
-    if (h < 600 || (h === made && w === wide)) return;
-    var at = function (px) { return (px / h * 100).toFixed(3) + "%"; }, lines = words(b.bottom, w / 2);
-    var fan = [[0, 0], [280, .35], [560, .7], [1200, 1], [h, 1]]; // how far out to its own side a heart is, on the way up
-    var out = function (d) { for (var i = 1; i < fan.length; i++) if (d <= fan[i][0]) { var p = fan[i - 1], q = fan[i]; return p[1] + (q[1] - p[1]) * (d - p[0]) / (q[0] - p[0]); } return 1; };
-    var go = function (d, size) { return at(Math.max(0, d)) + "{transform:translate(calc(var(--x)*" + out(d) + ")," + -d + "px) scale(" + size + ")}"; };
-    var css = "@keyframes roam-heart{" + go(-10, .65) + go(280, .8) + go(560, 1) + go(1200, 1.1) + go(h, 1.1) + "}", html = "";
-    var n = Math.min(110, Math.round(h / EVERY)), again = w !== wide || Math.abs(h - made) > made * .15;
-    if (again) time = h / SPEED;
-    for (var i = 0; i < n; i++) {
-      var s = SIZES[i % SIZES.length], x = Math.round(((i * .618034) % 1 - .5) * (w - 56)), half = s * .62 + 20, runs = [];
-      lines.filter(function (l) { var c = x * out(Math.max(0, (l[2] + l[3]) / 2)); return l[0] < c + half && l[1] > c - half; })
-        .map(function (l) { return [l[2] - s * 1.15 - 8, l[3] + 8, l[4]]; }).sort(function (p, q) { return p[0] - q[0]; })
-        .forEach(function (l) { var last = runs[runs.length - 1]; if (last && l[0] < last[1] + 90) { last[1] = Math.max(last[1], l[1]); last[2] = Math.min(last[2], l[2]); } else runs.push(l); });
-      css += "@keyframes rh" + i + "{0%{opacity:0}" + at(30) + "{opacity:" + BRIGHT + "}";
-      runs.forEach(function (r) {
-        var up = r[0] - 30, down = r[1] + 30;
-        if (up > 30) css += at(up) + "{opacity:" + BRIGHT + "}";
-        css += at(Math.max(31, r[0])) + "," + at(Math.min(h - 41, r[1])) + "{opacity:" + r[2] + "}";
-        if (down < h - 40) css += at(down) + "{opacity:" + BRIGHT + "}";
-      });
-      if (!runs.length || runs[runs.length - 1][1] + 30 < h - 40) css += at(h - 40) + "{opacity:" + BRIGHT + "}";
-      css += "100%{opacity:0}}";
-      html += '<span style="--s:' + s + "px;--x:" + x + "px;--p:rh" + i + '"><svg viewBox="0 0 64 60"><use href="#heart"/></svg></span>';
-    }
-    style.textContent = css;
-    box.style.setProperty("--climb", h + "px");
-    // Opening a list makes the page a little taller: the same hearts carry on. A new width or a very different page: start again.
-    if (again) { box.style.setProperty("--time", time + "s"); box.innerHTML = html; hearts = Array.prototype.slice.call(box.children); }
-    made = h; wide = w;
-    near();
-  }
-  // Only the hearts on or near the screen are drawn and moved, so a long page costs no more than a short one.
-  // Each has its own place in the same clock, so one that comes into view is already where it should be.
-  function near() {
-    if (!hearts.length || root.classList.contains("anim-stopped") || document.hidden) return;
-    var floor = box.getBoundingClientRect().bottom, now = performance.now() / 1000, high = made + 10;
-    hearts.forEach(function (e, i) {
-      var t = (now + i * time / hearts.length) % time, y = floor - t / time * high + 10, on = y > -innerHeight * .6 && y < innerHeight * 1.6;
-      if (on && !e.classList.contains("on")) e.style.setProperty("--d", -t.toFixed(2) + "s");
-      e.classList.toggle("on", on);
-    });
-  }
-  setInterval(near, 700);
-  addEventListener("scroll", near, { passive: true });
-  document.addEventListener("animation-choice", function () { hearts.forEach(function (e) { e.classList.remove("on"); }); near(); });
-  function soon() { clearTimeout(timer); timer = setTimeout(draw, 150); }
-  draw();
-  addEventListener("load", soon);
-  if ("ResizeObserver" in window) new ResizeObserver(soon).observe(main); else addEventListener("resize", soon);
-})();
-</script>
-<script src="play.js?v=20261214b"></script>
+<script src="home.js?v=20261214"></script>
+<script src="play.js?v=20261214c"></script>
+<script src="roam.js?v=20261214"></script>
 <script>if (!document.querySelector(".pf-sq")) document.getElementById("play").hidden = true; // no game, so no empty board</script>
-<script>
-// ROAM: Blue, the Hatchling and Castle Dino travel round the whole page.
-// How: the page is marked out in small cells; every cell with words, pictures, buttons or cards is "busy".
-// A character only ever takes a path whose whole width is free, so he never goes over or under the words.
-// They belong to the page, not the screen: they scroll with it, and come in again wherever the visitor is.
-(function () {
-  var root = document.documentElement, layer = document.querySelector(".roam");
-  if (!root.classList.contains("moves") || !layer || !layer.animate) return;
-  var CELL = 4, GAP = 5, sat, gw, gh, pageW, top0, end0, K, run = 0, main = document.getElementById("main");
-  var rnd = function (a, b) { return a + Math.random() * (b - a); };
-
-  function survey() {
-    var sx = scrollX, sy = scrollY, vol = document.getElementById("volcano"), els = main.querySelectorAll("*"), list = [];
-    pageW = root.clientWidth; K = pageW < 700 ? .62 : pageW < 1100 ? .82 : 1;
-    top0 = main.getBoundingClientRect().top + sy; end0 = vol.getBoundingClientRect().top + sy;
-    gw = Math.ceil(pageW / CELL); gh = Math.ceil((end0 - top0) / CELL);
-    var g = new Uint8Array(gw * gh);
-    function busy(r) {
-      if (!r.width || !r.height) return;
-      var x0 = Math.max(0, Math.floor((r.left + sx - GAP) / CELL)), x1 = Math.min(gw, Math.ceil((r.right + sx + GAP) / CELL));
-      var y0 = Math.max(0, Math.floor((r.top + sy - top0 - GAP) / CELL)), y1 = Math.min(gh, Math.ceil((r.bottom + sy - top0 + GAP) / CELL));
-      for (var y = y0; y < y1; y++) g.fill(1, y * gw + x0, y * gw + x1);
-    }
-    els.forEach(function (e) {
-      if (e.closest(".visually-hidden")) return;
-      var t = e.tagName;
-      if (e.classList.contains("shots")) return busy(e.getBoundingClientRect()); // its pictures slide sideways
-      if (/^(IMG|VIDEO|svg|BUTTON|A|LI|FIGURE|PICTURE|I)$/i.test(t) && t !== "LI" && t !== "FIGURE") busy(e.getBoundingClientRect());
-      else if (t !== "SECTION" && !e.classList.contains("hero") && !e.classList.contains("wrap")) {
-        var c = getComputedStyle(e);
-        if (c.backgroundImage !== "none" || !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(c.backgroundColor) || parseFloat(c.borderTopWidth) || parseFloat(c.borderLeftWidth)) busy(e.getBoundingClientRect());
-      }
-      for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.data.trim()) {
-        var r = document.createRange(); r.selectNodeContents(n); Array.prototype.forEach.call(r.getClientRects(), busy);
-      }
-    });
-    // The playable board keeps the whole first part of the page to itself: the travellers come in below it.
-    var play = main.querySelector(".play");
-    if (play) { var t0 = main.getBoundingClientRect().top, t1 = play.getBoundingClientRect().bottom; busy({ left: 0, right: pageW, top: t0, bottom: t1, width: pageW, height: t1 - t0 }); }
-    // running totals, so "is this box free?" is four look-ups
-    sat = new Int32Array((gw + 1) * (gh + 1));
-    for (var y = 0; y < gh; y++) for (var x = 0, s = 0; x < gw; x++) { s += g[y * gw + x]; sat[(y + 1) * (gw + 1) + x + 1] = sat[y * (gw + 1) + x + 1] + s; }
-  }
-  function free(b) {
-    if (b[1] < top0 || b[3] > end0) return false;
-    var x0 = Math.max(0, Math.floor(b[0] / CELL)), x1 = Math.min(gw, Math.ceil(b[2] / CELL)), y0 = Math.floor((b[1] - top0) / CELL), y1 = Math.min(gh, Math.ceil((b[3] - top0) / CELL)), w = gw + 1;
-    return x1 <= x0 || sat[y1 * w + x1] - sat[y0 * w + x1] - sat[y1 * w + x0] + sat[y0 * w + x0] === 0;
-  }
-  function hit(a, b) { return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]; }
-  function view() { return [scrollY + document.querySelector(".site-head").getBoundingClientRect().bottom + 4, scrollY + innerHeight - 6]; }
-
-  // h: height on a desktop; hw: half the width at rest and on the move, as a share of the height.
-  var cast = [
-    { name: "castle", h: 132, rest: .33, go: .52, up: 4, speed: 430, dirs: [[1, 0], [-1, 0], [0, 1], [0, -1]] },
-    { name: "blue", h: 128, rest: .2, go: .2, up: 2, speed: 190, dirs: [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, .5], [1, -.5], [-1, .5], [-1, -.5]] },
-    { name: "hatch", h: 92, rest: .26, go: .26, up: 22, speed: 62, dirs: [[1, 0], [-1, 0]] }
-  ];
-  cast.forEach(function (c) { c.el = layer.querySelector("." + c.name); c.pic = c.el.querySelector(".rc-pic"); });
-  function box(c, x, y, moving) { var h = c.h * K, w = h * (moving ? c.go : c.rest) + 2; return [x - w, y - h - c.up, x + w, y + 7]; }
-  function around(a, b) { return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]; }
-  function clear(c, b) { return free(b) && cast.every(function (o) { return o === c || !o.claim || !hit(o.claim, b); }); }
-
-  // The furthest free points from (x, y) in one direction. "edge": may start or end off the side of the page.
-  function reach(c, x, y, d, v, edge) {
-    var step = 6, side = d[1] === 0, out = [], a = box(c, x, y, side), n = 0;
-    for (; n < 400; n++) {
-      var X = x + d[0] * step * (n + 1), Y = y + d[1] * step * (n + 1), b = box(c, X, Y, side);
-      if (Y - c.h * K - c.up < v[0] || Y + 7 > v[1] || !clear(c, b)) break;
-      var r = box(c, X, Y, false), inside = r[0] >= 1 && r[2] <= pageW - 1;
-      if (!inside && !edge && (d[0] < 0 ? r[0] < 1 : r[2] > pageW - 1)) break;
-      if (inside) out.push([X, Y, around(a, b)]);
-      else if (edge === "out" && (d[0] < 0 ? b[2] < 0 : b[0] > pageW)) { out = [[X, Y, around(a, b)]]; break; }
-    }
-    return out;
-  }
-  function pickEnd(c, ends) {
-    var far = ends.length, lo = Math.floor(far * .55);
-    return ends[Math.floor(rnd(lo, far))];
-  }
-  function entry(c) {
-    var v = view(), best = null, score = 0, h = c.h * K;
-    for (var y = v[0] + h + c.up + 2; y < v[1] - 8; y += 10) for (var s = 0; s < 2; s++) {
-      var d0 = s ? -1 : 1, x = s ? pageW + h * c.go + 4 : -h * c.go - 4;
-      c.dirs.forEach(function (d) {
-        if (d[0] !== d0) return;
-        var ends = reach(c, x, y, d, v, "in"); if (!ends.length) return;
-        var e = pickEnd(c, ends), len = Math.abs(e[0] - x), mid = (y - v[0]) / (v[1] - v[0]);
-        var q = Math.min(len, c.name === "hatch" ? 150 : 520) + rnd(0, 260) - Math.abs(mid - .55) * 260 + (c.last ? Math.min(160, Math.abs(y - c.last) * .5) : 0);
-        if (q > score || !best) { best = [x, y, e]; score = q; }
-      });
-    }
-    return best;
-  }
-  function next(c) {
-    var v = view(), all = [];
-    c.dirs.forEach(function (d) {
-      if (c.turns > 2 && d[0]) { var o = reach(c, c.x, c.y, d, v, "out"), z = o[o.length - 1]; if (z && (z[0] < 0 || z[0] > pageW)) all.push({ e: z, q: 900 + rnd(0, 200) }); }
-      var ends = reach(c, c.x, c.y, d, v, false); if (!ends.length) return;
-      var e = pickEnd(c, ends), len = Math.hypot(e[0] - c.x, e[1] - c.y);
-      if (len < (c.name === "hatch" ? 24 : 22)) return;
-      all.push({ e: e, q: Math.min(len, 600) + rnd(0, 320) - (c.from && Math.hypot(c.from[0] - e[0], c.from[1] - e[1]) < 40 ? 200 : 0) });
-    });
-    all.sort(function (a, b) { return b.q - a.q; });
-    return all.length ? all[0].e : null;
-  }
-
-  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  var put = function (x, y) { return "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)"; };
-  function bit(cls, x, y, w, h, frames, time, delay) {
-    var e = document.createElement("i"); e.className = cls; e.style.cssText = "left:" + (x - w / 2) + "px;top:" + (y - h / 2) + "px;width:" + w + "px;height:" + h + "px";
-    layer.insertBefore(e, layer.firstChild);
-    var a = e.animate(frames, { duration: time, delay: delay, easing: "ease-out", fill: "both" }); a.onfinish = a.oncancel = function () { e.remove(); };
-  }
-  async function glide(c, x, y, e, me) {
-    var X = e[0], Y = e[1], dx = X - x, dy = Y - y, len = Math.hypot(dx, dy), h = c.h * K, dir = dx < 0 ? -1 : 1, time;
-    c.claim = e[2]; c.el.style.transform = put(x, y); c.el.classList.add("on"); // in place before being shown
-    if (c.name === "castle") {
-      time = 420 + len / (c.speed * (.6 + .4 * K)) * 1000;
-      if (dx) { c.el.classList.toggle("left", dir < 0); c.el.classList.add("side"); c.pic.animate([{ transform: "scaleX(.82)" }, { transform: "none" }], 200);
-        c.pic.animate([{ transform: "none" }, { transform: "rotate(" + 3.5 * dir + "deg)", offset: .22 }, { transform: "rotate(" + 3 * dir + "deg)", offset: .68 }, { transform: "rotate(" + -1.5 * dir + "deg)", offset: .93 }, { transform: "none" }], { duration: time, delay: 120, easing: "ease-in-out" }); }
-      var sw = h * (dx ? .5 : .56), sh = h * .16, gap = dx ? sw : sh * 1.15, n = Math.floor(len / gap), i, f;
-      for (i = 1; i <= n; i++) { f = i / n; bit("rc-square", x + dx * f, y + dy * f - sh * .1, sw - 3, sh, [{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: .95, offset: .6 }, { opacity: 0 }], 1400, Math.max(0, time * (.1 + f * .6) - 320)); }
-      for (i = 0; i < Math.min(9, 3 + len / 60); i++) { f = i / 10; var r = h * rnd(.1, .17), px = x + dx * f - (dx ? dir * h * .3 : rnd(-.25, .25) * h), py = y + dy * f - r * .35;
-        bit("rc-dust", px, py, r, r, [{ transform: "scale(.4)", opacity: 0 }, { opacity: .85, offset: .2 }, { transform: "translate(" + (dx ? -dir * h * .07 : 0) + "px," + -h * .08 + "px) scale(1.2)", opacity: 0 }], 760, 100 + time * f * .8); }
-      await wait(120); if (me !== run) return;
-    } else if (c.name === "hatch") {
-      var hop = Math.max(1, Math.round(len / (30 * K + 6))); time = hop * 520;
-      c.pic.animate([{ transform: "none", easing: "cubic-bezier(.2,.7,.4,1)" }, { transform: "translateY(" + -19 * K + "px)", easing: "cubic-bezier(.6,0,.8,.3)" }, { transform: "none" }], { duration: 520, iterations: hop });
-    } else time = 500 + len / (c.speed * (.6 + .4 * K)) * 1000;
-    var a = c.el.animate([{ transform: put(x, y) }, { transform: put(X, Y) }], { duration: time, easing: c.name === "hatch" ? "linear" : "cubic-bezier(.4,0,.2,1)", fill: "both" });
-    c.move = a; try { await a.finished; } catch (err) { return; }
-    if (me !== run) return;
-    c.el.style.transform = put(X, Y); a.cancel(); c.el.classList.remove("side");
-    if (c.name === "castle" && dx) c.pic.animate([{ transform: "scaleX(.86)" }, { transform: "scale(1.03)", offset: .6 }, { transform: "none" }], 320);
-    c.from = [x, y]; c.x = X; c.y = Y; c.claim = box(c, X, Y, false); c.last = Y;
-  }
-  function away(c) { c.el.classList.remove("on", "side"); c.claim = null; c.on = false; }
-  function unseen(c) { var v = view(); return c.y - c.h * K * .25 < v[0] || c.y - c.h * K * .75 > v[1] || c.x < 0 || c.x > pageW; }
-
-  async function live(c, me, first) {
-    await wait(first);
-    while (me === run) {
-      if (!c.on) {
-        var n = sat && !document.hidden && entry(c);
-        if (!n) { await wait(350); continue; }
-        c.on = true; c.turns = 0; c.from = null;
-        await glide(c, n[0], n[1], n[2], me);
-      } else {
-        for (var t = rnd(900, 2100); t > 0 && me === run && !unseen(c); t -= 150) await wait(150);
-        if (me !== run) return;
-        if (unseen(c)) { away(c); continue; }
-        var e = next(c); c.turns++;
-        if (e) await glide(c, c.x, c.y, e, me);
-        else if (c.name === "hatch") { c.pic.animate([{ transform: "none", easing: "cubic-bezier(.2,.7,.4,1)" }, { transform: "translateY(" + -19 * K + "px)", easing: "cubic-bezier(.6,0,.8,.3)" }, { transform: "none" }], { duration: 520, iterations: 2 }); await wait(1040); }
-        else if (c.turns > 4) { away(c); await wait(400); }
-      }
-    }
-  }
-  function start() { if (!sat) survey(); var me = ++run; cast.forEach(function (c, i) { away(c); live(c, me, 250 + i * 900); }); }
-  function stop() { // fade first (0.3 s, in the style sheet), then put everything away
-    var me = ++run; setTimeout(function () { if (me !== run) return; cast.forEach(function (c) { if (c.move) c.move.cancel(); away(c); }); layer.querySelectorAll("i").forEach(function (e) { e.remove(); }); }, 320);
-  }
-  function now() { if (root.classList.contains("anim-stopped")) stop(); else start(); }
-  document.addEventListener("animation-choice", now);
-
-  // The page changed shape (a resize, or "Peek at the lessons"): mark it out again and bring them back in clear places.
-  var later, size = "";
-  function changed() {
-    var s = root.clientWidth + "x" + main.offsetHeight; if (s === size) return; size = s;
-    clearTimeout(later); later = setTimeout(function () { survey(); if (!root.classList.contains("anim-stopped")) start(); }, 200);
-  }
-  new ResizeObserver(changed).observe(main);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size = ""; changed(); });
-})();
-</script>
 </body>
 </html>

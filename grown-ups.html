@@ -20,35 +20,59 @@
 <meta property="og:image:alt" content="The Chessosaurus icon: a smiling green dinosaur holding a golden chess king">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@chessosaurusapp">
-<meta name="theme-color" content="#2e5a1e">
+<meta name="theme-color" content="#24521a">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261214">
+<link rel="stylesheet" href="home.css?v=20261214">
+<script>
+// Movement (the volcano, the walking dinosaurs, the clips): on, unless this visitor pressed "Stop animation" or their device asks for less motion.
+// Set before anything is drawn, so the page never jumps.
+(function (d) {
+  var kept = null; try { kept = sessionStorage.getItem("chessosaurus-animation"); } catch (e) {}
+  d.classList.add("moves");
+  if (kept === "stopped" || (kept !== "on" && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("anim-stopped");
+})(document.documentElement);
+</script>
 </head>
-<body>
+<body class="inner">
 <a class="skip" href="#main">Skip to the main content</a>
 <header class="site-head">
-  <div class="wrap">
+  <div class="bar">
     <a class="brand" href="./"><img src="img/icon-32.png" srcset="img/icon-80.png 2x" alt="" width="40" height="40">Chessosaurus</a>
-    <nav class="main-nav" aria-label="Main">
+    <nav class="main-nav" id="menu" aria-label="Main">
       <ul>
         <li><a href="./">Home</a></li>
-        <li><a href="grown-ups.html" aria-current="page"><span class="nav-full">For grown-ups</span><span class="nav-short">Grown-ups</span></a></li>
-        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="grown-ups.html" aria-current="page">For grown-ups</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="help.html">Help</a></li>
-        <li><a class="nav-shop" href="shop.html" aria-label="Shop"><span aria-hidden="true">🛍️</span><span class="nav-shop-text"> Shop</span></a></li>
+        <li class="shop-li"><a class="nav-shop" href="shop.html">Shop</a></li>
+        <li class="anim-li"><button class="head-btn anim-btn" type="button" data-anim hidden><i aria-hidden="true"></i><span>Stop animation</span></button></li>
       </ul>
     </nav>
+    <a class="head-shop" href="shop.html">Shop</a>
+    <details class="get-app">
+      <summary>Get the app</summary>
+      <div class="get-panel">
+        <p><strong>Grown-ups: choose your store</strong></p>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android: 3 days free, then pay once</small>Google Play</a>
+        <a class="store-btn second" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire tablets (UK store): pay once</small>Amazon Appstore</a>
+        <p>iPhone and iPad: not available yet, but on the way.</p>
+      </div>
+    </details>
+    <button class="head-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
   </div>
 </header>
 
 <main id="main">
   <div class="page-head">
     <div class="wrap">
-      <h1>For grown-ups: privacy, safety and how Chessosaurus works</h1>
+      <h1>For <span class="nb">grown-ups:</span> privacy, safety and how Chessosaurus works</h1>
       <p>Everything a parent, carer or teacher needs to know about Chessosaurus, the chess app for ages 6 to 12. Thank you: keeping children safe is our top priority.</p>
     </div>
   </div>
@@ -64,8 +88,8 @@
       <nav class="toc" aria-label="On this page">
         <strong>On this page</strong>
         <ol>
-          <li><a href="#check">The grown-up check</a></li>
-          <li><a href="#settings">The For grown-ups settings</a></li>
+          <li><a href="#check">The <span class="nb">grown-up</span> check</a></li>
+          <li><a href="#settings">The For <span class="nb">grown-ups</span> settings</a></li>
           <li><a href="#internet">The internet and error reports</a></li>
           <li><a href="#two">Playing on two devices</a></li>
           <li><a href="#names">Players: no names needed</a></li>
@@ -73,53 +97,53 @@
         </ol>
       </nav>
 
-      <h2 id="check">The grown-up check</h2>
-      <p>Anything that changes an important setting, or could leave the app, asks for a grown-up first. Every check shows the same line, so children learn what it means:</p>
+      <h2 id="check">The <span class="nb">grown-up</span> check</h2>
+      <p>Anything that changes an important setting, or could leave the app, asks for a <span class="nb">grown-up</span> first. Every check shows the same line, so children learn what it means:</p>
       <p class="note">“Thank you. Keeping children safe is our top priority.”</p>
       <p>There are two kinds of check:</p>
       <ul>
         <li><strong>A short sum.</strong> Hold a button for a moment, then answer a sum.</li>
-        <li><strong>Your own 6-digit PIN</strong>, if you set one in For grown-ups. It never leaves the device and there is no account behind it. Forgotten it? A grown-up can reset it with the device’s own screen lock, or with a sum and a 24-hour wait, and the app says when that has happened.</li>
+        <li><strong>Your own 6-digit PIN</strong>, if you set one in For <span class="nb">grown-ups.</span> It never leaves the device and there is no account behind it. Forgotten it? A <span class="nb">grown-up</span> can reset it with the device’s own screen lock, or with a sum and a 24-hour wait, and the app says when that has happened.</li>
       </ul>
-      <p>These always ask a grown-up, even if checks are skipped:</p>
+      <p>These always ask a <span class="nb">grown-up,</span> even if checks are skipped:</p>
       <ul>
         <li>store, website and privacy links, and sharing the app or a game;</li>
         <li>sending game ratings to us;</li>
         <li>turning the internet on, or turning on error reports;</li>
         <li>playing on two devices, and pairing them;</li>
         <li>deleting a saved game, or removing a player;</li>
-        <li>opening a dino that has grown-up extras (below).</li>
+        <li>opening a dino that has <span class="nb">grown-up</span> extras (below).</li>
       </ul>
       <p>If you are happy for an older child to manage the everyday settings, you can skip the other checks, for every dino or for one dino at a time. The app lists what will still ask before you choose.</p>
       <h3>Grown-up extras for each dino</h3>
-      <p>Extras such as skipping checks, links, the internet or error reports can be switched on for one dino only. A dino with extras switched on opens only after the grown-up check, so a younger child can’t pick it by mistake.</p>
+      <p>Extras such as skipping checks, links, the internet or error reports can be switched on for one dino only. A dino with extras switched on opens only after the <span class="nb">grown-up</span> check, so a younger child can’t pick it by mistake.</p>
 
-      <h2 id="settings">The For grown-ups settings</h2>
-      <p>Tap <strong>⚙ Settings</strong> on the home screen (or ⚙ above the board), then <strong>For grown-ups</strong> at the bottom. There you can:</p>
+      <h2 id="settings">The For <span class="nb">grown-ups</span> settings</h2>
+      <p>Tap <strong>⚙ Settings</strong> on the home screen (or ⚙ above the board), then <strong>For <span class="nb">grown-ups</span></strong> at the bottom. There you can:</p>
       <ul>
         <li>see each child's progress;</li>
         <li>choose whether the internet is used at all;</li>
         <li>switch the optional error reports on for one report;</li>
         <li>switch two-device play off or on;</li>
-        <li>set or change a grown-up PIN, and switch on extras for one dino;</li>
+        <li>set or change a <span class="nb">grown-up</span> PIN, and switch on extras for one dino;</li>
         <li>delete saved games (players are kept).</li>
       </ul>
 
       <h2 id="internet">The internet and error reports</h2>
-      <p>Chessosaurus works fully without the internet, and the internet setting starts <strong>off</strong>. Nothing is sent to us unless a grown-up chooses to send it: an error report, or an email from your own email app with a suggestion and your child’s game ratings (see the <a href="privacy.html#ratings">privacy policy</a>). Two other things can use a connection: two-device play sends chess moves between your own two devices over your home Wi-Fi, and, in the Google Play version, Google’s own payment code talks to Google Play (the Amazon version has none). See the <a href="privacy.html">privacy policy</a>.</p>
+      <p>Chessosaurus works fully without the internet, and the internet setting starts <strong>off</strong>. Nothing is sent to us unless a <span class="nb">grown-up</span> chooses to send it: an error report, or an email from your own email app with a suggestion and your child’s game ratings (see the <a href="privacy.html#ratings">privacy policy</a>). Two other things can use a connection: two-device play sends chess moves between your own two devices over your home Wi-Fi, and, in the Google Play version, Google’s own payment code talks to Google Play (the Amazon version has none). See the <a href="privacy.html">privacy policy</a>.</p>
       <h3>Error reports: one at a time</h3>
-      <p>If something goes wrong in the app, an error report helps us fix it. Reports are off unless a grown-up switches them on, and then <strong>only one report is sent</strong>: the next time something goes wrong, one report goes and error reports switch themselves off again. The app tells you this when you switch them on.</p>
+      <p>If something goes wrong in the app, an error report helps us fix it. Reports are off unless a <span class="nb">grown-up</span> switches them on, and then <strong>only one report is sent</strong>: the next time something goes wrong, one report goes and error reports switch themselves off again. The app tells you this when you switch them on.</p>
       <p>A report holds the app's name and version, the Android version, the device model, the language and what went wrong inside the app. It never holds names, contacts, location, photos or anything typed. Reports are deleted after 30 days. While the internet is off, a report waits on the device and is deleted after 7 days if it can't be sent.</p>
       <p>The full details are in our <a href="privacy.html">privacy policy</a>.</p>
 
       <h2 id="two">Playing on two devices</h2>
       <p>Two children can play each other on two devices in the same room, over the same home Wi-Fi.</p>
       <ul>
-        <li><strong>Pairing needs a grown-up.</strong> One device shows a code; a grown-up scans it with the other device's camera, after the grown-up check.</li>
+        <li><strong>Pairing needs a <span class="nb">grown-up.</span></strong> One device shows a code; a <span class="nb">grown-up</span> scans it with the other device's camera, after the <span class="nb">grown-up</span> check.</li>
         <li><strong>The camera only reads that code.</strong> No picture is taken, kept or sent.</li>
         <li><strong>The pairing code is never sent.</strong> Every move, and the few messages that keep the game in step, travel encrypted straight between the two devices. There is no chat and nobody can type a message to the other player.</li>
         <li><strong>If a friend leaves</strong>, the other child sees a kind dinosaur message with buttons to save the game or start a new one.</li>
-        <li><strong>You can switch it off.</strong> In For grown-ups, turn off <em>Play on two devices</em>. The option is then greyed out with a Wi-Fi-off sign. Starting a game on two devices always asks a grown-up.</li>
+        <li><strong>You can switch it off.</strong> In For <span class="nb">grown-ups,</span> turn off <em>Play on two devices</em>. The option is then greyed out with a Wi-Fi-off sign. Starting a game on two devices always asks a <span class="nb">grown-up.</span></li>
       </ul>
 
       <h2 id="names">Players: no names needed</h2>
@@ -144,7 +168,8 @@
   <div class="wrap">
     <div>© 2026 <a href="https://cumbernauldsoftwaresolutions.com/">Cumbernauld Software Solutions Ltd</a><br>Made in Scotland for families everywhere.<br>Registered in Scotland, company number SC717373. Registered office: 26 Wellesley Drive, Cumbernauld, Glasgow, G68 9PG.</div>
     <ul>
-      <li><a href="shop.html">🛍️ Shop</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="shop.html">Shop</a></li>
       <li><a href="grown-ups.html">For grown-ups</a></li>
       <li><a href="privacy.html">Privacy policy</a></li>
       <li><a href="faq.html">FAQ and how-to guides</a></li>
@@ -163,5 +188,6 @@
     </nav>
   </div>
 </footer>
+<script src="home.js?v=20261214"></script>
 </body>
 </html>

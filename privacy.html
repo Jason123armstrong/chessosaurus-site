@@ -20,28 +20,52 @@
 <meta property="og:image:alt" content="The Chessosaurus icon: a smiling green dinosaur holding a golden chess king">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@chessosaurusapp">
-<meta name="theme-color" content="#2e5a1e">
+<meta name="theme-color" content="#24521a">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261214">
+<link rel="stylesheet" href="home.css?v=20261214">
+<script>
+// Movement (the volcano, the walking dinosaurs, the clips): on, unless this visitor pressed "Stop animation" or their device asks for less motion.
+// Set before anything is drawn, so the page never jumps.
+(function (d) {
+  var kept = null; try { kept = sessionStorage.getItem("chessosaurus-animation"); } catch (e) {}
+  d.classList.add("moves");
+  if (kept === "stopped" || (kept !== "on" && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("anim-stopped");
+})(document.documentElement);
+</script>
 </head>
-<body>
+<body class="inner">
 <a class="skip" href="#main">Skip to the main content</a>
 <header class="site-head">
-  <div class="wrap">
+  <div class="bar">
     <a class="brand" href="./"><img src="img/icon-32.png" srcset="img/icon-80.png 2x" alt="" width="40" height="40">Chessosaurus</a>
-    <nav class="main-nav" aria-label="Main">
+    <nav class="main-nav" id="menu" aria-label="Main">
       <ul>
         <li><a href="./">Home</a></li>
-        <li><a href="grown-ups.html"><span class="nav-full">For grown-ups</span><span class="nav-short">Grown-ups</span></a></li>
-        <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="grown-ups.html">For grown-ups</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="help.html">Help</a></li>
-        <li><a class="nav-shop" href="shop.html" aria-label="Shop"><span aria-hidden="true">🛍️</span><span class="nav-shop-text"> Shop</span></a></li>
+        <li class="shop-li"><a class="nav-shop" href="shop.html">Shop</a></li>
+        <li class="anim-li"><button class="head-btn anim-btn" type="button" data-anim hidden><i aria-hidden="true"></i><span>Stop animation</span></button></li>
       </ul>
     </nav>
+    <a class="head-shop" href="shop.html">Shop</a>
+    <details class="get-app">
+      <summary>Get the app</summary>
+      <div class="get-panel">
+        <p><strong>Grown-ups: choose your store</strong></p>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android: 3 days free, then pay once</small>Google Play</a>
+        <a class="store-btn second" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire tablets (UK store): pay once</small>Amazon Appstore</a>
+        <p>iPhone and iPad: not available yet, but on the way.</p>
+      </div>
+    </details>
+    <button class="head-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
   </div>
 </header>
 
@@ -49,7 +73,7 @@
   <div class="page-head">
     <div class="wrap">
       <h1>Privacy policy</h1>
-      <p>Chessosaurus is made for children. It asks for no personal information about you or your child, and nothing is sent to us unless a grown-up chooses to send it. Last updated 12 December 2026.</p>
+      <p>Chessosaurus is made for children. It asks for no personal information about you or your child, and nothing is sent to us unless a <span class="nb">grown-up</span> chooses to send it. Last updated 12 December 2026.</p>
     </div>
   </div>
 
@@ -61,11 +85,11 @@
       <p>Chessosaurus is made by Cumbernauld Software Solutions Ltd (“we”), a private limited company registered in Scotland, company number SC717373. Registered office: 26 Wellesley Drive, Cumbernauld, Glasgow, G68 9PG, Scotland. For any privacy question, email <a href="mailto:privacy@cumbernauldsoftwaresolutions.com">privacy@cumbernauldsoftwaresolutions.com</a>.</p>
 
       <h2>What stays on the device</h2>
-      <p>The app never asks for a name: each player is simply their favourite dinosaur. Favourite dinosaurs, progress, stars, stickers, settings and saved games are kept only on the device. We never receive them. On Android, progress and settings are not included in device backups, do not move to a new device, and are deleted with the app. Saved games are files in the device’s Documents folder (on Android 10 and later), where a grown-up can see them in the Files app; they stay there if the app is removed, until someone deletes them. On older Android versions they are kept inside the app and deleted with it.</p>
-      <p><strong>On iPhone and iPad</strong>, like your other apps’ data, players, progress, settings and saved games are included in your own iCloud or computer backup if you use one; we never receive that backup. The grown-up PIN is never backed up. Kept games are saved in the Files app, under On My iPhone (On My iPad on an iPad) › Chessosaurus. Removing the app also removes them, so copy any you want to keep to another place in the Files app first.</p>
+      <p>The app never asks for a name: each player is simply their favourite dinosaur. Favourite dinosaurs, progress, stars, stickers, settings and saved games are kept only on the device. We never receive them. On Android, progress and settings are not included in device backups, do not move to a new device, and are deleted with the app. Saved games are files in the device’s Documents folder (on Android 10 and later), where a <span class="nb">grown-up</span> can see them in the Files app; they stay there if the app is removed, until someone deletes them. On older Android versions they are kept inside the app and deleted with it.</p>
+      <p><strong>On iPhone and iPad</strong>, like your other apps’ data, players, progress, settings and saved games are included in your own iCloud or computer backup if you use one; we never receive that backup. The <span class="nb">grown-up</span> PIN is never backed up. Kept games are saved in the Files app, under On My iPhone (On My iPad on an iPad) › Chessosaurus. Removing the app also removes them, so copy any you want to keep to another place in the Files app first.</p>
 
       <h2>What we collect</h2>
-      <p>Nothing, unless a grown-up chooses to send it: an error report (see below) or an email with game ratings (see “Game ratings”). The app has:</p>
+      <p>Nothing, unless a <span class="nb">grown-up</span> chooses to send it: an error report (see below) or an email with game ratings (see “Game ratings”). The app has:</p>
       <ul>
         <li>no accounts or sign-in, and it never asks for a name, email address or phone number;</li>
         <li>no adverts and no advertising identifiers;</li>
@@ -75,12 +99,12 @@
       </ul>
 
       <h2 id="ratings">Game ratings</h2>
-      <p>After finishing a level of a game, a child can say whether they liked it: thumbs up or down, “More like this!” and up to five stars (hearts for younger players). Ratings are kept <strong>on the device</strong>, for each dino (player) separately. They are never asked for and never rewarded, and a grown-up can clear them in the grown-ups area.</p>
-      <p>Ratings reach us only if a <strong>grown-up</strong> chooses to send them. In About, behind a grown-up check that can’t be switched off, “Send a suggestion” opens the grown-up’s <strong>own email app</strong> with a message they can read, change or delete before sending. The message holds only the app’s version, the store, the dinos’ names in the app and how each game was rated. It has no child’s name, no age and nothing about the device. Nothing is sent unless the grown-up presses Send in their email app.</p>
+      <p>After finishing a level of a game, a child can say whether they liked it: thumbs up or down, “More like this!” and up to five stars (hearts for younger players). Ratings are kept <strong>on the device</strong>, for each dino (player) separately. They are never asked for and never rewarded, and a <span class="nb">grown-up</span> can clear them in the <span class="nb">grown-ups</span> area.</p>
+      <p>Ratings reach us only if a <strong><span class="nb">grown-up</span></strong> chooses to send them. In About, behind a <span class="nb">grown-up</span> check that can’t be switched off, “Send a suggestion” opens the <span class="nb">grown-up’</span>s <strong>own email app</strong> with a message they can read, change or delete before sending. The message holds only the app’s version, the store, the dinos’ names in the app and how each game was rated. It has no child’s name, no age and nothing about the device. Nothing is sent unless the <span class="nb">grown-up</span> presses Send in their email app.</p>
       <p>If you send it, we also receive your email address. We use the message only to decide which games to improve or add, on the basis of your choice to send it, and we <strong>delete it after 6 months</strong>. You can ask us to delete it sooner at <a href="mailto:privacy@cumbernauldsoftwaresolutions.com">privacy@cumbernauldsoftwaresolutions.com</a>.</p>
 
       <h2>Optional error reports</h2>
-      <p>Error reports are <strong>off</strong> unless a grown-up switches them on, behind the grown-up check, and the internet setting is also on. When switched on, <strong>one</strong> report is sent the next time something goes wrong, and error reports then switch themselves off again. We use an error report only to find and fix the problem, on the basis of the grown-up's choice to switch error reports on.</p>
+      <p>Error reports are <strong>off</strong> unless a <span class="nb">grown-up</span> switches them on, behind the <span class="nb">grown-up</span> check, and the internet setting is also on. When switched on, <strong>one</strong> report is sent the next time something goes wrong, and error reports then switch themselves off again. We use an error report only to find and fix the problem, on the basis of the <span class="nb">grown-up</span>'s choice to switch error reports on.</p>
       <table>
         <thead><tr><th>A report contains</th><th>A report never contains</th></tr></thead>
         <tbody><tr>
@@ -92,20 +116,20 @@
       <p>Like any message sent over the internet, a report arrives from the network address of the connection it was sent from. We don't add that address to the report and we don't keep it; Google, which runs the servers, handles connection information under its own policies.</p>
 
       <h2>Buying Chessosaurus</h2>
-      <p><strong>On Google Play</strong>, Chessosaurus is free to try for 3 days. The 3 days start the first time the app is opened. After that a grown-up can unlock it once through Google Play: one payment, no subscription, and nothing is ever charged automatically. Children never see a price or a buy button: the price is shown only behind a grown-up check that can’t be switched off.</p>
+      <p><strong>On Google Play</strong>, Chessosaurus is free to try for 3 days. The 3 days start the first time the app is opened. After that a <span class="nb">grown-up</span> can unlock it once through Google Play: one payment, no subscription, and nothing is ever charged automatically. Children never see a price or a buy button: the price is shown only behind a <span class="nb">grown-up</span> check that can’t be switched off.</p>
       <p>Google Play takes the payment: we never see your card details or your Google account. The unlock belongs to the Google account used to buy it and covers every player on that device. On another device, install the app from Google Play using the account that bought it, then choose “Restore my purchase” if you need to.</p>
-      <p>Each time the app starts, and when a grown-up buys or chooses “Restore my purchase”, the app asks Google Play whether the unlock has been bought with the Google account on your device. <strong>This is the one thing that does not stay on your device</strong>, and Google Play does it even when the app’s own internet setting is off. Google Play’s payment code inside the app can also send Google technical details about the purchase and the device, such as its model, its country and the app’s version. Google handles that information under its own privacy policy.</p>
+      <p>Each time the app starts, and when a <span class="nb">grown-up</span> buys or chooses “Restore my purchase”, the app asks Google Play whether the unlock has been bought with the Google account on your device. <strong>This is the one thing that does not stay on your device</strong>, and Google Play does it even when the app’s own internet setting is off. Google Play’s payment code inside the app can also send Google technical details about the purchase and the device, such as its model, its country and the app’s version. Google handles that information under its own privacy policy.</p>
       <p>On your device the app keeps: whether it is unlocked; when the 3 free days started and how much of them has passed (for this it also notes how long the device has been switched on, and Android’s own count of how many times it has been switched on, which is a plain counter and does not identify the device); what Google Play last answered; and, for a purchase Google has not yet been told arrived, a short one-way fingerprint of it, never the purchase’s own code. None of that is sent to us.</p>
       <p><strong>On the Amazon Appstore</strong> (Fire tablets), Chessosaurus is bought once from Amazon, before it is downloaded. There is no free trial and nothing to buy inside the app: the Amazon version contains no payment code at all. Amazon takes the payment under its own terms and privacy notice; we never see your card details or your Amazon account. The Amazon version never asks Amazon or Google Play about a purchase, so the paragraphs above about Google Play do not apply to it: everything you and your child do in it stays on the device, apart from the optional error report and email described in this policy.</p>
       <p><strong>If you get Chessosaurus from the App Store</strong> (iPhone and iPad), it is bought once from Apple, before it is downloaded. There is no free trial, no subscription and nothing to buy inside the app: the iPhone and iPad version contains no payment code at all. Apple takes the payment under its own terms and privacy policy; we never see your card details or your Apple Account. The app never asks Apple about a purchase, so the paragraphs above about Google Play do not apply to it either.</p>
       <p>If you have chosen, in your iPhone’s or iPad’s own settings, to share analytics with app developers, Apple may pass us crash reports. That is Apple’s own reporting, under Apple’s privacy policy, and separate from the app’s optional error report.</p>
 
       <h2>Playing on two devices</h2>
-      <p>Two nearby devices can be paired for a game. A grown-up scans a code shown on one device with the camera of the other. The camera only reads that code, on the device: no picture is taken, kept or sent. The pairing code itself is never sent. Once paired, only chess moves and the messages that keep the game in step are exchanged, encrypted, directly between the two devices over your own Wi-Fi network. Both devices need to be on the same Wi-Fi. Nothing goes through our servers or the internet, and nothing about the game reaches us. A grown-up can switch two-device play off.</p>
-      <p>On iPhone and iPad, two-device play works the same way. The first time, the device asks a grown-up to allow the camera (to read the pairing code) and the local network (to find the other device on your Wi-Fi). Starting two-device play always asks a grown-up first.</p>
+      <p>Two nearby devices can be paired for a game. A <span class="nb">grown-up</span> scans a code shown on one device with the camera of the other. The camera only reads that code, on the device: no picture is taken, kept or sent. The pairing code itself is never sent. Once paired, only chess moves and the messages that keep the game in step are exchanged, encrypted, directly between the two devices over your own Wi-Fi network. Both devices need to be on the same Wi-Fi. Nothing goes through our servers or the internet, and nothing about the game reaches us. A <span class="nb">grown-up</span> can switch two-device play off.</p>
+      <p>On iPhone and iPad, two-device play works the same way. The first time, the device asks a <span class="nb">grown-up</span> to allow the camera (to read the pairing code) and the local network (to find the other device on your Wi-Fi). Starting two-device play always asks a <span class="nb">grown-up</span> first.</p>
 
       <h2>Reading aloud</h2>
-      <p>The app can read questions, lessons and names aloud. It uses the voices already on the device, working offline: nothing your child hears or taps is sent anywhere to make the speech. A grown-up can add a voice for another language from the device's own settings, behind the grown-up check.</p>
+      <p>The app can read questions, lessons and names aloud. It uses the voices already on the device, working offline: nothing your child hears or taps is sent anywhere to make the speech. A <span class="nb">grown-up</span> can add a voice for another language from the device's own settings, behind the <span class="nb">grown-up</span> check.</p>
 
       <h2>Permissions the app uses</h2>
       <table>
@@ -122,16 +146,16 @@
 
       <h2 id="internet">What the internet is used for</h2>
       <ul>
-        <li><strong>By the app:</strong> optional error reports only, as described above. The app's internet setting starts off. (A ratings email is sent by the grown-up's own email app, not by Chessosaurus.)</li>
-        <li><strong>By Google Play (Google Play version only):</strong> each time the app starts, and when a grown-up buys or chooses “Restore my purchase”, the app asks Google Play whether it has been unlocked. This does not use the app’s internet setting: Google Play does it either way. See “Buying Chessosaurus”.</li>
+        <li><strong>By the app:</strong> optional error reports only, as described above. The app's internet setting starts off. (A ratings email is sent by the <span class="nb">grown-up</span>'s own email app, not by Chessosaurus.)</li>
+        <li><strong>By Google Play (Google Play version only):</strong> each time the app starts, and when a <span class="nb">grown-up</span> buys or chooses “Restore my purchase”, the app asks Google Play whether it has been unlocked. This does not use the app’s internet setting: Google Play does it either way. See “Buying Chessosaurus”.</li>
         <li><strong>By Apple (iPhone and iPad):</strong> only Apple’s own crash reports, and only if you chose to share analytics with app developers in the device’s settings. The app never asks Apple about a purchase.</li>
-        <li><strong>By the device's browser:</strong> if a grown-up opens a web link, it opens outside the app.</li>
-        <li><strong>By the device's own settings:</strong> if a grown-up adds a voice for reading aloud, the device downloads it once.</li>
+        <li><strong>By the device's browser:</strong> if a <span class="nb">grown-up</span> opens a web link, it opens outside the app.</li>
+        <li><strong>By the device's own settings:</strong> if a <span class="nb">grown-up</span> adds a voice for reading aloud, the device downloads it once.</li>
         <li><strong>Not the internet:</strong> two-device play uses your own Wi-Fi network only.</li>
       </ul>
 
       <h2>Links and sharing</h2>
-      <p>Web links (including the store, this website and this policy) and sharing always ask a grown-up first, even if other checks are skipped. If a grown-up opens a link, it opens outside the app, and that website's own privacy policy applies.</p>
+      <p>Web links (including the store, this website and this policy) and sharing always ask a <span class="nb">grown-up</span> first, even if other checks are skipped. If a <span class="nb">grown-up</span> opens a link, it opens outside the app, and that website's own privacy policy applies.</p>
 
       <h2>Children's privacy</h2>
       <p>Chessosaurus is designed for children, with the UK Age Appropriate Design Code (Children's Code), the UK GDPR, the US Children's Online Privacy Protection Act (COPPA), Google Play's Families policy, the Amazon Appstore's policies for children's apps and the App Store's rules for its Kids category in mind. Because we collect no personal information from children, there is nothing for us to share, sell or use for advertising.</p>
@@ -152,7 +176,8 @@
   <div class="wrap">
     <div>© 2026 <a href="https://cumbernauldsoftwaresolutions.com/">Cumbernauld Software Solutions Ltd</a><br>Made in Scotland for families everywhere.<br>Registered in Scotland, company number SC717373. Registered office: 26 Wellesley Drive, Cumbernauld, Glasgow, G68 9PG.</div>
     <ul>
-      <li><a href="shop.html">🛍️ Shop</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="shop.html">Shop</a></li>
       <li><a href="grown-ups.html">For grown-ups</a></li>
       <li><a href="privacy.html">Privacy policy</a></li>
       <li><a href="faq.html">FAQ and how-to guides</a></li>
@@ -171,5 +196,6 @@
     </nav>
   </div>
 </footer>
+<script src="home.js?v=20261214"></script>
 </body>
 </html>

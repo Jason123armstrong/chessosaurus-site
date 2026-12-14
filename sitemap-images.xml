@@ -3,7 +3,10 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.chessosaurus.com/</loc>
-    <image:image><image:loc>https://www.chessosaurus.com/img/chessosaurus-dinosaur-chess-king.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.chessosaurus.com/img/reveal/curtain-wide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.chessosaurus.com/features.html</loc>
     <image:image><image:loc>https://www.chessosaurus.com/img/r12/chessosaurus-piece-set-selector.webp</image:loc></image:image>
     <image:image><image:loc>https://www.chessosaurus.com/img/r12/chessosaurus-jade-and-gold-3d.webp</image:loc></image:image>
     <image:image><image:loc>https://www.chessosaurus.com/img/r12/chessosaurus-jade-and-gold-stone-2d.webp</image:loc></image:image>

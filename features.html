@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Chessosaurus features: lessons, games, languages and 3D boards</title>
+<meta name="description" content="Everything in the Chessosaurus dinosaur chess app: Hint, lessons, puzzles, learning games, a second language, 2D and 3D boards and what is coming next.">
+<link rel="canonical" href="https://www.chessosaurus.com/features.html">
+<meta property="og:title" content="Chessosaurus features">
+<meta property="og:description" content="Lessons, puzzles, learning games, a second language, 2D and 3D boards, and the lessons coming next.">
+<meta property="og:image" content="https://www.chessosaurus.com/img/share.jpg">
+<meta property="og:url" content="https://www.chessosaurus.com/features.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Chessosaurus icon: a smiling green dinosaur holding a golden chess king">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chessosaurus">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chessosaurusapp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Chessosaurus","item":"https://www.chessosaurus.com/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://www.chessosaurus.com/features.html"}]}</script>
+<meta name="theme-color" content="#24521a">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261214">
+<link rel="stylesheet" href="home.css?v=20261214">
+<script>
+// Movement (the volcano, the walking dinosaurs, the clips): on, unless this visitor pressed "Stop animation" or their device asks for less motion.
+// Set before anything is drawn, so the page never jumps.
+(function (d) {
+  var kept = null; try { kept = sessionStorage.getItem("chessosaurus-animation"); } catch (e) {}
+  d.classList.add("moves");
+  if (kept === "stopped" || (kept !== "on" && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("anim-stopped");
+})(document.documentElement);
+</script>
+<noscript><style>video[data-poster] { display: none; }</style></noscript>
+</head>
+<body class="features">
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./"><img src="img/icon-32.png" srcset="img/icon-80.png 2x" alt="" width="40" height="40">Chessosaurus</a>
+    <nav class="main-nav" id="menu" aria-label="Main">
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="features.html" aria-current="page">Features</a></li>
+        <li><a href="grown-ups.html">For grown-ups</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="help.html">Help</a></li>
+        <li class="shop-li"><a class="nav-shop" href="shop.html">Shop</a></li>
+        <li class="anim-li"><button class="head-btn anim-btn" type="button" data-anim hidden><i aria-hidden="true"></i><span>Stop animation</span></button></li>
+      </ul>
+    </nav>
+    <a class="head-shop" href="shop.html">Shop</a>
+    <details class="get-app">
+      <summary>Get the app</summary>
+      <div class="get-panel">
+        <p><strong>Grown-ups: choose your store</strong></p>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus" rel="noopener noreferrer"><small>Android: 3 days free, then pay once</small>Google Play</a>
+        <a class="store-btn second" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire tablets (UK store): pay once</small>Amazon Appstore</a>
+        <p>iPhone and iPad: not available yet, but on the way.</p>
+      </div>
+    </details>
+    <button class="head-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Everything in Chessosaurus</h1>
+      <p>Short clips from the real app. Each has its own pause button.</p>
+      <ul class="jump" aria-label="On this page">
+        <li><a href="#nochess-title">Hint and Advice</a></li>
+        <li><a href="#learn-title">Games and lessons</a></li>
+        <li><a href="#path-title">Dino trail</a></li>
+        <li><a href="#games-title">Learning games</a></li>
+        <li><a href="#langs-title">Languages</a></li>
+        <li><a href="#progress-title">Stickers</a></li>
+        <li><a href="#board-title">3D board</a></li>
+        <li><a href="#cast-title">Piece sets</a></li>
+        <li><a href="#lessons">Coming lessons</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <section aria-labelledby="nochess-title">
+    <div class="wrap feature">
+      <div class="feature-text">
+        <h2 id="nochess-title">No chess? No problem</h2>
+        <p class="intro">A short “How to play” starts them off. On the Hatchling board, a tap on <strong>Hint</strong> shows an arrow for a good move and green squares where a piece is safe. The child still makes the move.</p>
+        <p class="intro">With Advice on, a gentle “Heads up!” comes up before a piece is left where it can be taken. When a game doesn’t go their way, the dinosaurs say “Well played!” and point out something they did well.</p>
+      </div>
+      <figure class="frame clip">
+        <div class="clip-box">
+          <video src="video/clip-hint.mp4" data-poster="video/start-hint.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-hint"></video><noscript><img class="still" src="video/start-hint.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+        </div>
+        <figcaption id="cap-hint"><strong>Stuck? Tap Hint</strong> Hint shows a good move, and the child still makes the move themselves.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="learn-title">
+    <div class="wrap">
+      <h2 id="learn-title">Learn chess and progress, one dinosaur at a time</h2>
+      <p class="intro">Every piece is a dinosaur character, from the Hatchling Pawns to the T. Rex King. The rules are real chess, so everything children learn works on any board.</p>
+      <div class="pair">
+        <figure class="frame clip">
+        <div class="clip-box">
+          <video src="video/clip-game.mp4" data-poster="video/clip-game.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-game"></video><noscript><img class="still" src="video/clip-game.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+        </div>
+        <figcaption id="cap-game"><strong>A real game</strong> A game against a dinosaur opponent, with kind words along the way: “Good move!” and “Nice capture!”</figcaption>
+      </figure>
+        <figure class="frame clip">
+        <div class="clip-box">
+          <video src="video/clip-lesson.mp4" data-poster="video/clip-lesson.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-lesson"></video><noscript><img class="still" src="video/clip-lesson.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+        </div>
+        <figcaption id="cap-lesson"><strong>Lessons that show the way</strong> The first lesson: glowing squares show where the Hatchling Pawn can go.</figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="path-title">
+    <div class="wrap feature flip">
+      <div class="feature-text">
+        <h2 id="path-title">From a first move to a tricky puzzle</h2>
+        <p class="intro"><strong>The Dino trail</strong> gives a beginner a clear next step: a short lesson, some puzzles, stars to collect, then on to the next stop.</p>
+        <p class="intro"><strong>Chess puzzles</strong> give focused practice once the moves are known.</p>
+        <p class="intro"><strong>Dinosaurs to beat.</strong> Each computer level is a character, not a number, from the Baby Dino who plays almost at random up to the T. Rex King.</p>
+      </div>
+      <figure class="frame clip">
+        <div class="clip-box">
+          <video src="video/clip-trail.mp4" data-poster="video/start-trail.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-trail"></video><noscript><img class="still" src="video/start-trail.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+        </div>
+        <figcaption id="cap-trail"><strong>The Dino trail</strong> Learn, solve puzzles, collect stars, unlock the next stop.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="games-title">
+    <div class="wrap feature">
+      <div class="feature-text">
+        <h2 id="games-title">Chess is just the beginning</h2>
+        <p class="intro">Lots of learning games on picture tiles: languages, maths, dino science, memory and chess skills. There are no timers and no rush, and every round earns stars.</p>
+        <p class="intro">A dino quiz follows the child. It starts gently and adjusts as they answer, and no level or score is ever shown to compare.</p>
+      </div>
+      <figure class="frame clip">
+        <div class="clip-box">
+          <video src="video/clip-games.mp4" data-poster="video/start-games.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-games"></video><noscript><img class="still" src="video/start-games.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+        </div>
+        <figcaption id="cap-games"><strong>Dino games</strong> Languages, maths, science, memory and chess skills on picture tiles, with no timers.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="langs-title">
+    <div class="wrap">
+      <h2 id="langs-title">A second language, side by side</h2>
+      <p class="intro">Choose a second language and quiz questions, lessons and answers show it right under the first, with a speak button for each, so children see and hear both.</p>
+      <p class="intro">The app and its quiz come in different languages, so a family can play in their own language and learn another.</p>
+      <p class="intro">The translations were written with AI tools and then checked against the English by several independent AI models. If you spot a mistake, please <a href="help.html">tell us</a>.</p>
+      <div class="pair">
+        <figure class="frame clip">
+        <div class="clip-box">
+          <video src="video/clip-languages.mp4" data-poster="video/clip-languages.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-languages"></video><noscript><img class="still" src="video/clip-languages.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+        </div>
+        <figcaption id="cap-languages"><strong>Pick a second language</strong> Tap the flag button and choose a language: questions and lessons then show it under the first, with a speak button for each.</figcaption>
+      </figure>
+        <figure class="frame clip">
+        <div class="clip-box">
+          <video src="video/clip-quiz.mp4" data-poster="video/clip-quiz.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-quiz"></video><noscript><img class="still" src="video/clip-quiz.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+        </div>
+        <figcaption id="cap-quiz"><strong>A second language at once</strong> A quiz question in English and a second language, then the answer and a fun fact in both.</figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="progress-title">
+    <div class="wrap feature">
+      <div class="feature-text">
+        <h2 id="progress-title">Celebrate progress, at your child’s pace</h2>
+        <p class="intro">The Trophy room has stickers to earn for things like finishing a lesson, solving puzzles and trying a new game.</p>
+        <p class="intro">There are no streaks, countdowns or daily reminders. Nothing is lost by putting the tablet down.</p>
+      </div>
+      <figure class="frame clip">
+        <div class="clip-box">
+          <video src="video/clip-trophies.mp4" data-poster="video/clip-trophies.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-trophies"></video><noscript><img class="still" src="video/clip-trophies.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+        </div>
+        <figcaption id="cap-trophies"><strong>The Trophy room</strong> Stickers to earn at a child’s own pace, with no streaks or countdowns.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="board-title">
+    <div class="wrap feature flip">
+      <div class="feature-text">
+        <h2 id="board-title">A board children can turn to suit them</h2>
+        <p class="intro">Play on a flat board, or a 3D one that can be turned, tilted and zoomed. A favourite angle can be saved for each set of pieces.</p>
+        <p class="intro">Two children can share one device, sitting opposite each other with the far pieces turned to face them, or side by side. Or they can play on two devices in the same room over home Wi-Fi, paired by a grown-up with a code. That code is never sent, and every move is encrypted.</p>
+      </div>
+      <figure class="frame clip">
+        <div class="clip-box">
+          <video src="video/clip-board3d.mp4" data-poster="video/clip-board3d.webp" width="540" height="1200" muted loop playsinline preload="none" data-clip aria-describedby="cap-board3d"></video><noscript><img class="still" src="video/clip-board3d.webp" alt="" width="540" height="1200" loading="lazy"></noscript>
+          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+        </div>
+        <figcaption id="cap-board3d"><strong>A board to turn in 3D</strong> Drag to turn the board and see the dinosaurs from any side.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cast" aria-labelledby="cast-title">
+    <div class="wrap">
+      <h2 id="cast-title">Three sets of dinosaurs</h2>
+      <p class="intro">Every piece is a friendly dinosaur. Start with the cartoon Royals, then meet the Little Crowns and Jade and Gold, the set for older children and grown-ups.</p>
+      <figure class="cast-row">
+        <figcaption>The Chessosaurus Royals</figcaption>
+        <picture><source media="(max-width: 600px)" srcset="img/cast/chessosaurus-cast-royals-phone.webp" width="750" height="500"><img src="img/cast/chessosaurus-cast-royals.webp" alt="The Chessosaurus Royals: six cartoon green dinosaur chess pieces, from a pawn hatching from its egg to a king with a crown and sceptre" width="1500" height="250" loading="lazy"></picture>
+      </figure>
+      <figure class="cast-row">
+        <figcaption>Little Crowns</figcaption>
+        <picture><source media="(max-width: 600px)" srcset="img/cast/chessosaurus-cast-little-crowns-phone.webp" width="750" height="500"><img src="img/cast/chessosaurus-cast-little-crowns.webp" alt="Chessosaurus Little Crowns: six glossy cream and dark green dinosaur chess pieces with gold crowns" width="1500" height="250" loading="lazy"></picture>
+      </figure>
+      <figure class="cast-row">
+        <figcaption>Jade and Gold</figcaption>
+        <picture><source media="(max-width: 600px)" srcset="img/cast/chessosaurus-cast-jade-and-gold-phone.webp" width="750" height="500"><img src="img/cast/chessosaurus-cast-jade-and-gold.webp" alt="Chessosaurus Jade and Gold: six ivory and jade green dinosaur chess pieces in a classic carved style" width="1500" height="250" loading="lazy"></picture>
+      </figure>
+      <p class="small-note">Little Crowns and Jade and Gold: available now on Google Play and the Amazon Appstore.</p>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="grownups-title">
+    <div class="wrap feature">
+      <div class="feature-text">
+        <h2 id="grownups-title">And for older children and grown-ups</h2>
+        <p class="intro">Don’t think we have forgotten you. Try out the more advanced dino levels, on the dinosaur board or with traditional chess pieces.</p>
+        <p class="intro">The Ebony and Brass set, on a wooden board, is in the app today.</p>
+        <p class="soon-note" id="looks-availability">Jade and Gold, Little Crowns and the stone and vine boards are available now on Google Play and the Amazon Appstore. The vine board is for tablets.</p>
+      </div>
+      <figure class="frame clip wide-clip">
+        <div class="clip-box">
+          <video src="video/older.mp4" data-poster="video/older.webp" width="1280" height="720" muted loop playsinline preload="none" data-clip aria-describedby="cap-older"></video><noscript><img class="still" src="video/older.webp" alt="" width="1280" height="720" loading="lazy"></noscript>
+          <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+        </div>
+        <figcaption id="cap-older"><strong>For players a little older</strong> This clip shows Little Crowns and Jade and Gold in 3D, then Little Crowns on the vine board (tablets). Also on <a href="https://youtu.be/pPMccdVTOkM" rel="noopener noreferrer">YouTube</a>.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <h3 class="shots-title" id="choose-title">Pieces and boards in Chessosaurus</h3>
+      <ul class="shots" aria-labelledby="choose-title" aria-describedby="looks-availability">
+        <li><figure><img src="img/r12/chessosaurus-piece-set-selector.webp" alt="The Chessosaurus Change pieces screen showing the royals, Jade and Gold and Little Crowns" width="540" height="298" loading="lazy" decoding="async"><figcaption>Choose a piece set in Settings</figcaption></figure></li>
+        <li><figure><img src="img/r12/chessosaurus-jade-and-gold-3d.webp" alt="Chessosaurus Jade and Gold pieces in 3D on the carved stone board in a temple courtyard" width="540" height="960" loading="lazy" decoding="async"><figcaption>Jade and Gold in 3D</figcaption></figure></li>
+        <li><figure><img src="img/r12/chessosaurus-jade-and-gold-stone-2d.webp" alt="A Chessosaurus game with Jade and Gold pieces on the flat stone board with emerald corners" width="540" height="960" loading="lazy" decoding="async"><figcaption>Jade and Gold on the flat stone board</figcaption></figure></li>
+        <li><figure><img src="img/r12/chessosaurus-little-crowns-vine.webp" alt="Chessosaurus Little Crowns pieces on the jungle vine board, with piece names and board coordinates" width="540" height="960" loading="lazy" decoding="async"><figcaption>Little Crowns on the vine board (tablets)</figcaption></figure></li>
+        <li><figure><img src="img/r12/chessosaurus-dinosaur-royals-3d.webp" alt="The Chessosaurus royal dinosaurs on a green 3D board" width="540" height="960" loading="lazy" decoding="async"><figcaption>The dinosaur pieces in 3D</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="lessons" class="reveal" aria-labelledby="reveal-title">
+    <div class="wrap">
+      <p class="kicker">Lessons that grow with your child</p>
+      <h2 id="reveal-title">Chess lessons are already in the app. 30+ more are on the way.</h2>
+      <p class="reveal-sub">Chessosaurus already teaches the basics, step by step. We are now building over 30 new lessons that go back over the basics, then go further: first wins, tactics and endgames. They will arrive as app updates, <strong>included in your one-off purchase</strong>, with nothing more to buy.</p>
+      <div class="today-strip" aria-labelledby="today-title">
+        <p class="step-tag">✓ Already in the app today</p>
+        <h3 id="today-title">The basics</h3>
+        <ul class="today-list">
+          <li><b>Learn the moves:</b> how every piece moves, step by step with a friendly guide.</li>
+          <li><b>The big rules:</b> check, getting out of check, checkmate, castling, turning a pawn into a Queen, en passant and avoiding stalemate.</li>
+          <li><b>The Hatchling board:</b> a gentle first board with Advice switched on.</li>
+          <li><b>Safe squares:</b> with Advice on, green squares are safe and amber squares mean the piece could be taken.</li>
+        </ul>
+        <details class="today-more">
+          <summary>and more…</summary>
+          <ul class="today-list">
+            <li><b>“Heads up!”:</b> a friendly warning before a piece can be taken, so the player can look again.</li>
+            <li><b>When and how to castle:</b> “Can the King castle?” puzzles that explain the four rules.</li>
+            <li><b>Keep your King safe:</b> puzzles about which square is safe for the King.</li>
+            <li><b>The Hint arrow:</b> shows a good move whenever a player is stuck.</li>
+            <li><b>The Dino trail:</b> a lesson and puzzles at every stop.</li>
+            <li><b>“One thing from your game”:</b> after each game, one tip from that game to practise.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="reveal-stage" data-reveal>
+        <picture>
+          <source media="(max-width: 600px)" srcset="img/reveal/curtain-phone.webp" width="640" height="800">
+          <img src="img/reveal/curtain-wide.webp" alt="A leaf curtain held open on a jungle temple stage, with a glowing chess board and tall chess pieces waiting in the mist behind." width="1400" height="600" loading="lazy" decoding="async">
+        </picture>
+        <ul class="reveal-peek" aria-label="A peek at the lessons coming next">
+          <li>Knight forks</li>
+          <li>Checkmate on the back row</li>
+          <li>Pins and skewers</li>
+          <li class="more" aria-label="and more">…</li>
+        </ul>
+        <p class="reveal-count" aria-hidden="true"><span>30+</span>new lessons</p>
+        <div class="reveal-path" id="reveal-path">
+          <p class="path-title">Building on the lessons already in the app</p>
+          <p class="path-sub">From first moves to real chess tactics</p>
+          <p class="path-sub"><strong>Lessons in the app now, and more to come.</strong> The new levels go back over the basics, then go further.</p>
+          <figure class="reveal-video clip">
+            <div class="clip-box">
+              <video src="video/clip-more-lessons.mp4" data-poster="video/clip-more-lessons.webp" width="540" height="1172" muted loop playsinline preload="none" data-clip aria-describedby="cap-more-lessons"></video><noscript><img class="still" src="video/clip-more-lessons.webp" alt="" width="540" height="1172" loading="lazy"></noscript>
+              <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+            </div>
+            <figcaption id="cap-more-lessons"><strong>A first look</strong> The lesson list we are building, from Level 1 to Level 3, filmed in a test version of the app. Coming as app updates.</figcaption>
+          </figure>
+          <ol class="path-steps">
+            <li class="today"><span class="step-tag">✓ In the app today</span><strong>The basics</strong> The lessons shown above</li>
+            <li><span class="step-tag">Coming: level 1</span><strong>First wins</strong> Give check, mate with the Queen, checkmate on the back row, hanging pieces</li>
+            <li><span class="step-tag">Coming: level 2</span><strong>Tactics</strong> Knight forks, pins, skewers, discovered attacks, mate in two</li>
+            <li><span class="step-tag">Coming: level 3</span><strong>Endgames</strong> Checkmate with two Rooks, opposition, the square rule, passed pawns</li>
+          </ol>
+          <p class="path-note">Levels 1 to 3 are being built now and will arrive as app updates, building on the lessons already in the app. <strong>Included in your one-off purchase, with nothing more to buy.</strong></p>
+        </div>
+      </div>
+      <p class="centre"><button class="btn reveal-btn" type="button" data-reveal-btn aria-expanded="false" aria-controls="reveal-path">Peek at the 30+ lessons coming next</button></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="share-title">
+    <div class="wrap share-wrap">
+      <h2 id="share-title">Know a family who would love it?</h2>
+      <p class="intro">Share Chessosaurus with friends, family or your child's school.</p>
+      <ul class="share">
+        <li hidden data-share-item><button class="share-btn native" type="button" data-share>Share</button></li>
+        <li><a class="share-btn wa" href="https://wa.me/?text=Chessosaurus%3A%20real%20chess%2C%20languages%20and%20maths%20with%20friendly%20dinosaurs.%20No%20ads%2C%20no%20chat%2C%20no%20tracking.%20https%3A%2F%2Fwww.chessosaurus.com%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.chessosaurus.com%2F" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a class="share-btn x" href="https://x.com/intent/post?text=Chessosaurus%3A%20real%20chess%2C%20languages%20and%20maths%20with%20friendly%20dinosaurs.%20No%20ads%2C%20no%20chat%2C%20no%20tracking.&amp;url=https%3A%2F%2Fwww.chessosaurus.com%2F" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a class="share-btn pi" href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fwww.chessosaurus.com%2F&amp;media=https%3A%2F%2Fwww.chessosaurus.com%2Fimg%2Fshare.jpg&amp;description=Chessosaurus%3A%20real%20chess%2C%20languages%20and%20maths%20with%20friendly%20dinosaurs.%20No%20ads%2C%20no%20chat%2C%20no%20tracking." target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+        <li><a class="share-btn em" href="mailto:?subject=Have%20you%20seen%20Chessosaurus%3F&amp;body=I%20thought%20you'd%20like%20this%3A%20real%20chess%2C%20languages%20and%20maths%20with%20friendly%20dinosaurs%2C%20for%20children.%20No%20ads%2C%20no%20chat%2C%20no%20tracking.%0A%0Ahttps%3A%2F%2Fwww.chessosaurus.com%2F">Email</a></li>
+        <li><button class="share-btn copy" type="button" data-copy>Copy link</button></li>
+      </ul>
+      <p class="visually-hidden" role="status" data-copy-status></p>
+      <p class="small-note">These are plain links: nothing from these sites loads on this page unless you click one.</p>
+    </div>
+  </section>
+</main>
+
+<div class="volcano only-moves" id="volcano" aria-hidden="true">
+  <div class="smoke only-moves" aria-hidden="true"><b style="--s:74px;--x:-12px;--d:0s"></b><b style="--s:60px;--x:26px;--d:-3.81s"></b><b style="--s:84px;--x:-38px;--d:-7.62s"></b><b style="--s:56px;--x:6px;--d:-2.42s"></b><b style="--s:70px;--x:44px;--d:-6.23s"></b><b style="--s:90px;--x:-24px;--d:-1.04s"></b><b style="--s:64px;--x:34px;--d:-4.85s"></b><b style="--s:78px;--x:-48px;--d:-8.65s"></b><b style="--s:74px;--x:16px;--d:-3.46s"></b><b style="--s:60px;--x:-4px;--d:-7.27s"></b><b style="--s:84px;--x:50px;--d:-2.08s"></b><b style="--s:56px;--x:-32px;--d:-5.88s"></b><b style="--s:70px;--x:20px;--d:-0.69s"></b><b style="--s:90px;--x:-12px;--d:-4.5s"></b><b style="--s:64px;--x:26px;--d:-8.31s"></b><b style="--s:78px;--x:-38px;--d:-3.12s"></b><b style="--s:74px;--x:6px;--d:-6.92s"></b><b style="--s:60px;--x:44px;--d:-1.73s"></b><b style="--s:84px;--x:-24px;--d:-5.54s"></b><b style="--s:56px;--x:34px;--d:-0.35s"></b><b style="--s:70px;--x:-48px;--d:-4.15s"></b><b style="--s:90px;--x:16px;--d:-7.96s"></b><b style="--s:64px;--x:-4px;--d:-2.77s"></b><b style="--s:78px;--x:50px;--d:-6.58s"></b><b style="--s:74px;--x:-32px;--d:-1.38s"></b><b style="--s:60px;--x:20px;--d:-5.19s"></b><svg viewBox="0 0 64 60" style="--s:14px;--x:-62px;--y:-96px;--d:0s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:11px;--x:58px;--y:-104px;--d:-0.75s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:16px;--x:-30px;--y:-128px;--d:-1.5s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:12px;--x:36px;--y:-136px;--d:-2.25s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:10px;--x:-78px;--y:-66px;--d:-3s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:13px;--x:76px;--y:-72px;--d:-3.75s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:15px;--x:6px;--y:-142px;--d:-4.5s"><use href="#heart"/></svg><svg viewBox="0 0 64 60" style="--s:10px;--x:-50px;--y:-120px;--d:-5.25s"><use href="#heart"/></svg></div>
+  <svg class="scene" viewBox="0 0 2400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="puff" cx=".4" cy=".3" r=".75"><stop offset="0" stop-color="#ffdfe5"/><stop offset=".6" stop-color="#f7abbb"/><stop offset="1" stop-color="#ef9cb0"/></radialGradient>
+      <linearGradient id="cone" x1="0" x2="1"><stop offset="0" stop-color="#a88670"/><stop offset=".45" stop-color="#846555"/><stop offset="1" stop-color="#5a4541"/></linearGradient>
+      <linearGradient id="foot" x1="0" x2="0" y1="0" y2="1"><stop offset=".35" stop-color="#4f7d33" stop-opacity="0"/><stop offset="1" stop-color="#3f7a3a"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd0c4"/><stop offset=".5" stop-color="#ff9fb0" stop-opacity=".75"/><stop offset="1" stop-color="#ff9fb0" stop-opacity="0"/></radialGradient>
+      <g id="heart"><path d="M32 56C20 47 4 36 4 20 4 10 11 4 19 4c6 0 11 4 13 9 2-5 7-9 13-9 8 0 15 6 15 16 0 16-16 27-28 36z" fill="url(#puff)"/><ellipse cx="18" cy="15" rx="7" ry="5" fill="#fff" opacity=".55" transform="rotate(-30 18 15)"/></g>
+      <g id="palm"><path d="M-3 24Q3 8 0-12l5 0Q8 8 5 24z" fill="#7a5a3c"/><g fill="#3c7d3c"><path id="leaf" d="M2-12Q24-34 46-10 24-22 2-12z"/><use href="#leaf" transform="matrix(-1 0 0 1 4 0)"/><path d="M2-12Q12-42 36-38 16-32 2-12zM2-12Q-8-42-32-38-12-32 2-12zM2-12Q24-14 32 10 18-6 2-12zM2-12Q-20-14-28 10-14-6 2-12z" fill="#57994a"/></g></g>
+    </defs>
+    <path d="M0 214Q160 150 330 196T660 178 960 200 1200 190 1460 198 1740 172 2060 196 2400 168V260H0z" fill="#a9cbb4"/>
+    <path d="M1164 96Q1176 102 1200 102T1236 96Q1262 150 1306 184 1356 218 1440 260H960Q1044 218 1094 184 1138 150 1164 96z" fill="url(#cone)"/>
+    <path d="M1180 100Q1156 168 1120 236M1192 104Q1185 170 1166 236M1207 104Q1221 170 1222 236M1219 100Q1254 168 1276 236M1186 120Q1169 176 1140 232" fill="none" stroke="#4a3733" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1180 100Q1176 128 1162 150M1218 100Q1224 124 1238 142" fill="none" stroke="#ff9d86" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+    <path d="M1164 96Q1176 102 1200 102T1236 96Q1262 150 1306 184 1356 218 1440 260H960Q1044 218 1094 184 1138 150 1164 96z" fill="url(#foot)"/>
+    <ellipse cx="1200" cy="90" rx="62" ry="32" fill="url(#glow)"/>
+    <ellipse cx="1200" cy="96" rx="36" ry="7" fill="#ffc2b4"/>
+    <use href="#palm" transform="translate(905 206) scale(1)"/><use href="#palm" transform="translate(1062 222) scale(0.6)"/><use href="#palm" transform="translate(1352 220) scale(0.65)"/><use href="#palm" transform="translate(1530 200) scale(1.1)"/><use href="#palm" transform="translate(640 196) scale(1.2)"/><use href="#palm" transform="translate(1840 200) scale(1)"/><use href="#palm" transform="translate(330 200) scale(1)"/><use href="#palm" transform="translate(2120 194) scale(1.2)"/>
+    <path d="M0 226H2400V260H0z" fill="#2f6531"/>
+    <ellipse cx="-20" cy="201" rx="51" ry="27" fill="#3f7a3a"/><ellipse cx="53" cy="205" rx="52" ry="33" fill="#2f6531"/><ellipse cx="108" cy="205" rx="58" ry="32" fill="#4b8a3f"/><ellipse cx="163" cy="208" rx="53" ry="32" fill="#3f7a3a"/><ellipse cx="214" cy="209" rx="58" ry="30" fill="#2f6531"/><ellipse cx="274" cy="202" rx="48" ry="30" fill="#4b8a3f"/><ellipse cx="328" cy="203" rx="58" ry="31" fill="#3f7a3a"/><ellipse cx="382" cy="201" rx="53" ry="28" fill="#2f6531"/><ellipse cx="434" cy="207" rx="49" ry="28" fill="#4b8a3f"/><ellipse cx="477" cy="207" rx="63" ry="31" fill="#3f7a3a"/><ellipse cx="539" cy="201" rx="47" ry="27" fill="#2f6531"/><ellipse cx="589" cy="205" rx="54" ry="26" fill="#4b8a3f"/><ellipse cx="652" cy="211" rx="53" ry="28" fill="#3f7a3a"/><ellipse cx="699" cy="204" rx="55" ry="26" fill="#2f6531"/><ellipse cx="747" cy="213" rx="53" ry="29" fill="#4b8a3f"/><ellipse cx="799" cy="212" rx="57" ry="27" fill="#3f7a3a"/><ellipse cx="868" cy="216" rx="62" ry="32" fill="#2f6531"/><ellipse cx="914" cy="218" rx="55" ry="32" fill="#4b8a3f"/><ellipse cx="976" cy="222" rx="59" ry="27" fill="#3f7a3a"/><ellipse cx="1021" cy="224" rx="52" ry="29" fill="#2f6531"/><ellipse cx="1081" cy="222" rx="48" ry="34" fill="#4b8a3f"/><ellipse cx="1116" cy="228" rx="49" ry="25" fill="#3f7a3a"/><ellipse cx="1194" cy="234" rx="57" ry="26" fill="#2f6531"/><ellipse cx="1234" cy="229" rx="48" ry="35" fill="#4b8a3f"/><ellipse cx="1299" cy="223" rx="62" ry="35" fill="#3f7a3a"/><ellipse cx="1350" cy="226" rx="46" ry="27" fill="#2f6531"/><ellipse cx="1386" cy="228" rx="57" ry="27" fill="#4b8a3f"/><ellipse cx="1457" cy="219" rx="58" ry="27" fill="#3f7a3a"/><ellipse cx="1515" cy="219" rx="53" ry="35" fill="#2f6531"/><ellipse cx="1549" cy="215" rx="46" ry="35" fill="#4b8a3f"/><ellipse cx="1617" cy="208" rx="46" ry="35" fill="#3f7a3a"/><ellipse cx="1659" cy="205" rx="56" ry="32" fill="#2f6531"/><ellipse cx="1715" cy="210" rx="50" ry="31" fill="#4b8a3f"/><ellipse cx="1763" cy="203" rx="59" ry="33" fill="#3f7a3a"/><ellipse cx="1829" cy="210" rx="48" ry="35" fill="#2f6531"/><ellipse cx="1873" cy="203" rx="62" ry="24" fill="#4b8a3f"/><ellipse cx="1947" cy="201" rx="64" ry="35" fill="#3f7a3a"/><ellipse cx="1998" cy="206" rx="50" ry="33" fill="#2f6531"/><ellipse cx="2055" cy="206" rx="50" ry="29" fill="#4b8a3f"/><ellipse cx="2109" cy="204" rx="52" ry="31" fill="#3f7a3a"/><ellipse cx="2159" cy="207" rx="59" ry="29" fill="#2f6531"/><ellipse cx="2199" cy="207" rx="64" ry="36" fill="#4b8a3f"/><ellipse cx="2264" cy="201" rx="63" ry="26" fill="#3f7a3a"/><ellipse cx="2319" cy="209" rx="55" ry="31" fill="#2f6531"/><ellipse cx="2376" cy="201" rx="55" ry="26" fill="#4b8a3f"/><ellipse cx="2422" cy="208" rx="58" ry="30" fill="#3f7a3a"/>
+    <path d="M0 246Q300 232 600 246T1200 244 1800 246 2400 240V260H0z" fill="#275626"/>
+  </svg>
+  <img class="walker" src="img/motion/castle-side.webp" alt="" width="276" height="320" loading="lazy"><img class="walker two" src="img/motion/blue.webp" alt="" width="170" height="480" loading="lazy"><img class="walker three" src="img/motion/hatchling.webp" alt="" width="200" height="420" loading="lazy">
+</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>© 2026 <a href="https://cumbernauldsoftwaresolutions.com/">Cumbernauld Software Solutions Ltd</a><br>Made in Scotland for families everywhere.<br>Registered in Scotland, company number SC717373. Registered office: 26 Wellesley Drive, Cumbernauld, Glasgow, G68 9PG.</div>
+    <ul>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="grown-ups.html">For grown-ups</a></li>
+      <li><a href="privacy.html">Privacy policy</a></li>
+      <li><a href="faq.html">FAQ and how-to guides</a></li>
+      <li><a href="help.html">Help and contact</a></li>
+    </ul>
+    <nav class="follow" id="follow" aria-label="Follow Chessosaurus">
+      <p class="follow-label"><strong>For grown-ups:</strong> follow Chessosaurus for news</p>
+      <p class="follow-label">Find us as <strong>@chessosaurusapp</strong> on Facebook, YouTube, Instagram, X and Pinterest, and <strong>@chessosaurus</strong> on TikTok.</p>
+      <ul>
+        <li><a href="https://www.facebook.com/chessosaurusapp" rel="noopener noreferrer" aria-label="Facebook (opens the Facebook website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#facebook"></use></svg><span>Facebook</span></a></li>
+        <li><a href="https://www.instagram.com/chessosaurusapp/" rel="noopener noreferrer" aria-label="Instagram (opens the Instagram website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#instagram"></use></svg><span>Instagram</span></a></li>
+        <li><a href="https://www.youtube.com/@chessosaurusapp" rel="noopener noreferrer" aria-label="YouTube (opens the YouTube website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#youtube"></use></svg><span>YouTube</span></a></li>
+        <li><a href="https://www.tiktok.com/@chessosaurus" rel="noopener noreferrer" aria-label="TikTok (opens the TikTok website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#tiktok"></use></svg><span>TikTok</span></a></li><li><a href="https://www.pinterest.com/chessosaurusapp/" rel="noopener noreferrer" aria-label="Pinterest (opens the Pinterest website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#pinterest"></use></svg><span>Pinterest</span></a></li>
+        <li><a href="https://x.com/chessosaurusapp" rel="noopener noreferrer" aria-label="X (Twitter) (opens the X website)"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="img/social.svg#x"></use></svg><span>X (Twitter)</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<script src="home.js?v=20261214"></script>
+</body>
+</html>

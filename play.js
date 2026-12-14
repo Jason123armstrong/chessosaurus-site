@@ -61,7 +61,7 @@
   var set = "royals", BISHOP = { royals: "Parasaur", crowns: "Blue" }; // the app starts children on the Royals
   var NAME = { wR: "Castle Dino, your Rook", wB: "", wK: "your King", bN: "the other side’s Knight", bR: "the other side’s Rook", bP: "the other side’s Pawn", bK: "the other side’s King" };
   var STEPS = [
-    { set: { c7: "wR" }, egg: "g5", hint: ["c7", "g7"], say: "Tap Castle Dino. Can you get to the golden egg?", go: "Now tap a dot to glide there.", on: "Good glide! Where next?", far: "Too far for one glide! Tap a dot first.", ok: "You did it! Castle Dino is a Rook. Rooks glide in straight lines." },
+    { set: { c7: "wR" }, egg: "g6", hint: ["c7", "g7"], say: "Tap Castle Dino. Can you get to the golden egg?", go: "Now tap a dot to glide there.", on: "Good glide! Where next?", far: "Too far for one glide! Tap a dot first.", ok: "You did it! Castle Dino is a Rook. Rooks glide in straight lines." },
     { set: { d4: "wB", f6: "bN", d7: "bR", h4: "bP" }, hint: ["d4", "f6"], say: "You are {C}! {B} glides on the slant. Which piece can {B} take?", go: "Tap a dot, or tap a piece with a ring to take it.", on: "Nice glide! Can {B} take a piece from here?", far: "{B} can’t reach that one yet. Look for a ring, or tap a dot.", ok: "Nice capture! {B} always stays on the slant." },
     { set: { d3: "wR", f3: "wK", g8: "bK", f7: "bP", g7: "bP", h7: "bP" }, hint: ["d3", "d8"], say: "The big one! Can Castle Dino trap the other King in one move?", go: "Where would trap the other King?", far: "Castle Dino can’t reach there in one glide. Tap a dot.", ok: "Checkmate! The King can’t get away. That’s real chess, and you did it!" }
   ];
@@ -122,7 +122,12 @@
     names();
   }
   function win(k) {
-    won = true; say(STEPS[step].ok); play.querySelectorAll(".pf-pips i")[step].classList.add("on"); if (egg !== null) $(".pf-egg").style.opacity = 0;
+    won = true; say(STEPS[step].ok);
+    // Bring the next button into view on small screens.
+    setTimeout(function () { var low = $(".pf-row").getBoundingClientRect().bottom - innerHeight + 16; if (low > 0) scrollBy({ top: low, behavior: still() ? "auto" : "smooth" }); }, 700);
+    // Queenie hops.
+    var q = $(".pf-talk img"); q.classList.remove("hop"); void q.offsetWidth; if (!still()) q.classList.add("hop");
+    play.querySelectorAll(".pf-pips i")[step].classList.add("on"); if (egg !== null) $(".pf-egg").style.opacity = 0;
     (step === 2 ? [523, 659, 784, 1047] : [659, 784, 988]).forEach(function (f, i) { bell(f, i * .1); });
     if (!still()) burst(k);
     if (step === 2) line(k); var had = document.activeElement === hint || board.contains(document.activeElement); hint.hidden = true;
