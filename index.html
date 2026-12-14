@@ -33,7 +33,7 @@
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261214">
 <script>
 // Blue, the Hatchling, Castle Dino and the volcano's hearts: on, unless this visitor pressed "Stop animation" or their device asks for less motion.
 // Set before anything is drawn, so the page never jumps.
@@ -151,9 +151,9 @@ html:not(.moves) .only-moves { display: none !important; }
 </header>
 
 <main id="main">
-  <div class="hero">
+  <div class="hero play-first">
     <div class="wrap">
-      <div>
+      <div class="hero-top">
         <h1>A dinosaur chess app for ages 6 to 12</h1>
         <p class="tagline">Older children and grown-ups too!</p>
         <p class="first-line"><strong>Learn chess, dinosaur facts and languages together.</strong></p>
@@ -162,6 +162,26 @@ html:not(.moves) .only-moves { display: none !important; }
           <li><a class="store-btn" href="https://www.amazon.co.uk/dp/B0GX2XMQSQ" rel="noopener noreferrer"><small>Fire tablets (UK store)</small>Amazon Appstore</a></li>
         </ul>
         <p class="price-flash">Pay once, no subscription: £1.99 in the UK, US$2.99 in the US, C$3.50 in Canada. Elsewhere, see your local store price.</p>
+      </div>
+      <!-- PLAY FIRST (14 Dec 2026): three tiny puzzles, by play.js. Not shown without JavaScript. -->
+      <section class="play only-moves" id="play" aria-label="Try a chess move">
+        <div class="pf-talk"><img src="img/play/queenie.webp" alt="Queenie" width="200" height="200"><p class="pf-say" role="status">Tap Castle Dino. Can you get to the golden egg?</p></div>
+        <div class="pf-frame"><div class="pf-board" role="group" aria-label="Chess board, files c to h and ranks 3 to 8. Use the arrow keys to move round it."></div>
+          <div class="pf-card" role="group" aria-label="Get the app" hidden><p>Grown-ups: choose your store</p><div></div><button class="pf-btn" type="button">Back to the board</button></div></div>
+        <div class="pf-row">
+          <button class="pf-btn pf-sound" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="off" d="M17 9l4 6M21 9l-4 6"/><path class="yes" d="M17 8.5a5 5 0 0 1 0 7M19.8 6a9 9 0 0 1 0 12"/></svg><span>Play sound</span></button>
+          <span class="pf-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+          <button class="pf-btn pf-hint" type="button">Show me</button>
+          <button class="pf-btn pf-next" type="button" hidden>Next</button>
+          <button class="pf-btn pf-get" type="button" aria-expanded="false">Grown-ups: get the app</button>
+          <button class="pf-btn pf-again" type="button">Play again</button>
+        </div>
+        <div class="pf-sets" role="group" aria-label="Choose your pieces"><span>Pieces</span>
+          <button type="button" data-set="royals" aria-pressed="true"><img src="img/play/royals/wR.webp" alt="" width="192" height="192">Royals</button>
+          <button type="button" data-set="crowns" aria-pressed="false"><img src="img/play/crowns/wB.webp" alt="" width="192" height="192">Little Crowns</button>
+        </div>
+      </section>
+      <div class="hero-rest">
         <ul class="ticks" aria-label="Safe by design">
           <li>No adverts</li>
           <li>No chat</li>
@@ -176,9 +196,11 @@ html:not(.moves) .only-moves { display: none !important; }
           <p class="small-note">Outside the UK, search your local Amazon Appstore for Chessosaurus.</p>
         </div>
       </div>
+      <noscript>
       <div class="hero-art">
         <img src="img/chessosaurus-dinosaur-chess-king.jpg" alt="The Chessosaurus dinosaur holding a golden chess king" width="440" height="440" fetchpriority="high">
       </div>
+      </noscript>
     </div>
   </div>
 
@@ -812,6 +834,8 @@ html:not(.moves) .only-moves { display: none !important; }
   if ("ResizeObserver" in window) new ResizeObserver(soon).observe(main); else addEventListener("resize", soon);
 })();
 </script>
+<script src="play.js?v=20261214"></script>
+<script>if (!document.querySelector(".pf-sq")) document.getElementById("play").hidden = true; // no game, so no empty board</script>
 <script>
 // ROAM: Blue, the Hatchling and Castle Dino travel round the whole page.
 // How: the page is marked out in small cells; every cell with words, pictures, buttons or cards is "busy".
@@ -848,6 +872,9 @@ html:not(.moves) .only-moves { display: none !important; }
         var r = document.createRange(); r.selectNodeContents(n); Array.prototype.forEach.call(r.getClientRects(), busy);
       }
     });
+    // The playable board keeps the whole first part of the page to itself: the travellers come in below it.
+    var play = main.querySelector(".play");
+    if (play) { var t0 = main.getBoundingClientRect().top, t1 = play.getBoundingClientRect().bottom; busy({ left: 0, right: pageW, top: t0, bottom: t1, width: pageW, height: t1 - t0 }); }
     // running totals, so "is this box free?" is four look-ups
     sat = new Int32Array((gw + 1) * (gh + 1));
     for (var y = 0; y < gh; y++) for (var x = 0, s = 0; x < gw; x++) { s += g[y * gw + x]; sat[(y + 1) * (gw + 1) + x + 1] = sat[y * (gw + 1) + x + 1] + s; }
@@ -924,7 +951,7 @@ html:not(.moves) .only-moves { display: none !important; }
   }
   async function glide(c, x, y, e, me) {
     var X = e[0], Y = e[1], dx = X - x, dy = Y - y, len = Math.hypot(dx, dy), h = c.h * K, dir = dx < 0 ? -1 : 1, time;
-    c.claim = e[2]; c.el.classList.add("on");
+    c.claim = e[2]; c.el.style.transform = put(x, y); c.el.classList.add("on"); // in place before being shown
     if (c.name === "castle") {
       time = 420 + len / (c.speed * (.6 + .4 * K)) * 1000;
       if (dx) { c.el.classList.toggle("left", dir < 0); c.el.classList.add("side"); c.pic.animate([{ transform: "scaleX(.82)" }, { transform: "none" }], 200);

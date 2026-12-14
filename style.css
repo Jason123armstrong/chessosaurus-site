@@ -573,3 +573,128 @@ ul.shots li { scroll-snap-align: start; }
   .hero .store-btn { display: flex; min-width: 0; height: 100%; min-height: 56px; padding: 8px 4px; font-size: 16px; text-align: center; }
   .hero .price-flash { font-size: 16px; line-height: 1.3; padding: 9px 14px; margin-bottom: 18px; }
 }
+
+/* PLAY FIRST (14 Dec 2026): three tiny puzzles in the first screen. The script is play.js. */
+.play-first .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, min(460px, 47vw)); grid-template-areas: "top play" "rest play"; gap: 8px 48px; align-items: start; }
+.hero-top { grid-area: top; } .hero-rest { grid-area: rest; } section.play { grid-area: play; min-width: 0; padding: 0; background: none; }
+.play-first { padding-top: 28px; }
+.play-first .hero-art { grid-area: play; }
+.pf-talk { display: grid; grid-template-columns: 76px 1fr; align-items: end; gap: 8px; margin-bottom: 10px; }
+.pf-talk img { width: 112px; height: auto; max-width: none; margin: -14px 0 -4px -18px; }
+.pf-say { margin: 0; min-height: 86px; display: grid; align-content: center; padding: 8px 16px; border-radius: 20px 20px 20px 4px; background: #fff; color: var(--ink); font-weight: 700; font-size: 18px; line-height: 1.3; text-align: left !important; box-shadow: var(--shadow); }
+.pf-frame { padding: 9px; border-radius: 22px; background: #7a4a25; box-shadow: 0 8px 0 #55310f, 0 18px 30px rgba(42, 33, 24, .25); }
+.pf-board { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); isolation: isolate; }
+.pf-board:empty::before { content: ""; display: block; grid-column: 1 / -1; padding-top: 100%; } /* holds the space until play.js has run, so the page never jumps */
+.pf-sq { position: relative; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: #f4ecd0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pf-sq::before { content: ""; display: block; padding-top: 100%; } /* keeps each square square, in old browsers too */
+.pf-sq.d { background: #6fb65a; }
+.pf-sq:nth-child(1) { border-top-left-radius: 13px; } .pf-sq:nth-child(6) { border-top-right-radius: 13px; } .pf-sq:nth-child(31) { border-bottom-left-radius: 13px; } .pf-sq:nth-child(36) { border-bottom-right-radius: 13px; }
+.pf-sq:focus-visible { outline: 4px solid var(--ink); outline-offset: -4px; }
+.pf-sq.from { box-shadow: inset 0 0 0 5px #ffd24a; }
+.pf-sq.can::after { content: ""; position: absolute; top: 33%; right: 33%; bottom: 33%; left: 33%; border-radius: 50%; background: var(--ink); opacity: .45; }
+.pf-sq.take::after { top: 6%; right: 6%; bottom: 6%; left: 6%; background: none; border: 5px solid var(--orange); opacity: 1; }
+.pf-sq.from { box-shadow: inset 0 0 0 5px #ffd24a, inset 0 0 0 7px var(--ink); }
+.pf-sq.take { background: #f3a27c; }
+.pf-sq.show { box-shadow: inset 0 0 0 5px #ff7a3d, inset 0 0 0 7px var(--ink); }
+.pf-sq.show::after { content: "★"; top: 0; right: 0; bottom: 0; left: 0; display: grid; place-items: center; border: 0; background: none; opacity: 1; color: #fff; font-size: 30px; line-height: 1; text-shadow: 0 0 2px #2a2118, 0 0 2px #2a2118, 0 0 4px #2a2118; z-index: 12; }
+.pf-pc, .pf-egg, .pf-burst { position: absolute; left: 0; top: 0; width: 16.6667%; height: 16.6667%; pointer-events: none; }
+.pf-pc { transition: transform .62s cubic-bezier(.45, .05, .25, 1), opacity .5s; }
+.pf-pc img { position: absolute; left: -26%; bottom: 4%; width: 152%; height: auto; max-width: none; filter: drop-shadow(0 4px 3px rgba(42, 33, 24, .35)); transform-origin: 50% 96%; }
+.pf-board[data-pieces="royals"] .pf-pc img { left: -19%; width: 138%; bottom: 1%; }
+.pf-board[data-pieces="royals"] .pf-pc[data-p$="P"] img { left: -4%; width: 108%; }
+.pf-pc.sel img { animation: pf-lean .9s ease-in-out infinite alternate; }
+.pf-pc.gone { opacity: 0; } .pf-pc.gone img { animation: pf-gone .45s ease-in both; }
+@keyframes pf-gone { to { transform: scale(.35) rotate(14deg); } }
+.pf-pc.land img { animation: pf-land .28s ease-out; }
+@keyframes pf-land { 0% { transform: scale(1.05, .93); } 60% { transform: scale(.98, 1.03); } }
+.first .pf-pc img { animation: pf-hello 1.1s ease-in-out 4; } /* "tap me", four times, then still */
+@keyframes pf-hello { 50% { transform: scale(1.1); filter: drop-shadow(0 0 7px #ffd24a) drop-shadow(0 0 3px #ffd24a); } }
+.pf-pc.plain img { visibility: hidden; } .pf-pc.plain::after { content: attr(data-sign); position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: grid; place-items: center; font-size: 40px; line-height: 1; color: #fff; text-shadow: 0 0 2px #000, 0 0 3px #000; } .pf-pc.plain.dk::after { color: #143c2c; text-shadow: 0 0 2px #fff, 0 0 3px #fff; }
+.pf-line { position: absolute; left: 0; top: 0; width: 16.6667%; height: 16.6667%; z-index: 0; pointer-events: none; }
+.pf-line i { position: absolute; left: 50%; top: 22%; width: 300%; height: 56%; background: linear-gradient(90deg, rgba(255, 210, 74, .95), rgba(255, 122, 61, .95)); border-radius: 0 99px 99px 0; transform-origin: 0 50%; animation: pf-line .5s ease-out .15s both; }
+@keyframes pf-line { from { transform: scaleX(0); } }
+@keyframes pf-lean { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.pf-egg { display: grid; place-items: center; transition: opacity .4s; }
+.pf-egg svg { width: 58%; height: auto; animation: pf-glow 1.2s ease-in-out infinite alternate; }
+@keyframes pf-glow { to { transform: scale(1.12); } }
+.pf-burst { z-index: 20; }
+.pf-burst i { position: absolute; left: 35%; top: 20%; width: 22px; } .pf-burst svg { display: block; }
+.pf-row { display: flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 20px; }
+.pf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 15px; border: 2px solid var(--green); border-radius: 999px; background: #fff; color: var(--green); font: inherit; font-size: 16px; font-weight: 800; line-height: 1.1; white-space: nowrap; text-decoration: none; cursor: pointer; }
+.pf-btn:hover { background: #eef3e6; color: var(--green); }
+.pf-btn[hidden], .pf-get, .pf-again, .done .pf-pips, .pf-sound .yes, .pf-sound.on .off { display: none; }
+.pf-sound.on .yes { display: inline; }
+.done .pf-get, .done .pf-again { display: inline-flex; }
+.pf-next, .pf-get { background: var(--orange); border-color: var(--orange); color: #fff; } .pf-next { padding-inline: 26px; }
+.pf-next:hover, .pf-get:hover { background: var(--orange-dark); color: #fff; }
+.pf-pips { display: flex; gap: 6px; margin-inline: auto; }
+.pf-pips i { width: 22px; height: 11px; border: 2px solid var(--green); border-radius: 9px; background: #fff; } .pf-pips i.on { background: #ffd24a; }
+.done .pf-get { margin-left: auto; }
+.pf-get { white-space: normal; text-align: center; max-width: 136px; padding-block: 4px; font-size: 15px; }
+.done .pf-sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+section.play[hidden] { display: none; }
+@media (forced-colors: active) { .pf-board { forced-color-adjust: none; } .pf-sq:focus-visible { outline-color: #000; } }
+.pf-sets { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-weight: 800; font-size: 16px; color: var(--green); }
+.pf-sets button { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 2px 14px 2px 4px; border: 2px solid var(--green); border-radius: 14px; background: #fff; color: var(--green); font: inherit; white-space: nowrap; cursor: pointer; }
+.pf-sets button img { width: 42px; height: 42px; }
+.pf-sets button[aria-pressed="true"] { background: #ffd36a; box-shadow: inset 0 0 0 2px var(--green); }
+.pf-frame { position: relative; }
+.pf-card { position: absolute; top: 9px; right: 9px; bottom: 9px; left: 9px; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 12px; border-radius: 13px; background: #fffdf7; color: var(--ink); text-align: center; }
+.pf-card[hidden] { display: none; }
+.pf-card p { margin: 0; font-size: 20px; font-weight: 800; text-align: center !important; }
+.pf-card div { display: flex; flex-direction: column; gap: 10px; width: min(100%, 240px); }
+.hero.play-first .pf-card .store-btn { display: flex; width: 100%; height: auto; min-height: 54px; text-align: center; }
+/* Stop animation, or a device that asks for less motion: the game still works, and the pieces simply appear. */
+.anim-stopped .play * { animation: none !important; transition: none !important; }
+@media (max-width: 719px) {
+  .play-first .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "play" "rest"; gap: 26px; }
+  section.play { width: min(100%, 440px); justify-self: center; }
+  .play-first { padding-top: 16px; }
+  .play-first .price-flash { margin-bottom: 0; }
+}
+@media (max-width: 560px) {
+  .hero.play-first { padding-top: 8px; }
+  .play-first .wrap { gap: 10px; }
+  .hero.play-first h1 { font-size: 26px; line-height: 1.1; }
+  .hero.play-first .tagline { font-size: 16px; }
+  .hero.play-first .first-line { font-size: 15px; margin-bottom: 8px; }
+  .hero.play-first .stores { margin-bottom: 8px; }
+  .hero.play-first .store-btn { min-height: 50px; padding-block: 5px; }
+  .hero.play-first .price-flash { font-size: 14px; line-height: 1.25; padding: 6px 10px; margin-bottom: 0; }
+  .pf-row { margin-top: 16px; }
+  .pf-sets { font-size: 15px; gap: 6px; } .pf-sets button { padding-right: 11px; }
+  .pf-talk { grid-template-columns: 50px 1fr; margin-bottom: 6px; }
+  .pf-talk img { width: 78px; margin: -6px 0 -4px -14px; }
+  .pf-say { min-height: 70px; padding: 6px 12px; font-size: 16px; line-height: 1.2; }
+  .pf-frame { padding: 7px; border-radius: 18px; }
+  .pf-btn { padding-inline: 12px; font-size: 15px; }
+  .pf-get { white-space: normal; text-align: center; max-width: 128px; padding-block: 4px; font-size: 14px; }
+  .done .pf-sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 720px) and (max-width: 1023px) { .pf-btn { padding-inline: 11px; font-size: 15px; } .pf-pips i { width: 16px; } .pf-say { font-size: 16px; padding-inline: 13px; line-height: 1.25; } .pf-sets { font-size: 15px; } }
+/* A phone on its side: words and board next to each other, so the price stays in view */
+@media (min-width: 561px) and (max-width: 960px) and (max-height: 480px) {
+  .play-first .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); grid-template-areas: "top play" "rest play"; gap: 6px 20px; }
+  section.play { width: 100%; }
+  .hero.play-first { padding-top: 8px; text-align: center; }
+  .hero.play-first h1 { font-size: 24px; line-height: 1.1; margin: 0; }
+  .hero.play-first .tagline, .hero.play-first .first-line { font-size: 14px; line-height: 1.25; margin: 0 auto 4px; }
+  .hero.play-first .stores { gap: 8px; margin: 0 0 8px; flex-wrap: nowrap; }
+  .hero.play-first .stores li { flex: 1 1 0; min-width: 0; }
+  .site-head .wrap { flex-wrap: nowrap; padding-block: 4px; } nav.main-nav a { font-size: 14px; padding: 6px 9px; white-space: nowrap; }
+  .hero.play-first .store-btn { display: flex; height: 100%; min-width: 0; padding: 5px 6px; font-size: 15px; text-align: center; }
+  .hero.play-first .price-flash { font-size: 13px; line-height: 1.25; padding: 5px 10px; margin: 0; }
+  .pf-talk { grid-template-columns: 40px 1fr; margin-bottom: 4px; } .pf-talk img { width: 62px; margin: 0 0 -4px -11px; }
+  .pf-say { min-height: 64px; padding: 5px 10px; font-size: 14px; line-height: 1.2; }
+  .pf-btn { padding-inline: 10px; font-size: 13px; } .pf-pips i { width: 12px; } .pf-get { white-space: normal; max-width: 112px; text-align: center; }
+  .done .pf-sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* The menu fits the narrowest phones */
+@media (max-width: 352px) {
+  .site-head .wrap { gap: 2px; padding-inline: 8px; }
+  nav.main-nav ul { gap: 0; }
+  nav.main-nav a { font-size: 12px; padding-inline: 3px; }
+  nav.main-nav a.nav-shop { padding-inline: 5px; }
+  .pf-row { gap: 5px; } .pf-btn { padding-inline: 8px; font-size: 14px; } .pf-next { padding-inline: 18px; } .pf-get { font-size: 13px; max-width: 108px; } .pf-pips i { width: 13px; }
+  .pf-sets { font-size: 14px; } .pf-sets > span { display: none; }
+}
