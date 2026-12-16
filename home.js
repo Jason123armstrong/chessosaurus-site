@@ -116,7 +116,7 @@
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say("Link copied"); }, function () { say("www.chessosaurus.com"); }); else say("www.chessosaurus.com");
   });
 
-  // The curtain (Features page): a tap shows the lessons; a second tap hides them again.
+  // The curtain (Features page): open from the start since the new lessons came out (proposal 16 Dec 2026); a tap hides the list, a second tap shows it again.
   var rb = $("[data-reveal-btn]"), stage = $("[data-reveal]");
-  if (rb && stage) rb.addEventListener("click", function () { var o = stage.classList.toggle("open"); rb.setAttribute("aria-expanded", o ? "true" : "false"); rb.textContent = o ? "Hide the lessons again" : "Peek at the 30+ lessons coming next"; });
+  if (rb && stage) rb.addEventListener("click", function () { var o = stage.classList.toggle("open"); rb.setAttribute("aria-expanded", o ? "true" : "false"); rb.textContent = o ? "Hide the lesson list" : "Show the 30+ new lessons"; });
 })();
