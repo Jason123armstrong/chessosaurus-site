@@ -116,6 +116,20 @@
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say("Link copied"); }, function () { say("www.chessosaurus.com"); }); else say("www.chessosaurus.com");
   });
 
+  // Home page lessons band: the button opens the lessons in place, with the curtain's fade; a second tap closes them.
+  // Without JavaScript the button stays hidden and the lessons simply show.
+  var gb = $("[data-grow-btn]"), gm = $("#grow-more");
+  if (gb && gm) {
+    gm.classList.add("shut"); gb.hidden = false;
+    gb.addEventListener("click", function () {
+      var o = gm.classList.contains("shut");
+      gm.classList.toggle("shut", !o); gb.setAttribute("aria-expanded", o ? "true" : "false");
+      gb.textContent = o ? "Hide the lessons again" : "See the new lessons";
+      var still = root.classList.contains("anim-stopped") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+      gm.classList.toggle("still", still);
+    });
+  }
+
   // The curtain (Features page): starts closed; a tap opens it (the blurred names fade, then the lessons show), a second tap closes it again. Without JavaScript the lessons show under the curtain.
   var rb = $("[data-reveal-btn]"), stage = $("[data-reveal]");
   if (rb && stage) rb.addEventListener("click", function () {

@@ -35,7 +35,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261216b">
+<link rel="stylesheet" href="style.css?v=20261216c">
 <link rel="stylesheet" href="home.css?v=20261215">
 <script>
 // Movement (the volcano, the walking dinosaurs, the clips): on, unless this visitor pressed "Stop animation" or their device asks for less motion.
@@ -271,7 +271,7 @@
     <div class="wrap grow-grid">
       <div>
         <h2 id="grow-title">One payment. Lessons that keep growing.</h2>
-        <a class="btn" href="features.html#lessons">See the new lessons</a>
+        <button class="btn" type="button" data-grow-btn aria-expanded="false" aria-controls="grow-more" hidden>See the new lessons</button>
       </div>
       <div>
         <p class="intro">Over 30 new lessons are now in the app on Google Play and the Amazon Appstore, with nothing more to buy. iPhone and iPad: on the way.</p>
@@ -280,6 +280,31 @@
           <li><b>New now</b><span>First wins, then tactics such as forks and pins, then endgames</span></li>
         </ul>
       </div>
+    </div>
+    <div class="wrap grow-more" id="grow-more">
+      <p class="reveal-count grow-count" aria-hidden="true"><span>30+</span>new lessons</p>
+      <div class="reveal-path">
+        <figure class="reveal-video clip">
+            <div class="clip-box">
+              <video src="video/clip-more-lessons.mp4" data-poster="video/clip-more-lessons.webp" width="540" height="1172" muted loop playsinline preload="none" data-clip aria-describedby="cap-home-more-lessons"></video><noscript><img class="still" src="video/clip-more-lessons.webp" alt="" width="540" height="1172" loading="lazy"></noscript>
+              <button class="video-toggle" type="button" aria-label="Pause this clip" hidden>❚❚</button>
+            </div>
+            <figcaption id="cap-home-more-lessons"><strong>The new lesson list</strong> Level 1 to Level 3.</figcaption>
+          </figure>
+        <ol class="path-steps">
+            <li class="today"><span class="step-tag">✓ In the app today</span><strong>The basics</strong> How every piece moves, check, checkmate, castling and more</li>
+            <li class="today"><span class="step-tag">New: level 1</span><strong>First wins</strong> Give check, mate with the Queen, checkmate on the back row, hanging pieces</li>
+            <li class="today"><span class="step-tag">New: level 2</span><strong>Tactics</strong> Knight forks, pins, skewers, discovered attacks, mate in two</li>
+            <li class="today"><span class="step-tag">New: level 3</span><strong>Endgames</strong> Checkmate with two Rooks, opposition, the square rule, passed pawns</li>
+          </ol>
+        <p class="path-note">Levels 1 to 3 are in the latest update on Google Play and the Amazon Appstore. The iPhone and iPad version is on its way. <strong>Included in your one-off purchase, with nothing more to buy.</strong></p>
+      </div>
+      <ul class="shots" aria-label="From the new update">
+        <li><figure><img src="img/new-1.3.0/chessosaurus-new-lesson-escape-check.webp" alt="A new Chessosaurus lesson, Escape check: the guide explains how to get the King out of check, with the same words in Italian underneath" width="540" height="960" loading="lazy" decoding="async"><figcaption>A new lesson, with a second language</figcaption></figure></li>
+        <li><figure><img src="img/new-1.3.0/chessosaurus-danger-radar.webp" alt="Danger Radar in Chessosaurus: Queenie's radar is beeping, and the player taps the piece that can be taken" width="540" height="960" loading="lazy" decoding="async"><figcaption>Danger Radar</figcaption></figure></li>
+        <li><figure><img src="img/new-1.3.0/chessosaurus-dino-trail-junior.webp" alt="The Chessosaurus Dino trail finished: the dino has grown from an egg, to a hatchling, to a young dino, to a Junior Chessosaurus" width="540" height="960" loading="lazy" decoding="async"><figcaption>From egg to Junior Chessosaurus</figcaption></figure></li>
+        <li><figure><img src="img/new-1.3.0/chessosaurus-grown-up-checks.webp" alt="The Chessosaurus grown-up checks screen: a list of tick boxes, one for each thing a grown-up is asked about first" width="540" height="960" loading="lazy" decoding="async"><figcaption><span class="nb">Grown-up</span> checks you choose</figcaption></figure></li>
+      </ul>
     </div>
   </section>
 
@@ -402,7 +427,7 @@
     </nav>
   </div>
 </footer>
-<script src="home.js?v=20261216b"></script>
+<script src="home.js?v=20261216d"></script>
 <script src="play.js?v=20261214c"></script>
 <script src="roam.js?v=20261214"></script>
 <script>if (!document.querySelector(".pf-sq")) document.getElementById("play").hidden = true; // no game, so no empty board</script>
