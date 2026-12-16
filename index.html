@@ -35,7 +35,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261216c">
+<link rel="stylesheet" href="style.css?v=20261216e">
 <link rel="stylesheet" href="home.css?v=20261215">
 <script>
 // Movement (the volcano, the walking dinosaurs, the clips): on, unless this visitor pressed "Stop animation" or their device asks for less motion.
@@ -46,7 +46,7 @@
   if (kept === "stopped" || (kept !== "on" && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("anim-stopped");
 })(document.documentElement);
 </script>
-<noscript><style>video[data-poster] { display: none; }</style></noscript>
+<noscript><style>video[data-poster] { display: none; } .grow-stage .reveal-peek li { filter: none; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
@@ -265,9 +265,18 @@
   </section>
 
   <section class="grow-band" aria-labelledby="grow-title">
-    <picture>
-      <img src="img/reveal/curtain-wide.webp" alt="The T. Rex King and Queenie hold back a leaf curtain to show a glowing chess board in a jungle temple" width="1400" height="600" loading="lazy" decoding="async">
-    </picture>
+    <div class="grow-stage" data-grow-stage>
+      <picture>
+        <img src="img/reveal/curtain-wide.webp" alt="The T. Rex King and Queenie hold back a leaf curtain to show a glowing chess board in a jungle temple" width="1400" height="600" loading="lazy" decoding="async">
+      </picture>
+      <ul class="reveal-peek" aria-label="Some of the new lessons">
+          <li>Knight forks</li>
+          <li>Checkmate on the back row</li>
+          <li>Pins and skewers</li>
+          <li class="more" aria-label="and more">…</li>
+        </ul>
+      <p class="reveal-count" aria-hidden="true"><span>30+</span>new lessons</p>
+    </div>
     <div class="wrap grow-grid">
       <div>
         <h2 id="grow-title">One payment. Lessons that keep growing.</h2>
@@ -282,7 +291,6 @@
       </div>
     </div>
     <div class="wrap grow-more" id="grow-more">
-      <p class="reveal-count grow-count" aria-hidden="true"><span>30+</span>new lessons</p>
       <div class="reveal-path">
         <figure class="reveal-video clip">
             <div class="clip-box">
@@ -427,7 +435,7 @@
     </nav>
   </div>
 </footer>
-<script src="home.js?v=20261216d"></script>
+<script src="home.js?v=20261216e"></script>
 <script src="play.js?v=20261214c"></script>
 <script src="roam.js?v=20261214"></script>
 <script>if (!document.querySelector(".pf-sq")) document.getElementById("play").hidden = true; // no game, so no empty board</script>

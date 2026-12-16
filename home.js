@@ -116,17 +116,22 @@
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say("Link copied"); }, function () { say("www.chessosaurus.com"); }); else say("www.chessosaurus.com");
   });
 
-  // Home page lessons band: the button opens the lessons in place, with the curtain's fade; a second tap closes them.
+  // Home page lessons band: the same closed curtain as the Features page (blurred names); the button plays the reveal
+  // (names sharpen, then the 30+ badge and the lessons below fade in); a second tap closes it again.
   // Without JavaScript the button stays hidden and the lessons simply show.
-  var gb = $("[data-grow-btn]"), gm = $("#grow-more");
-  if (gb && gm) {
+  var gb = $("[data-grow-btn]"), gm = $("#grow-more"), gs = $("[data-grow-stage]");
+  if (gb && gm && gs) {
     gm.classList.add("shut"); gb.hidden = false;
     gb.addEventListener("click", function () {
-      var o = gm.classList.contains("shut");
-      gm.classList.toggle("shut", !o); gb.setAttribute("aria-expanded", o ? "true" : "false");
-      gb.textContent = o ? "Hide the lessons again" : "See the new lessons";
+      var o = gm.classList.contains("shut") && !gs.classList.contains("unblur");
+      gb.setAttribute("aria-expanded", o ? "true" : "false"); gb.textContent = o ? "Hide the lessons again" : "See the new lessons";
+      if (!o) { gs.classList.remove("open", "unblur"); gm.classList.add("shut"); return; }
       var still = root.classList.contains("anim-stopped") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-      gm.classList.toggle("still", still);
+      gm.classList.toggle("still", still); gs.classList.toggle("still", still);
+      var show = function () { gs.classList.remove("unblur"); gs.classList.add("open"); gm.classList.remove("shut"); };
+      if (still) { show(); return; }
+      gs.classList.add("unblur");
+      setTimeout(function () { if (gs.classList.contains("unblur")) show(); }, 900);
     });
   }
 

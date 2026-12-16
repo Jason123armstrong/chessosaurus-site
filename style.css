@@ -488,16 +488,19 @@ ul.shots li { scroll-snap-align: start; }
 .grow-more { position: relative; padding-bottom: 8px; }
 .grow-more.shut { display: none; }
 .grow-more .reveal-path { display: block; background: #1d2f15; border: 4px solid #c9a24a; border-radius: 22px; padding: 22px 26px 24px; text-align: left; }
-.grow-more .grow-count { display: flex; flex-direction: column; align-items: center; justify-content: center; position: absolute; top: -50px; right: 24px; z-index: 1; width: 104px; height: 104px; margin: 0; border-radius: 50%; background: #ffd36a; color: #2a2118; border: 4px solid #fff7dc; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); font-weight: 800; font-size: 15px; line-height: 1; transform: rotate(-8deg); }
-.grow-more .grow-count span { font-size: 36px; }
+.grow-stage { position: relative; max-width: 1600px; margin-inline: auto; }
+.grow-stage .reveal-peek { z-index: 2; bottom: 24%; }
+.grow-stage.unblur .reveal-peek li { filter: none; opacity: 1; }
+.grow-stage.open .reveal-peek { display: none; }
+.grow-stage.open .reveal-count { display: flex; flex-direction: column; align-items: center; justify-content: center; position: absolute; top: 6%; right: 4%; z-index: 2; width: 118px; height: 118px; margin: 0; border-radius: 50%; background: #ffd36a; color: #2a2118; border: 4px solid #fff7dc; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); font-weight: 800; font-size: 17px; line-height: 1; transform: rotate(-8deg); }
 .grow-more .shots { margin-top: 22px; }
 .grow-more .shots figcaption { color: #ece4cb; }
 @media (prefers-reduced-motion: no-preference) {
-  .grow-more:not(.shut):not(.still) .grow-count { animation: reveal-pop .5s ease-out both; }
+  .grow-stage.open:not(.still) .reveal-count { animation: reveal-pop .5s ease-out both; }
   .grow-more:not(.shut):not(.still) .reveal-path, .grow-more:not(.shut):not(.still) .shots { animation: reveal-in .6s ease-out both; }
   .grow-more:not(.shut):not(.still) .shots { animation-delay: .15s; }
 }
-@media (max-width: 600px) { .grow-more .grow-count { width: 80px; height: 80px; font-size: 12px; top: -40px; right: 12px; } .grow-more .grow-count span { font-size: 28px; } .grow-more .reveal-path { padding: 18px 14px 20px; } }
+@media (max-width: 600px) { .grow-stage.open .reveal-count { width: 80px; height: 80px; font-size: 12px; } .grow-stage .reveal-count span { font-size: 28px; } .grow-stage .reveal-peek { bottom: 26%; } .grow-more .reveal-path { padding: 18px 14px 20px; } }
 @keyframes reveal-pop { from { opacity: 0; transform: rotate(-8deg) scale(.6); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
 @keyframes reveal-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 /* After Peek (owner, 3 Dec): "30 lessons" and the path from the basics to advanced lessons */
