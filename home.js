@@ -116,7 +116,15 @@
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say("Link copied"); }, function () { say("www.chessosaurus.com"); }); else say("www.chessosaurus.com");
   });
 
-  // The curtain (Features page): open from the start since the new lessons came out (proposal 16 Dec 2026); a tap hides the list, a second tap shows it again.
+  // The curtain (Features page): starts closed; a tap opens it (the blurred names fade, then the lessons show), a second tap closes it again. Without JavaScript the lessons show under the curtain.
   var rb = $("[data-reveal-btn]"), stage = $("[data-reveal]");
-  if (rb && stage) rb.addEventListener("click", function () { var o = stage.classList.toggle("open"); rb.setAttribute("aria-expanded", o ? "true" : "false"); rb.textContent = o ? "Hide the lesson list" : "Show the 30+ new lessons"; });
+  if (rb && stage) rb.addEventListener("click", function () {
+    var o = !stage.classList.contains("open") && !stage.classList.contains("unblur");
+    rb.setAttribute("aria-expanded", o ? "true" : "false"); rb.textContent = o ? "Hide the lessons again" : "See the 30+ new lessons";
+    if (!o) { stage.classList.remove("open", "unblur"); return; }
+    var still = root.classList.contains("anim-stopped") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) { stage.classList.add("open"); return; }
+    stage.classList.add("unblur"); // the names come out of the blur first (0.8 s), then the lessons show
+    setTimeout(function () { if (stage.classList.contains("unblur")) { stage.classList.remove("unblur"); stage.classList.add("open"); } }, 900);
+  });
 })();

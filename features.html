@@ -27,7 +27,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261216">
+<link rel="stylesheet" href="style.css?v=20261216b">
 <link rel="stylesheet" href="home.css?v=20261215">
 <script>
 // Movement (the volcano, the walking dinosaurs, the clips): on, unless this visitor pressed "Stop animation" or their device asks for less motion.
@@ -38,7 +38,7 @@
   if (kept === "stopped" || (kept !== "on" && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("anim-stopped");
 })(document.documentElement);
 </script>
-<noscript><style>video[data-poster] { display: none; }</style></noscript>
+<noscript><style>video[data-poster] { display: none; } .reveal-stage .reveal-peek li { filter: none; } .reveal-stage .reveal-path { display: block; background: #1d2f15; border-top: 4px solid #c9a24a; padding: 22px 26px 24px; text-align: left; } .reveal .centre { display: none; }</style></noscript>
 </head>
 <body class="features">
 <a class="skip" href="#main">Skip to the main content</a>
@@ -299,7 +299,7 @@
           </ul>
         </details>
       </div>
-      <div class="reveal-stage open" data-reveal>
+      <div class="reveal-stage" data-reveal>
         <picture>
           <source media="(max-width: 600px)" srcset="img/reveal/curtain-phone.webp" width="640" height="800">
           <img src="img/reveal/curtain-wide.webp" alt="A leaf curtain held open on a jungle temple stage, with a glowing chess board and tall chess pieces waiting in the mist behind." width="1400" height="600" loading="lazy" decoding="async">
@@ -331,7 +331,7 @@
           <p class="path-note">Levels 1 to 3 are in the latest update on Google Play and the Amazon Appstore. The iPhone and iPad version is on its way. <strong>Included in your one-off purchase, with nothing more to buy.</strong></p>
         </div>
       </div>
-      <p class="centre"><button class="btn reveal-btn" type="button" data-reveal-btn aria-expanded="true" aria-controls="reveal-path">Hide the lesson list</button></p>
+      <p class="centre"><button class="btn reveal-btn" type="button" data-reveal-btn aria-expanded="false" aria-controls="reveal-path">See the 30+ new lessons</button></p>
     </div>
   </section>
 
@@ -427,6 +427,6 @@
     </nav>
   </div>
 </footer>
-<script src="home.js?v=20261216"></script>
+<script src="home.js?v=20261216b"></script>
 </body>
 </html>

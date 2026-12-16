@@ -479,6 +479,13 @@ ul.shots li { scroll-snap-align: start; }
 }
 .reveal-stage.open .reveal-peek li { filter: none; opacity: 1; }
 .reveal-stage.open .reveal-peek li.more { filter: none; }
+.reveal-stage.unblur .reveal-peek li { filter: none; opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-stage.open .reveal-count { animation: reveal-pop .5s ease-out both; }
+  .reveal-stage.open .reveal-path { animation: reveal-in .6s ease-out both; }
+}
+@keyframes reveal-pop { from { opacity: 0; transform: rotate(-8deg) scale(.6); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
+@keyframes reveal-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 /* After Peek (owner, 3 Dec): "30 lessons" and the path from the basics to advanced lessons */
 .reveal-count, .reveal-path { display: none; }
 .reveal-stage.open .reveal-peek { display: none; }
