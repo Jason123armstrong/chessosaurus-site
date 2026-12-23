@@ -2,7 +2,7 @@
 
 > Chessosaurus teaches real chess with dinosaurs and is designed for children aged 6 to 12. No adverts, no chat, no Chessosaurus accounts. Play works offline.
 
-On Google Play, try it free for 3 days, then unlock it with one payment (£1.99 in the UK, US$2.99 in the US or C$3.50 in Canada). On the Amazon Appstore, pay once before download at the price shown in your local store.
+On Google Play, try it free for 3 days, then unlock it with one payment (£1.99 in the UK, US$2.99 in the US or C$3.50 in Canada). On the Amazon Appstore, pay once before download at the price shown in your local store. 30+ new lessons cover first wins, tactics and endgames, included in the one-off purchase. iPhone and iPad: not available yet, but on the way.
 
 ## Official pages
 
@@ -12,6 +12,8 @@ On Google Play, try it free for 3 days, then unlock it with one payment (£1.99 
 - [For grown-ups](https://www.chessosaurus.com/grown-ups.html#at-a-glance) — Availability, price and privacy
 - [About the developer](https://www.chessosaurus.com/about.html) — Why Chessosaurus was made
 - [Help](https://www.chessosaurus.com/help.html) — Purchase, compatibility and support
+- [FAQ](https://www.chessosaurus.com/faq.html) — FAQ and how-to guides
+- [Shop](https://www.chessosaurus.com/shop.html) — Dinosaur chess t-shirts and hoodies
 - [Privacy policy](https://www.chessosaurus.com/privacy.html) — Data handling
 - [Google Play](https://play.google.com/store/apps/details?id=com.cumbernauldsoftwaresolutions.chessosaurus) — Android phones and tablets in the UK, US and Canada
 - [Amazon Appstore (UK)](https://www.amazon.co.uk/dp/B0GX2XMQSQ) — Fire tablets
