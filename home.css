@@ -98,21 +98,12 @@ html:not(.moves) .only-moves { display: none !important; }
 .ticks li::before { color: inherit; }
 .gift { display: grid; grid-template-columns: 62px 1fr; gap: 18px; align-items: center; margin: 0 auto; padding: 14px 26px 14px 22px; max-width: 800px; border-radius: 24px; background: #fffdf7; font-size: 1.0625rem; line-height: 1.45; box-shadow: 0 6px 0 rgba(36, 82, 26, .25); }
 .gift img { width: 62px; height: auto; margin: -46px 0 -4px; }
-/* Juno's story: a picture card on the home page */
-.juno-card { display: grid; grid-template-columns: 230px 1fr; align-items: stretch; margin: 0 auto; max-width: 800px; border-radius: 24px; overflow: hidden; background: #fffdf7; color: var(--ink); text-decoration: none; font-size: 1.0625rem; line-height: 1.45; box-shadow: 0 6px 0 rgba(36, 82, 26, .25); }
-.juno-card:hover { color: var(--ink); background: #fff; }
-.juno-card img { width: 100%; height: 100%; object-fit: cover; }
-.juno-card span { padding: 18px 24px 20px; }
-.juno-card strong { display: block; font: 600 1.4375rem/1.15 var(--head); color: var(--green); margin-bottom: 6px; }
-.juno-card b { display: block; width: fit-content; margin-top: 12px; padding: 10px 20px; border-radius: 999px; background: var(--orange); color: #fff; font: 600 1.0625rem/1.2 var(--head); }
-.juno-card:hover b { background: var(--orange-dark); }
-@media (max-width: 560px) { .juno-card { grid-template-columns: 1fr; } .juno-card img { height: 170px; object-position: 50% 80%; } .juno-card span { padding: 14px 18px 18px; } }
 .pf-say { font-weight: 800; }
 .pf-btn, .pf-sets { font-family: var(--head); font-weight: 600; }
 .pf-sets button { font-weight: 600; }
 .pf-get { font-size: 1rem; }
 
-@media (min-width: 720px) { .hero.play-first .wrap { grid-template-rows: auto auto; grid-template-areas: "top play" "rest rest"; align-items: center; row-gap: 26px; } .hero.play-first { padding-bottom: 34px; } .offer { margin-top: 20px; } .hero .ios-note { margin-top: 6px; } }
+@media (min-width: 720px) { .hero.play-first .wrap { grid-template-areas: "top play"; align-items: center; row-gap: 26px; } .hero.play-first { padding-bottom: 34px; } .offer { margin-top: 20px; } .hero .ios-note { margin-top: 6px; } }
 
 /* Wide screens: Queenie stands beside the board, full size */
 .play-first .wrap { position: relative; }
@@ -123,9 +114,8 @@ html:not(.moves) .only-moves { display: none !important; }
   .pf-say { position: relative; isolation: isolate; min-height: 84px; border-radius: 22px; font-size: 1.25rem; }
   .pf-say::after { content: ""; position: absolute; z-index: -1; left: -34px; bottom: -22px; width: 62px; height: 46px; background: #fff; clip-path: polygon(100% 0, 100% 50%, 0 100%, 56% 22%); }
   .offer { max-width: 490px; column-gap: 14px; padding-inline: 18px 14px; }
-  .hero.play-first .hero-top, .hero.play-first .hero-rest { position: relative; z-index: 1; max-width: 520px; }
+  .hero.play-first .hero-top { position: relative; z-index: 1; max-width: 520px; }
   .hero.play-first h1 { width: 600px; }
-  .hero.play-first .hero-rest { max-width: none; }
 }
 
 @keyframes hop { 0%, 100% { transform: none; } 18% { transform: translateY(3%) scale(1.04, .95); } 42% { transform: translateY(-9%) scale(.98, 1.03) rotate(-3deg); } 64% { transform: translateY(2%) scale(1.03, .97); } 82% { transform: translateY(-3%); } }
@@ -306,7 +296,7 @@ main > section.shop-band { padding-block: clamp(48px, 6vw, 76px); }
   .plans { grid-template-columns: 1fr 1fr; } .plan:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 860px) { .hero.play-first { text-align: left; } .ticks, .hero-cta { justify-content: flex-start; } .stores { justify-content: flex-start; } }
-@media (max-width: 719px) { .hero.play-first .hero-top, .hero.play-first .hero-rest { max-width: 440px; width: 100%; justify-self: center; } }
+@media (max-width: 719px) { .hero.play-first .wrap { grid-template-areas: "top" "play"; } .hero.play-first .hero-top { max-width: 440px; width: 100%; justify-self: center; } }
 @media (max-width: 600px) {
   :root { --page: min(1160px, 100% - 32px); }
   body { font-size: 1.0625rem; }
@@ -348,7 +338,6 @@ main > section.shop-band { padding-block: clamp(48px, 6vw, 76px); }
   .hero.play-first .ticks { gap: 0 10px; margin: 0; font-size: 0.9063rem; justify-content: space-between; flex-wrap: wrap; white-space: nowrap; letter-spacing: -.01em; }
   .hero.play-first .ticks li { gap: 3px; text-wrap: nowrap; } .hero.play-first .ticks { font-size: 0.9375rem; justify-content: flex-start; gap: 0 14px; }
   .ticks .wide-only { display: none; }
-  .hero-rest { margin-top: 14px; }
   .gift { padding: 14px 16px; gap: 12px; font-size: 1rem; grid-template-columns: 54px 1fr; } .gift img { width: 54px; margin: 0; }
   .pf-say { font-size: 1.0625rem; min-height: 62px; }
 }
@@ -403,3 +392,83 @@ main > section.shop-band { padding-block: clamp(48px, 6vw, 76px); }
 .feat-btn { flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin: 0 6px; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; } .feat-btn:hover { background: rgba(255, 255, 255, .16); } .feat-btn:focus-visible { outline: 3px solid var(--sun); outline-offset: -3px; }
 .anim-stopped .feat-row svg { transition: none; }
 @media (max-width: 560px) { .feat-btn { display: none; } .feat-row a { min-height: 50px; padding: 4px 12px 4px 6px; gap: 7px; } .feat-row svg { width: 40px; height: 40px; } .feat-row small { display: none; } .feat-row b { font-size: 1.0625rem; } }
+
+/* Juno's picture book: small and closed on the page, big when it is opened (juno-open.js) */
+.book-band { background: linear-gradient(#bfe3f4, #e6f4ec); }
+.book-band { padding-block: 34px 38px; }
+.jb { --size: min(270px, 78vw); --size: min(320px, 78vw, max(150px, 100svh - 330px)); position: relative; width: var(--size); margin: 0 auto; display: grid; justify-items: center; gap: 26px; }
+.jb-cover { position: relative; width: 100%; border-radius: 4px 14px 14px 4px; background: #0a5f62; color: #fff8e8; box-shadow: 0 16px 30px #0b2b2a4d; transition: transform .25s ease; }
+.jb-cover::before { content: ""; position: absolute; z-index: -1; inset: 8px -9px -8px 6px; border-radius: 3px 13px 13px 3px; background: repeating-linear-gradient(90deg, #efe3c8 0 1.5px, #cdbd9a 1.5px 3px); box-shadow: 0 0 0 3px #0a5f62; }
+.jb { isolation: isolate; z-index: 2; }
+.jb-cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #0006, #0000 3%, #fff3 5%, #0000 8%); pointer-events: none; }
+.jb-cover img { display: block; width: calc(100% - 18px); height: auto; margin: 0 9px; border: 0 solid transparent; border-top-width: 9px; border-radius: 0; }
+.jb-cover h2, .jb-cover .jb-h { margin: 0; padding: 14px 14px 18px; color: inherit; font: 600 1.625rem/1.12 var(--head); font-size: min(clamp(1.125rem, var(--size) * .096, 1.9rem), var(--size) * .16); text-align: center; text-wrap: balance; }
+.jb-open { width: max-content; max-width: 88vw; padding: 14px 28px; border-radius: 999px; background: var(--orange); color: #fff; font: 600 1.1875rem/1.2 var(--head); border: 0; cursor: pointer; }
+.jb-open[hidden] { display: none; }
+.jb-open::after { content: ""; position: absolute; inset: 0; }
+.jb-open:hover { background: var(--orange-dark); color: #fff; }
+.jb-open:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) { html:not(.anim-stopped) .jb:hover .jb-cover { transform: translateY(-5px) rotate(-1deg); } }
+
+/* a phone on its side: the button stands beside the book */
+@media (max-height: 480px) and (min-width: 480px) { .jb { --size: 170px; --size: clamp(120px, 100svh - 190px, 230px); width: fit-content; grid-template-columns: var(--size) auto; align-items: center; gap: 34px; } .book-band { padding-block: 18px 22px; } }
+
+html.jb-on { overflow: hidden; } html.jb-on body { padding-right: var(--jb-bar, 0); }
+dialog.jb-box { position: fixed; inset: 0; box-sizing: border-box; width: 100%; height: 100%; height: 100dvh; height: var(--jb-h, 100dvh); max-width: none; max-height: none; margin: 0; border: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: #e6f4ec; color: #2a2118; overflow: hidden; overscroll-behavior: contain; }
+dialog.jb-box:not([open]) { display: none; }
+dialog.jb-box[open] { display: grid; }
+.jb-box::backdrop { background: #10261ccc; }
+.jb-close { position: absolute; z-index: 9; top: calc(4px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #24521a; color: #fff; cursor: pointer; }
+.jb-close:hover { background: #173a10; }
+.jb-box .jb-close:focus-visible { outline: 3px solid #2a2118; outline-offset: 3px; border-radius: 50%; }
+.jb-room { min-width: 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.jb-room > .jb-cover { --size: min(70vw, (var(--jb-h, 100vh) - 130px) / 1.44); width: var(--size); margin: auto; box-shadow: none; }
+/* these come before juno/book.css in the page, so they are made to weigh more. Nothing here scrolls: book.js makes each page fit. */
+dialog.jb-box .book { --edge: 9px; min-height: 0; display: grid; grid-template: "lab" 54px "book" minmax(0, 1fr) "ctl" auto "note" auto / minmax(0, 1fr); outline: none; }
+dialog.jb-box .bkbox { grid-area: book; min-height: 0; display: flex; overflow: hidden; padding: 0; }
+dialog.jb-box .bk { margin: auto; touch-action: pinch-zoom; }
+dialog.jb-box .side { height: var(--h); }
+dialog.jb-box .cov { box-shadow: 0 0 0 var(--edge) #0a5f62; }
+dialog.jb-box .bd { top: calc(-1 * var(--edge)); bottom: calc(-1 * var(--edge)); width: calc(var(--w) + var(--edge)); box-shadow: none; } dialog.jb-box .bk:not(.wide) .br { left: calc(-1 * var(--edge)); width: calc(var(--w) + 2 * var(--edge)); } dialog.jb-box .bk:not(.wide) .br::after { left: var(--edge); }
+/* the shade where two pages meet, so that two pictures don't run into one */
+dialog.jb-box .wide .side.r:not(.cov)::after { background: linear-gradient(90deg, #2a1900a8 0 1px, #3a240073 1px, #3a240026 5%, #3a240000 14%); } dialog.jb-box .wide .side.l::after { background: linear-gradient(270deg, #2a1900a8 0 1px, #3a240073 1px, #3a240026 5%, #3a240000 14%); } dialog.jb-box .bl { left: calc(-1 * var(--edge)); }
+dialog.jb-box .stage { margin: 0 auto; } dialog.jb-box .sq { display: none; } dialog.jb-box .bk:not(.land) .inset .stage { border-radius: 0 0 14px 14px; } dialog.jb-box .land .inset .stage { border-radius: 0 14px 14px 0; }
+dialog.jb-box .jb-more { grid-area: book; align-self: end; justify-self: end; z-index: 8; width: 46px; height: 46px; margin: 0 max(16px, calc(50% - 540px)) 8px 0; display: none; place-items: center; border-radius: 50%; background: #24521a; color: #fff; box-shadow: 0 0 0 3px #fff9ec; cursor: pointer; }
+dialog.jb-box .jb-more.on { display: grid; }
+dialog.jb-box .bctl { grid-area: ctl; grid-template-columns: repeat(auto-fit, minmax(min(100%, min(5.75rem, 150px)), 1fr)); width: 100%; margin: 0 auto; padding: 6px 12px 10px; }
+dialog.jb-box .lab { grid-area: lab; align-self: center; margin: 0 60px; font-size: min(1.125rem, 26px); }
+dialog.jb-box .note { grid-area: note; font-size: 1.125rem; line-height: 1.3; } dialog.jb-box .note:not(:empty) { padding: 0 12px 8px; }
+dialog.jb-box .live { grid-area: lab; }
+/* the words and buttons follow the reader's own text size */
+dialog.jb-box .bk .side .words { min-height: 0; padding: 12px 20px 14px; padding: 10px max(14px, 4.4cqw) 12px; font-size: var(--fs, 18px); line-height: 1.36; gap: .5em; align-content: center !important; }
+dialog.jb-box .side .ct, dialog.jb-box .land .side .ct { min-height: 0; padding: 10px 16px 12px; gap: 12px; }
+dialog.jb-box .side .ct p, dialog.jb-box .land .cov .ct p { font-size: clamp(22px, min(9.4cqw, var(--h) * .085), 54px); } dialog.jb-box .bk.land .cov .ct p { font-size: clamp(22px, min(5.6cqw, var(--h) * .125), 60px); }
+dialog.jb-box .lastp .ct p { font-size: clamp(20px, min(6.6cqw, var(--h) * .07), 40px); }
+dialog.jb-box .lastp button { min-height: 48px; margin: 0; font-size: min(1.125rem, 30px); }
+dialog.jb-box .side .words small { display: none; } /* the page number is above the book */
+dialog.jb-box .land .side .words, dialog.jb-box .land .side .ct { flex: 1; }
+dialog.jb-box .land .side { flex-direction: row; align-items: stretch; } dialog.jb-box .land .side .stage { align-self: center; flex: none; }
+dialog.jb-box .measure .side { align-items: flex-start; } dialog.jb-box .measure .side:not(.endp) .words, dialog.jb-box .measure .side .ct { flex: none; }
+dialog.jb-box .measure.land .words, dialog.jb-box .measure.land .ct, dialog.jb-box .land .side .words, dialog.jb-box .land .side .ct { width: var(--ws, 50%); } dialog.jb-box .measure:not(.land) .words, dialog.jb-box .measure:not(.land) .ct { width: 100%; }
+dialog.jb-box .long .words, dialog.jb-box .long .ct { overflow: hidden auto; align-content: start !important; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
+dialog.jb-box .bctl button { font-size: min(1.125rem, 28px); } dialog.jb-box .bctl svg { width: 22px; height: 22px; }
+dialog.jb-box .book:focus-visible .bkbox { outline: 3px solid #2a2118; outline-offset: -3px; border-radius: 14px; }
+@media (min-width: 900px) and (min-height: 540px) {
+  dialog.jb-box { margin: auto; width: min(1300px, 100% - 48px); height: min(940px, var(--jb-h, 100%) - 32px); border-radius: 26px; }
+  .jb-close { top: 10px; right: 10px; } dialog.jb-box .book { grid-template-rows: 60px minmax(0, 1fr) auto auto; } dialog.jb-box .bctl { padding: 10px 12px 16px; } dialog.jb-box .bkbox { margin: 0 14px; }
+}
+/* small screens: thinner covers and lower bars leave more room for the story */
+@media (max-width: 500px), (max-height: 539px) { dialog.jb-box .book { --edge: 5px; } }
+@media (max-width: 500px) and (max-height: 700px) { dialog.jb-box .book { grid-template-rows: 48px minmax(0, 1fr) auto auto; } .jb-close { top: 2px; right: 4px; width: 44px; height: 44px; } dialog.jb-box .bctl { padding: 4px 8px 6px; gap: 6px; } dialog.jb-box .bctl button { min-height: 46px; } }
+/* upright phones: room for Read aloud on one line. Not when the reader has asked for very large words. */
+@media (max-width: 500px) { html:not(.jb-large) dialog.jb-box .bctl { grid-template-columns: 1fr 1.5fr 1fr; } html:not(.jb-large) dialog.jb-box .bctl button { padding: 6px; gap: 6px; white-space: nowrap; } }
+@media (max-width: 340px) { html:not(.jb-large) dialog.jb-box .bctl svg { width: 16px; height: 16px; } html:not(.jb-large) dialog.jb-box .bctl button { gap: 4px; padding: 6px 3px; } }
+/* on its side: the buttons stand beside the book */
+@media (max-height: 539px) and (min-width: 540px) {
+  .jb-close { top: 4px; right: 4px; width: 44px; height: 44px; }
+  dialog.jb-box .book { grid-template: "book lab" 50px "book ctl" minmax(0, 1fr) "note note" auto / minmax(0, 1fr) 146px; }
+  dialog.jb-box .lab { margin: 0 50px 0 4px; } @media (min-width: 641px) { html:not(.jb-large) dialog.jb-box .bctl button { padding: 6px; gap: 6px; white-space: nowrap; } }
+  dialog.jb-box .bctl { grid-template-columns: 1fr; align-content: center; padding: 0 6px 6px 4px; gap: 8px; } dialog.jb-box .bctl button { min-height: 46px; }
+}
+@media (max-height: 539px) and (min-width: 540px) and (max-width: 640px) { dialog.jb-box .book { grid-template-columns: minmax(0, 1fr) 122px; } dialog.jb-box .bctl button { line-height: 1.05; } }
+@media (max-height: 260px) and (min-width: 540px) { dialog.jb-box .bctl { gap: 5px; padding-bottom: 6px; } dialog.jb-box .bctl button { min-height: 44px; } }
