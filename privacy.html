@@ -130,7 +130,7 @@
       <p>On iPhone and iPad, two-device play works the same way. The first time, the device asks a <span class="nb">grown-up</span> to allow the camera (to read the pairing code) and the local network (to find the other device on your Wi-Fi). On iPhone and iPad, starting two-device play always asks a <span class="nb">grown-up</span> first. On Android and Fire tablets it asks too, unless a <span class="nb">grown-up</span> has switched that check off for a dino (possible from version 1.3.0).</p>
 
       <h2>Reading aloud</h2>
-      <p>The app can read questions, lessons and names aloud. It uses the voices already on the device, working offline: nothing your child hears or taps is sent anywhere to make the speech. A <span class="nb">grown-up</span> can add a voice for another language from the device's own settings, behind the <span class="nb">grown-up</span> check.</p>
+      <p>The app can read questions, lessons and names aloud, using the voices on the device. It never picks a voice that the device marks as needing the internet. On Android, the device's own speech app does the speaking, and for some voices that app may use the internet itself. It is given only the app's own words to read. A <span class="nb">grown-up</span> can add a voice for another language from the device's own settings, behind the <span class="nb">grown-up</span> check.</p>
 
       <h2>Permissions the app uses</h2>
       <table>
@@ -152,6 +152,7 @@
         <li><strong>By Apple (iPhone and iPad):</strong> only Apple’s own crash reports, and only if you chose to share analytics with app developers in the device’s settings. The app never asks Apple about a purchase.</li>
         <li><strong>By the device's browser:</strong> if a <span class="nb">grown-up</span> opens a web link, it opens outside the app.</li>
         <li><strong>By the device's own settings:</strong> if a <span class="nb">grown-up</span> adds a voice for reading aloud, the device downloads it once.</li>
+        <li><strong>By the device's own speech app (Android):</strong> for some voices, when the app reads aloud. See “Reading aloud”.</li>
         <li><strong>Not the internet:</strong> two-device play uses your own Wi-Fi network only.</li>
       </ul>
 
