@@ -402,8 +402,10 @@ main > section.shop-band { padding-block: clamp(48px, 6vw, 76px); }
 .book-band { background: linear-gradient(#bfe3f4, #e6f4ec); }
 .book-band { padding-block: 34px 38px; }
 .jb { --size: min(270px, 78vw); --size: min(320px, 78vw, max(150px, 100svh - 330px)); position: relative; width: var(--size); margin: 0 auto; display: grid; justify-items: center; gap: 26px; }
-.jb-cover { position: relative; width: 100%; border-radius: 4px 14px 14px 4px; background: #0a5f62; color: #fff8e8; box-shadow: 0 16px 30px #0b2b2a4d; transition: transform .25s ease; }
-.jb-cover::before { content: ""; position: absolute; z-index: -1; inset: 8px -9px -8px 6px; border-radius: 3px 13px 13px 3px; background: repeating-linear-gradient(90deg, #efe3c8 0 1.5px, #cdbd9a 1.5px 3px); box-shadow: 0 0 0 3px #0a5f62; }
+.jb-cover { position: relative; width: 100%; border-radius: 4px 14px 14px 4px; color: #fff8e8; isolation: isolate; transition: transform .25s ease; }
+/* the green board is a layer of its own, in front of the page edges: as the cover's own background it fell behind them when the book tilted under the mouse */
+.jb-board { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #0a5f62; box-shadow: 0 16px 30px #0b2b2a4d; }
+.jb-cover::before { content: ""; position: absolute; z-index: -2; inset: 8px -9px -8px 6px; border-radius: 3px 13px 13px 3px; background: repeating-linear-gradient(90deg, #efe3c8 0 1.5px, #cdbd9a 1.5px 3px); box-shadow: 0 0 0 3px #0a5f62; }
 .jb { isolation: isolate; z-index: 2; }
 .jb-cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #0006, #0000 3%, #fff3 5%, #0000 8%); pointer-events: none; }
 .jb-cover img { display: block; width: calc(100% - 18px); height: auto; margin: 0 9px; border: 0 solid transparent; border-top-width: 9px; border-radius: 0; }
@@ -427,7 +429,8 @@ dialog.jb-box[open] { display: grid; }
 .jb-close:hover { background: #173a10; }
 .jb-box .jb-close:focus-visible { outline: 3px solid #2a2118; outline-offset: 3px; border-radius: 50%; }
 .jb-room { min-width: 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-.jb-room > .jb-cover { --size: min(70vw, (var(--jb-h, 100vh) - 130px) / 1.44); width: var(--size); margin: auto; box-shadow: none; }
+.jb-room > .jb-cover { --size: min(70vw, (var(--jb-h, 100vh) - 130px) / 1.44); width: var(--size); margin: auto; }
+.jb-room .jb-board { box-shadow: none; }
 /* these come before juno/book.css in the page, so they are made to weigh more. Nothing here scrolls: book.js makes each page fit. */
 dialog.jb-box .book { --edge: 9px; min-height: 0; display: grid; grid-template: "lab" 54px "book" minmax(0, 1fr) "ctl" auto "note" auto / minmax(0, 1fr); outline: none; }
 dialog.jb-box .bkbox { grid-area: book; min-height: 0; display: flex; overflow: hidden; padding: 0; }
