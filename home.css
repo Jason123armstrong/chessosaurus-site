@@ -1,9 +1,12 @@
 /* Home and Features pages (Dec 2026). Loaded after style.css. Both fonts are our own files: nothing comes from another site. */
 @font-face { font-family: "Fredoka"; src: url(fonts/fredoka-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: "Nunito Web"; src: url(fonts/nunito-latin-wght-normal.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face{font-family:"Nunito wait";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto"),local("Roboto-Regular");font-weight:200 599;size-adjust:101%}
+@font-face{font-family:"Nunito wait";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto-Bold");font-weight:600 1000;size-adjust:86%}
+@font-face{font-family:"Fredoka wait";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto-Bold");font-weight:300 700;size-adjust:94.5%}
 :root {
-  --font: "Nunito Web", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-  --head: "Fredoka", "Nunito Web", "Segoe UI", system-ui, sans-serif;
+  --font: "Nunito Web", "Nunito wait", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --head: "Fredoka", "Fredoka wait", "Nunito Web", "Segoe UI", system-ui, sans-serif;
   --green: #24521a; --teal: #0d5f57; --sun: #ffd36a; --muted: #51473c; --page: min(1160px, 100% - 40px);
 }
 body { font-size: 1.125rem; line-height: 1.55; }
