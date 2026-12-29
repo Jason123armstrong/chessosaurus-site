@@ -378,10 +378,10 @@ main > section.shop-band { padding-block: clamp(48px, 6vw, 76px); }
 .rc.blue::before, .rc.hatch::before { left: calc(var(--h) * -.2); width: calc(var(--h) * .4); }
 .rc-pic { position: absolute; left: 0; bottom: 0; width: 0; height: var(--h); transform-origin: 0 100%; }
 .rc-pic img { position: absolute; bottom: 0; left: 0; height: var(--h); width: auto; max-width: none; transform: translateX(-50%); transition: opacity .12s; }
-.castle .s { transform: translateX(-56.5%); opacity: 0; }
+.castle .s { opacity: 0; }
 .castle.side .s { opacity: 1; } .castle.side .f { opacity: 0; }
-.castle.left .s { transform: scaleX(-1) translateX(-56.5%); transform-origin: 0 50%; }
-.castle.left .f { transform: scaleX(-1) translateX(-51.6%); transform-origin: 0 50%; }
+.castle.left .s { transform: scaleX(-1) translateX(-50%); transform-origin: 0 50%; }
+.castle.left .f { transform: scaleX(-1) translateX(-50%); transform-origin: 0 50%; }
 .roam i { position: absolute; pointer-events: none; }
 .rc-square { border: 2px solid #12b9dc; border-radius: 2px; background: rgba(90, 225, 255, .42); box-shadow: 0 0 8px #22cdee, inset 0 0 6px #fff; }
 .rc-dust { border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffaf0, #e3d3b6 60%, rgba(214, 193, 160, 0) 72%); }
