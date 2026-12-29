@@ -357,7 +357,7 @@ main > section.shop-band { padding-block: clamp(48px, 6vw, 76px); }
 .moves main > * > .wrap, .moves main > section > .wrap, .moves .dinos, .moves .grow-band picture { position: relative; z-index: 2; }
 .volcano.rise { overflow: visible; }
 @keyframes sway { from { transform: translateX(-16px) rotate(-7deg); } to { transform: translateX(16px) rotate(7deg); } }
-.hearts { position: absolute; left: 0; right: 0; bottom: 225px; height: var(--climb, 1500px); overflow: hidden; pointer-events: none; z-index: 0; }
+.hearts { position: absolute; left: 0; right: 0; bottom: 225px; height: 0; pointer-events: none; z-index: 0; }
 .hearts span { position: absolute; left: 50%; bottom: 0; width: var(--s); margin-left: calc(var(--s) / -2); opacity: 0; display: none; }
 .hearts svg { display: block; width: 100%; height: auto; animation: sway 5.5s ease-in-out infinite alternate; animation-delay: var(--d); }
 .hearts .on { display: block; animation: roam-heart var(--time, 24s) linear infinite, var(--p) var(--time, 24s) linear infinite; animation-delay: var(--d); }
