@@ -2,7 +2,9 @@
 @font-face { font-family: "Fredoka"; src: url(fonts/fredoka-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: "Nunito Web"; src: url(fonts/nunito-latin-wght-normal.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
 @font-face{font-family:"Nunito wait";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto"),local("Roboto-Regular");font-weight:200 599;size-adjust:101%}
-@font-face{font-family:"Nunito wait";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto-Bold");font-weight:600 1000;size-adjust:86%}
+@font-face{font-family:"Nunito wait";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto-Bold");font-weight:600 650;size-adjust:95%}
+@font-face{font-family:"Nunito wait";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto-Bold");font-weight:651 750;size-adjust:97%}
+@font-face{font-family:"Nunito wait";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto-Bold");font-weight:751 1000;size-adjust:99%}
 @font-face{font-family:"Fredoka wait";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto-Bold");font-weight:300 700;size-adjust:94.5%}
 :root {
   --font: "Nunito Web", "Nunito wait", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
@@ -493,3 +495,10 @@ dialog.jb-box .book:focus-visible .bkbox { outline: 3px solid #2a2118; outline-o
   .lessons-in { grid-template-columns: minmax(0, 1fr); margin-top: 34px; } .lessons-clip { width: min(230px, 70%); margin-inline: auto; } .lessons-in .road li { grid-template-columns: 112px 1fr; }
   .buy-band .stores { width: 100%; } .buy-band .store-btn { flex: 1 1 150px; text-align: center; padding-inline: 8px; }
 }
+
+/* The lines above the board keep their places while our letters load: see fontless.mjs. */
+@media (max-width: 560px) { .hero.play-first .tagline { min-height: 2.6em; } .hero.play-first .ticks { flex-wrap: nowrap; } }
+@media (max-width: 404px) { .hero.play-first .ticks { display: grid; grid-template-columns: repeat(3, max-content); } }
+@media (max-width: 367px) { .pf-say { min-height: 73px; } }
+@media (max-width: 343px) { .hero.play-first .tagline { min-height: 3.9em; } }
+@media (max-width: 324px) { .hero.play-first .ticks { grid-template-columns: repeat(2, max-content); } }
