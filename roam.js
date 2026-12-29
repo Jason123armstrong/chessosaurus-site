@@ -4,7 +4,7 @@
 (function () {
   var root = document.documentElement, box = document.querySelector(".hearts.only-moves"), main = document.getElementById("main");
   if (!root.classList.contains("moves") || !box) return;
-  var SPEED = 70, EVERY = 130, BRIGHT = .8, PALE = .22, SIZES = [26, 18, 34, 16, 30, 22, 38, 20, 28], made = 0, wide = 0, hearts = [], time = 0, timer;
+  var SPEED = 70, EVERY = 420, BRIGHT = .5, PALE = .22, SIZES = [26, 18, 34, 16, 30, 22, 38, 20, 28], made = 0, wide = 0, hearts = [], time = 0, timer;
   var style = document.head.appendChild(document.createElement("style"));
 
   // Every line of words as [left, right, lowest, highest, strength behind it], in px from the middle and up from the crater.

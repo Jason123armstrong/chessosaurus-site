@@ -472,3 +472,21 @@ dialog.jb-box .book:focus-visible .bkbox { outline: 3px solid #2a2118; outline-o
 }
 @media (max-height: 539px) and (min-width: 540px) and (max-width: 640px) { dialog.jb-box .book { grid-template-columns: minmax(0, 1fr) 122px; } dialog.jb-box .bctl button { line-height: 1.05; } }
 @media (max-height: 260px) and (min-width: 540px) { dialog.jb-box .bctl { gap: 5px; padding-bottom: 6px; } dialog.jb-box .bctl button { min-height: 44px; } }
+
+/* 29 Dec 2026: a calmer front page. */
+.get-app summary { line-height: 1.08; text-align: left; } .get-app summary small { display: block; font-size: .8125rem; line-height: 1.2; }
+.hero.play-first .ticks { margin-bottom: 0; }
+.buy-band { background: var(--cream); border-bottom: 1px solid #e3d9bd; } main > section.buy-band { padding-block: 26px; }
+.buy-band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+.buy-band h2 { font-size: 1.625rem; margin: 0 0 2px; } .buy-band p { margin: 0; font-size: 1.0625rem; } .buy-band .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.lessons-in { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(24px, 6vw, 80px); align-items: center; margin-top: 54px; }
+.lessons-clip { margin: 0; } .lessons-clip .clip-box { position: relative; overflow: hidden; border-radius: 22px; } .lessons-clip video, .lessons-clip .still { display: block; width: 100%; height: auto; }
+.lessons-in h3 { font-size: clamp(1.625rem, 3vw, 2.25rem); margin: 0 0 20px; color: var(--green); }
+.lessons-in .road { gap: 16px; } .lessons-in .road li { grid-template-columns: 140px 1fr; } .lessons-in .road b { color: var(--green); font-size: 1.1875rem; }
+.after-tiles { justify-content: flex-end; margin-top: 0; }
+.jb { --size: min(250px, 66vw, max(150px, 100svh - 330px)); }
+@media (max-width: 719px) {
+  .hero.play-first .ticks { font-size: 0.875rem; gap: 0 9px; justify-content: flex-start; }
+  .lessons-in { grid-template-columns: minmax(0, 1fr); margin-top: 34px; } .lessons-clip { width: min(230px, 70%); margin-inline: auto; } .lessons-in .road li { grid-template-columns: 112px 1fr; }
+  .buy-band .stores { width: 100%; } .buy-band .store-btn { flex: 1 1 150px; text-align: center; padding-inline: 8px; }
+}

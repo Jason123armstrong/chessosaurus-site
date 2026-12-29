@@ -61,7 +61,7 @@
   var set = "royals", BISHOP = { royals: "Parasaur", crowns: "Blue" }; // the app starts children on the Royals
   var NAME = { wR: "Castle Dino, your Rook", wB: "", wK: "your King", bN: "the other side’s Knight", bR: "the other side’s Rook", bP: "the other side’s Pawn", bK: "the other side’s King" };
   var STEPS = [
-    { set: { c7: "wR" }, egg: "g6", hint: ["c7", "g7"], say: "Tap Castle Dino. Can you get to the golden egg?", go: "Now tap a dot to glide there.", on: "Good glide! Where next?", far: "Too far for one glide! Tap a dot first.", ok: "You did it! Castle Dino is a Rook. Rooks glide in straight lines." },
+    { set: { c7: "wR" }, egg: "g6", hint: ["c7", "g7"], say: "Tap Castle Dino, your rook. Can you get to the golden egg?", go: "Now tap a dot to glide there.", on: "Good glide! Where next?", far: "Too far for one glide! Tap a dot first.", ok: "You did it! Castle Dino is a Rook. Rooks glide in straight lines." },
     { set: { d4: "wB", f6: "bN", d7: "bR", h4: "bP" }, hint: ["d4", "f6"], say: "You are {C}! {B} glides on the slant. Which piece can {B} take?", go: "Tap a dot, or tap a piece with a ring to take it.", on: "Nice glide! Can {B} take a piece from here?", far: "{B} can’t reach that one yet. Look for a ring, or tap a dot.", ok: "Nice capture! {B} always stays on the slant." },
     { set: { d3: "wR", f3: "wK", g8: "bK", f7: "bP", g7: "bP", h7: "bP" }, hint: ["d3", "d8"], say: "The big one! Can Castle Dino trap the other King in one move?", go: "Where would trap the other King?", far: "Castle Dino can’t reach there in one glide. Tap a dot.", ok: "Checkmate! The King can’t get away. That’s real chess, and you did it!" }
   ];
@@ -96,7 +96,7 @@
     turn++; step = i; won = busy = rolling = asked = false; clear(); board.querySelectorAll(".pf-pc,.pf-egg,.pf-line,.pf-burst").forEach(function (e) { e.remove(); }); b = {}; els = {}; egg = null;
     var s = STEPS[i]; Object.keys(s.set).forEach(function (q) { put(at(q), s.set[q]); });
     if (s.egg) { egg = at(s.egg); var e = document.createElement("div"); e.className = "pf-egg"; e.style.transform = pos(egg); e.innerHTML = '<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2c9 0 17 15 17 28a17 17 0 0 1-34 0C3 17 11 2 20 2z" fill="#ffc933" stroke="#b27a00" stroke-width="2.5"/><circle cx="14" cy="24" r="4" fill="#fff" opacity=".75"/><circle cx="25" cy="33" r="5" fill="#e79a00"/><circle cx="26" cy="17" r="3" fill="#e79a00"/></svg>'; board.appendChild(e); }
-    hint.hidden = false; nextB.hidden = true; play.classList.remove("done"); shop(false);
+    hint.hidden = false; nextB.hidden = true; play.classList.remove("done");
     play.querySelectorAll(".pf-pips i").forEach(function (l, n) { l.classList.toggle("on", n < i); });
     setFocus(at(s.hint[0])); say(s.say); names();
   }
@@ -163,15 +163,6 @@
     board.querySelectorAll(".pf-pc").forEach(function (e) { e.firstChild.src = picture(e.dataset.p); }); say(said); names();
   }
   picks.forEach(function (e) { e.addEventListener("click", function () { if (set !== e.dataset.set) { dress(e.dataset.set); tone(523, { d: .2, g: .25 }); } }); });
-  // "Grown-ups: get the app": the page's own two store buttons, shown on the finished board.
-  var card = $(".pf-card"), get = $(".pf-get");
-  function shop(open) {
-    if (open && !card.querySelector(".store-btn")) document.querySelectorAll(".get-panel .store-btn").forEach(function (a) { card.querySelector("div").appendChild(a.cloneNode(true)); });
-    card.hidden = !open; get.setAttribute("aria-expanded", open ? "true" : "false"); board.style.visibility = open ? "hidden" : "";
-  }
-  get.addEventListener("click", function () { shop(card.hidden); if (!card.hidden) card.querySelector(".store-btn").focus(); });
-  card.querySelector("button").addEventListener("click", function () { shop(false); get.focus(); });
-  card.addEventListener("keydown", function (e) { if (e.key === "Escape") { shop(false); get.focus(); } });
   function fresh(i) { load(i); sqs[focus].focus({ preventScroll: true }); }
   nextB.addEventListener("click", function () { fresh(step + 1); });
   again.addEventListener("click", function () { fresh(0); });

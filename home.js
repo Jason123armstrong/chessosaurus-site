@@ -139,7 +139,7 @@
   var rb = $("[data-reveal-btn]"), stage = $("[data-reveal]");
   if (rb && stage) rb.addEventListener("click", function () {
     var o = !stage.classList.contains("open") && !stage.classList.contains("unblur");
-    rb.setAttribute("aria-expanded", o ? "true" : "false"); rb.textContent = o ? "Hide the lessons again" : "See the 30+ new lessons";
+    rb.setAttribute("aria-expanded", o ? "true" : "false"); rb.textContent = o ? "Hide the lessons again" : "See the lessons";
     if (!o) { stage.classList.remove("open", "unblur"); return; }
     var still = root.classList.contains("anim-stopped") || matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still) { stage.classList.add("open"); return; }
