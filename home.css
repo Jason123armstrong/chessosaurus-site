@@ -271,6 +271,7 @@ main > section.shop-band { padding-block: clamp(48px, 6vw, 76px); }
 /* Footer */
 .site-foot { font-size: 1rem; }
 .foot-share { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.foot-also { flex-basis: 100%; margin: 0; color: #f6f1e3; line-height: 1.7; }
 .foot-share p { margin: 0; font-weight: 700; color: #f6f1e3; }
 .foot-share .share-btn { min-height: 44px; color: #fff; background: rgba(255, 255, 255, .12); }
 .foot-share .share-btn:hover { background: rgba(255, 255, 255, .22); filter: none; }
